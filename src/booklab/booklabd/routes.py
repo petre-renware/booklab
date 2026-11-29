@@ -63,6 +63,13 @@ def api_newb():
             "closed": form.closed.data
         }
         #TODO does not get here ...
+        my_book = MyBooks(
+            db = db_books,
+            book_code = bk_code
+        )
+        my_book.createPhysicalBook(
+            bk_code, bk_info
+        )
         # call 
         #   MyBooks.sav...(bk_code,bk_info) for copy phy book_template
         ... 

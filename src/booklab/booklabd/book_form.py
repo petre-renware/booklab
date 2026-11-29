@@ -29,15 +29,15 @@ class BookInfo(FlaskForm):
     )
     description = StringField(
         "Descriere",
-        [validators.length(min = 6, max = 250)]
+        [validators.length(min = 0, max = 250)]
     )
     copyright = StringField(
         "Copyright",
-        [validators.length(min = 4, max = 20)]
+        [validators.length(min = 0, max = 20)]
     )
     site_author = StringField(
         "Autor",
-        [validators.length(min = 4, max = 20)]
+        [validators.length(min = 0, max = 20)]
     )
     notes = StringField(
         "Note",

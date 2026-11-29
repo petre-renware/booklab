@@ -406,23 +406,30 @@ class MyBooks:
         return
 
     def createPhysicalBook(self,
-        book_info: dict
+        bk_code: str,
+        bk_info: dict
     ) -> bool:
         """Create physical book directory as copy of "book_template".
 
         Arguments:
 
-        `book_info` contains book info aquired by web or cli app
+        `bk_code` book code directory target where book will be created
+        `bk_info` contains book info aquired by web or cli app
 
         _Lateral effects:_
 
         - _on disk:_ creates new directory & filrs on disk represing current book physical location.
         """
-        #TODO ...
-        #... both paths BOTH ENDED w /
-        _source = ... # as book_template pate
-        _target = ... # from book_info short description
-        # cp -R _source _target
+        # ATTN: both paths MUST be ENDED w /
+        _source_bk = str(MY_BOOKS_ROOT) + "/book_template/"  # as book_template pate
+        _target_bk = str(MY_BOOKS_ROOT) + "/" + bk_code + "/"  # from book_info short description
+        print(f"****{_source_bk=}") #...tst...
+        print(f"****{_target_bk=}") #...tst...
+        print(bk_info) #...tst..
+        _cmd = "cp -R " + _source_bk + " " + _target_bk
+        print(f"****{_cmd=}") #...tst...
+        ...#TODO...
+        # run _cmd and wait finish
         # update books_catalog.json
         ...
 
