@@ -50,16 +50,10 @@ def api_newb():
     """Serve _New book (newb)_ functionality.
     """
     ret_str = f"Page for <b>newb</b><br>"
-    # init a Form instance with data from request.form
-    #...old... form = bkf.BookInfo(request.form)
     form = bkf.BookInfo()
-    #... print(request.method) #...tst...
-    #... print(form.errors) #...tst...
-    #... if form.validate_on_submit(): #...tst...
-    #...    print("***** validate on submit *****")
-    #...tst.up...
     if request.method == "POST" and form.validate():
-        # prep a dictbook_data with new entred info
+        # collect data entered by form
+        bk_code = form.code.data
         bk_info = {
             "short_desc": form.short_desc.data,
             "description": form.description.data,
@@ -67,13 +61,11 @@ def api_newb():
             "site_author": form.site_author.data,
             "notes": form.notes.data,
             "closed": form.closed.data
-        } #TODO ...wip.here ck.bk_info
-        print("***************") #...tst...
-        print(bk_info) #...tst...
-        return bk_info #...tst...
-        ... #TODO does not get here ...
-        # call MyBooks for copy phy book_template
-        # here or in MyBooks ?
+        }
+        #TODO does not get here ...
+        # call 
+        #   MyBooks.sav...(bk_code,bk_info) for copy phy book_template
+        ... 
     # render newb_template and return it
     rendered_str = render_template(
         "newb/newb_template.html",

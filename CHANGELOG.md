@@ -41,7 +41,8 @@
           get book data using ptev route
           adjust phy disk
 * [... 0.11b...] form to colect book general metadata
-    - ... [0.11.dev27] newb/ code save / submit button
+    - ... [0.11.dev28] newb/ call MyBook save book method
+    - [0.11.dev27] upd book_form.py and newb/ route toinclude a code for new book (directory where will reside)
         * [b] fixed error, need cleaning code
         * [a] ERR: does not enter in POST
     - [0.11.dev26] review & upd book_form.py fields for validatord 

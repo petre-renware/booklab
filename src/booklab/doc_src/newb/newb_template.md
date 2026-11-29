@@ -11,6 +11,7 @@ Introduceti mai jos informatiile despre carte.
   {{ form.csrf_token }}
   {{ form.hidden_tag() }}
   <dl>
+    {{ render_field(form.code) }}
     {{ render_field(form.short_desc) }}
     {{ render_field(form.description) }}
     {{ render_field(form.copyright) }}
