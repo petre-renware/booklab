@@ -423,13 +423,18 @@ class MyBooks:
         # ATTN: both paths MUST be ENDED w /
         _source_bk = str(MY_BOOKS_ROOT) + "/book_template/"  # as book_template pate
         _target_bk = str(MY_BOOKS_ROOT) + "/" + bk_code + "/"  # from book_info short description
-        print(f"****{_source_bk=}") #...tst...
-        print(f"****{_target_bk=}") #...tst...
-        print(bk_info) #...tst..
         _cmd = "cp -R " + _source_bk + " " + _target_bk
         print(f"****{_cmd=}") #...tst...
-        ...#TODO...
-        # run _cmd and wait finish
+        return f"to exec {_cmd=} <br>with {bk_info=}" #...tst...
+        ...#TODO... # run _cmd and wait finish
+        '''
+        _cmd_path = str(MY_BOOKS_ROOT) + "/" + str(self.book_code) + "/"
+        _cmd = _cmd_path + "bk_build.sh &"
+        subprocess.run(88
+            _cmd,
+            shell = "True",
+            cwd = _cmd_path)
+        '''
         # update books_catalog.json
         ...
 

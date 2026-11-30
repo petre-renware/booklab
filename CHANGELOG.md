@@ -41,7 +41,8 @@
           get book data using ptev route
           adjust phy disk
 * [... 0.11b...] form to colect book general metadata
-    - ... [0.11.dev...]
+    - ... [0.11.dev30]
+    - [0.11.dev29] 2nd draft MyBooks.createPhysicalBook() to save book
     - [0.11.dev28] 1st draft MyBooks.createPhysicalBook() to save book
     - [0.11.dev27] upd book_form.py and newb/ route toinclude a code for new book (directory where will reside)
         * [b] fixed error, need cleaning code
