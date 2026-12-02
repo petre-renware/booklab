@@ -424,17 +424,14 @@ class MyBooks:
         _source_bk = str(MY_BOOKS_ROOT) + "/book_template/"  # as book_template pate
         _target_bk = str(MY_BOOKS_ROOT) + "/" + bk_code + "/"  # from book_info short description
         _cmd = "cp -R " + _source_bk + " " + _target_bk
-        print(f"****{_cmd=}") #...tst...
-        return f"to exec {_cmd=} <br>with {bk_info=}" #...tst...
-        ...#TODO... # run _cmd and wait finish
-        '''
-        _cmd_path = str(MY_BOOKS_ROOT) + "/" + str(self.book_code) + "/"
-        _cmd = _cmd_path + "bk_build.sh &"
-        subprocess.run(88
+        _cmd_path = str(MY_BOOKS_ROOT) + "/"
+        subprocess.run(
             _cmd,
             shell = "True",
-            cwd = _cmd_path)
-        '''
+            cwd = _cmd_path
+        )
+        ... #TODO... # run _cmd and wait finish
+        return f"executed {_cmd=} <br>with {bk_info=}<Nxt toupd books catalog>" #...tst...
         # update books_catalog.json
         ...
 
