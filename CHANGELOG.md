@@ -42,7 +42,8 @@
           adjust phy disk
 * [... 0.11b...] form to colect book general metadata
     - ... [0.11.dev...] upd MyBooks.createPhysicalBook() update books catalog with new book
-    - [0.11.dev30] final MyBooks.createPhysicalBook() to save book
+    - [0.11.dev31] 6th MyBooks.createPhysicalBook() to save book with exit code of book pfy creation
+    - [0.11.dev30] 5th MyBooks.createPhysicalBook() to save book
     - [0.11.dev29] 2nd draft MyBooks.createPhysicalBook() to save book
     - [0.11.dev28] 1st draft MyBooks.createPhysicalBook() to save book
     - [0.11.dev27] upd book_form.py and newb/ route toinclude a code for new book (directory where will reside)

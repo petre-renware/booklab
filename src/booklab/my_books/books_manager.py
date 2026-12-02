@@ -425,17 +425,16 @@ class MyBooks:
         _target_bk = str(MY_BOOKS_ROOT) + "/" + bk_code + "/"  # from book_info short description
         _cmd = "cp -R " + _source_bk + " " + _target_bk
         _cmd_path = str(MY_BOOKS_ROOT) + "/"
-        subprocess.run(
+        _excode = subprocess.run(
             _cmd,
             shell = "True",
             cwd = _cmd_path
-        )
-        ... #TODO... # run _cmd and wait finish
-        return f"executed {_cmd=} <br>with {bk_info=}<Nxt toupd books catalog>" #...tst...
+        ).returncode
         # update books_catalog.json
+        ... #TODO...
+        return f"executed {_cmd=} <br>with {bk_info=}.<br>Terminated with code {_excode=}<br>Nxt to upd books catalog." #...tst...
         ...
-
-        pass
+        return  _excode
 
 
 
