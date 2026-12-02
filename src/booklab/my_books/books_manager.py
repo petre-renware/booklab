@@ -431,7 +431,36 @@ class MyBooks:
             cwd = _cmd_path
         ).returncode
         # update books_catalog.json
-        ... #TODO...
+        #TODO...
+        ''' 
+        {
+        "code": "book_template",
+         "short_desc": ... ,
+         "description": ... "
+         "copyright": ... ,
+         "site_author": ... ,
+         "notes": ... "
+         "created_date": ... "
+         "created_by": ... ,
+         "last_update_date": ... ,
+         "last_build_date": :.: ,
+         "last_build_exit_code": 1, 
+         "last_build_location": 
+         "/projects/booklab/src/booklab/my_books/book_template/builds/", 
+         "closed": true, 
+         "store_location": "... USE 
+         MyBook.getBookPath() 
+         instead", "preview_url": 
+         "... USE 
+         MyBook.getBookURL() 
+         instead", 
+         "published_location": 
+         null, "nav_file_location": 
+         "... USE 
+         MyBook.getBookNav() 
+         instead"
+      }
+        '''
         return f"executed {_cmd=} <br>with {bk_info=}.<br>Terminated with code {_excode=}<br>Nxt to upd books catalog." #...tst...
         ...
         return  _excode
