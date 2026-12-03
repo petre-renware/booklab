@@ -408,13 +408,19 @@ class MyBooks:
     def createPhysicalBook(self,
         bk_code: str,
         bk_info: dict
-    ) -> bool:
+    ) -> Results:
         """Create physical book directory as copy of "book_template".
 
         Arguments:
 
         `bk_code` book code directory target where book will be created
         `bk_info` contains book info aquired by web or cli app
+
+        Returns:
+
+        `Reeults` object referinng `exit_code` as result of 
+          creating physical book and `exit_text` as dictionary structure
+          of new book
 
         _Lateral effects:_
 
@@ -438,7 +444,7 @@ class MyBooks:
         bk_catalog_entry = {
             "code": bk_code,
             "created_date": _crt_date,
-            "created_by": "Petre...this.should.be.fixed...",
+            "created_by": "same as Author",
             "last_update_date": None,
             "last_build_date": None,
             "last_build_exit_code": None,
@@ -449,7 +455,6 @@ class MyBooks:
             "nav_file_location": None
         }
         bk_catalog_entry |= bk_info
-        #...wip.here...
         rslt = Results(
             exit_code = _excode,
             exit_text = bk_catalog_entry

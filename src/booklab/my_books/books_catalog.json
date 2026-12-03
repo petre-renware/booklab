@@ -63,7 +63,7 @@
       {
          "code": "_testbk_1",
          "created_date": "2026-12-03",
-         "created_by": "Petre...this.should.be.fixed...",
+         "created_by": "same as Author",
          "last_update_date": null,
          "last_build_date": null,
          "last_build_exit_code": null,
@@ -72,13 +72,33 @@
          "preview_url": null,
          "published_location": null,
          "nav_file_location": null,
-         "short_desc": "titlu 1",
-         "description": "descriere 1",
-         "copyright": "copyright 1",
-         "site_author": "autor 1",
-         "notes": "note/obs 1",
+         "short_desc": "titlu test 1",
+         "description": "descriere test 1",
+         "copyright": "copyright test 1",
+         "site_author": "autor test 1",
+         "notes": "note/obs test 1",
          "closed": false,
-         "id": 213845056979392811
+         "id": 117693056488643590
+      },
+      {
+         "code": "_testbk_2",
+         "created_date": "2026-12-03",
+         "created_by": "same as Author",
+         "last_update_date": null,
+         "last_build_date": null,
+         "last_build_exit_code": null,
+         "last_build_location": null,
+         "store_location": null,
+         "preview_url": null,
+         "published_location": null,
+         "nav_file_location": null,
+         "short_desc": "Carte detest nr 2",
+         "description": "Ceva de vis (visul 2)",
+         "copyright": "cineva ...",
+         "site_author": "altcineva autor ...",
+         "notes": "nu ar nimic de spus",
+         "closed": false,
+         "id": 220157961397419517
       }
    ]
 }
