@@ -431,37 +431,28 @@ class MyBooks:
             cwd = _cmd_path
         ).returncode
         # update books_catalog.json
-        #TODO...
-        ''' 
-        {
-        "code": "book_template",
-         "short_desc": ... ,
-         "description": ... "
-         "copyright": ... ,
-         "site_author": ... ,
-         "notes": ... "
-         "created_date": ... "
-         "created_by": ... ,
-         "last_update_date": ... ,
-         "last_build_date": :.: ,
-         "last_build_exit_code": 1, 
-         "last_build_location": 
-         "/projects/booklab/src/booklab/my_books/book_template/builds/", 
-         "closed": true, 
-         "store_location": "... USE 
-         MyBook.getBookPath() 
-         instead", "preview_url": 
-         "... USE 
-         MyBook.getBookURL() 
-         instead", 
-         "published_location": 
-         null, "nav_file_location": 
-         "... USE 
-         MyBook.getBookNav() 
-         instead"
-      }
-        '''
-        return f"executed {_cmd=} <br>with {bk_info=}.<br>Terminated with code {_excode=}<br>Nxt to upd books catalog." #...tst...
+        _crt_date = str(
+            datetime.datetime.utcnow().strftime("%Y-%m-%d")
+        )
+        bk_catalog_entry = dict()
+        #TODO...tst.me...
+        ...
+        bk_catalog_entry = {
+            "code": bk_code,
+            "created_date": _crt_date,
+            "last_update_date": None,
+            "last_build_date": None,
+            "last_build_exit_code": None,
+            "last_build_location": None,
+            "store_location": None,
+            "preview_url": None,
+            "published_location": None,
+            "nav_file_location": None
+        }
+        ...
+        bk_catalog_entry |= bk_info
+        #TODO ... uodate catalog in json
+        return f"{bk_catalog_entry=}"
         ...
         return  _excode
 

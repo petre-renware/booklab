@@ -40,6 +40,7 @@
 * [... 0.11b...] form to colect book general metadata
     - ...wip... [0.11.dev32] upd MyBooks.createPhysicalBook() update books catalog with new book
         * [a] copy in code the books_catalog structure / fields
+        * [b] upd prepare prev structure to rdy to accomodate new book data
     - [0.11.dev31] 6th MyBooks.createPhysicalBook() to save book with exit code of book pfy creation
     - [0.11.dev30] 5th MyBooks.createPhysicalBook() to save book
     - [0.11.dev29] 2nd draft MyBooks.createPhysicalBook() to save book
