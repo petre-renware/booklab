@@ -435,11 +435,10 @@ class MyBooks:
             datetime.datetime.utcnow().strftime("%Y-%m-%d")
         )
         bk_catalog_entry = dict()
-        #TODO...tst.me...
-        ...
         bk_catalog_entry = {
             "code": bk_code,
             "created_date": _crt_date,
+            "created_by": "Petre...this.should.be.fixed...",
             "last_update_date": None,
             "last_build_date": None,
             "last_build_exit_code": None,
@@ -449,14 +448,16 @@ class MyBooks:
             "published_location": None,
             "nav_file_location": None
         }
-        ...
         bk_catalog_entry |= bk_info
-        #TODO ... uodate catalog in json
-        return f"{bk_catalog_entry=}"
-        ...
-        return  _excode
-
-
+        #...wip.here...
+        rslt = Results(
+            exit_code = _excode,
+            exit_text = bk_catalog_entry
+        )
+        # add record to catalog
+        self.db_books_catalog.add(bk_catalog_entry)
+        return f"{bk_catalog_entry}" #....tst.''
+        return rslt
 
 
 
