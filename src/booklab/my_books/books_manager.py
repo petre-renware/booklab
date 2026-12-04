@@ -459,9 +459,13 @@ class MyBooks:
             exit_code = _excode,
             exit_text = bk_catalog_entry
         )
-        # add record to catalog
-        self.db_books_catalog.add(bk_catalog_entry)
-        return f"{bk_catalog_entry}" #....tst.''
+        # add or update record to catalog
+        _existing_bk_data = self.getBook()
+        if not _existing_bk_data:  # add book
+            self.db_books_catalog.add(bk_catalog_entry)
+        else:  # update book
+            _bk_ID = _existing_bk_data["id"] #preserve id
+            self.db_books_catalog.updateById(_bk_ID, bk_catalog_entry)
         return rslt
 
 
