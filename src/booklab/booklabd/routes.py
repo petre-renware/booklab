@@ -69,11 +69,11 @@ def api_newb():
         _ret_op = my_book.createPhysicalBook(
             bk_code, bk_info
         )
-        #TODO does not get here ...
+        #TODO redirect to books catalog
+        # if not _ret_op.exit_code:
+        redirect_path = url_quote(redirect_prefix + "/bcat/bcat.html")
+        return redirect(redirect_path)
         return _ret_op #...tst.'
-        # call 
-        #   MyBooks.sav...(bk_code,bk_info) for copy phy book_template
-        ... 
     # render newb_template and return it
     rendered_str = render_template(
         "newb/newb_template.html",

@@ -38,7 +38,9 @@
     - ... [0.11.dev...] upd MyBooks with directory structure as a list for new checkDirStructure() method
     - ... [0.11.dev...] ***BUG 2FIX*** la build ai uitat sa c-nstruiesti `mkdocs.yaml`
 * [... 0.11b...] form to colect book general metadata
-    - [... 0.11.dev...] upd newb/ route and clean code
+    - [... 0.11.dev35] upd newb/ route
+        * [...b] clean code
+        * [a] mk in an action plan
     - [0.11.dev34] upd MyBooks.createPhysicalBook() fix to update catalog when book exists
     - [0.11.dev33] clean MyBooks code
     - [0.11.dev32] upd MyBooks.createPhysicalBook() update books catalog with new book
