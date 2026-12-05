@@ -48,7 +48,7 @@ Bine ati venit la *Catalogul cartilor dumneavoastra*. Aici puteti vizualiza cart
 
 ## Catalogul in format JSON
 
-Mai jos este prezentat catalogul cartilor in forma sa "bruta" de fisier-date JSON:
+Mai jos este prezentat catalogul cartilor in forma sa "bruta" de fisier-date JSON (actualizarea fizica pe disc poate dura citeva secunde - reincarcati pagina daca este necesar):
 
 ```json
 {% include '../../my_books/books_catalog.json' %}
