@@ -27,15 +27,52 @@
 
 
 
-## [... 0.11] - not released
+## [0.11] - 05.dec.2026
 ### FEATURES
 * Implement New Book (`newb`) functionality
+### F9X3D BUGS
+* `example` book with wrong saved name and not build book
 ### CHANGELOG
-* [... 0.11b...] ...???...
-    - ... [0.11.dev...] upd MyBooks mk checkDirStructure() method
-    - ... [0.11.dev...] upd MyBooks with directory structure as a list for new checkDirStructure() method
+* [0.11b36] New Book functionality
+    - [0.11.dev35] upd newb/ route
+        * [b] clean code
+        * [a] mk in an action plan
+    - [0.11.dev34] upd MyBooks.createPhysicalBook() fix to update catalog when book exists
+    - [0.11.dev33] clean MyBooks code
+    - [0.11.dev32] upd MyBooks.createPhysicalBook() update books catalog with new book
+        * [c] upd the locations part of book catalog dict
+        * [b] upd prepare prev structure to rdy to accomodate new book data
+        * [a] copy in code the books_catalog structure / fields
+    - [0.11.dev31] 6th MyBooks.createPhysicalBook() to save book with exit code of book pfy creation
+    - [0.11.dev30] 5th MyBooks.createPhysicalBook() to save book
+    - [0.11.dev29] 2nd draft MyBooks.createPhysicalBook() to save book
+    - [0.11.dev28] 1st draft MyBooks.createPhysicalBook() to save book
+    - [0.11.dev27] upd book_form.py and newb/ route toinclude a code for new book (directory where will reside)
+        * [b] fixed error, need cleaning code
+        * [a] ERR: does not enter in POST
+    - [0.11.dev26] review & upd book_form.py fields for validatord 
+    - [0.11.dev25] upd routes.py with skeleton for edit book info
+    - [0.11.dev24] clean routes.py code
+    - [0.11.dev23] finalize book form and close it
+    - [0.11.dev22] fix newb book form for misspelling errs
+    - [0.11.dev21] new_template.md fix presentation errors
+    - [0.11.dev20] MyBooks and routes.py enhance logic comments
+    - [0.11.dev19] 1st newb/ route coding
+    - [0.11.dev18] logic of newb/ route
+    - [0.11.dev17] protect `bnew` markdown files with raw-endraw escape seqfir first mkdocs compilation
+    - [0.11.dev16] mk HTML form for new book (doc_src/newb/newb_template.md)
+    - [0.11.dev15] book_form.py add a Submit / Save button
+    - [0.11.dev14] fix `form_macro.jinja`
+    - [0.11.dev13] `form_macro.jinja` Jinja macro for form fields in ...doc_src/developers/
+    - [0.11.dev12] mi 3rd `book_form.py` by adding realneccesary book fields
+    - [0.11.dev11] mk 2nd `book_form.py` by adding import for nrwfield types (TextAreaField, DateTimeField)
+    - [0.11.dev10] mk 1st `book_form.py`
+    - [0.11.dev9] fix bug with example book name wrong typed
+    - [0.11.dev8] 1st booklabd module book_form.py containing book fields and rules to collect info
+    - [0.11.dev7] install Flask WTF package
+    - [0.11.dev6] new route for developers that returns catalog as JSON
 * [0.11a5] prepare environment
-    - [0.11.dev4] clean book_tenplate/ and my_books/
+    - [0.11.dev4] clean book_template/ and my_books/
     - [0.11.dev3] clean static site for obsolete data
     - [0.11.dev2] upd routes.bbld/finbld/ route to add to finish date hour min and sec>
     - [0.11.dev1] upd bk_build.sh to create directory /builds if not exits
