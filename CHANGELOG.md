@@ -27,18 +27,14 @@
 
 
 
-## [... 0.11] - not released
+## [0.11] - 05.dec.2026
 ### FEATURES
 * Implement New Book (`newb`) functionality
 ### F9X3D BUGS
 * `example` book with wrong saved name and not build book
 ### CHANGELOG
-* [... 0.11b...] ...???...
-    - ... [0.11.dev...] upd MyBooks mk checkDirStructure() method
-    - ... [0.11.dev...] upd MyBooks with directory structure as a list for new checkDirStructure() method
-    - ... [0.11.dev...] ***BUG 2FIX*** la build ai uitat sa c-nstruiesti `mkdocs.yaml`
-* [... 0.11b...] form to colect book general metadata
-    - [... 0.11.dev35] upd newb/ route
+* [0.11b36] New Book functionality
+    - [0.11.dev35] upd newb/ route
         * [b] clean code
         * [a] mk in an action plan
     - [0.11.dev34] upd MyBooks.createPhysicalBook() fix to update catalog when book exists
