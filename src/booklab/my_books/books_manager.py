@@ -405,17 +405,68 @@ class MyBooks:
         )
         return
 
-    def createPhysicalBook(self) -> bool:
+    def createPhysicalBook(self,
+        bk_code: str,
+        bk_info: dict
+    ) -> Results:
         """Create physical book directory as copy of "book_template".
+
+        Arguments:
+
+        `bk_code` book code directory target where book will be created
+        `bk_info` contains book info aquired by web or cli app
+
+        Returns:
+
+        `Reeults` object referinng `exit_code` as result of 
+          creating physical book and `exit_text` as dictionary structure
+          of new book
 
         _Lateral effects:_
 
         - _on disk:_ creates new directory & filrs on disk represing current book physical location.
         """
-        #TODO ...
-        pass
-
-
+        # ATTN: both paths MUST be ENDED w /
+        _source_bk = str(MY_BOOKS_ROOT) + "/book_template/"  # as book_template pate
+        _target_bk = str(MY_BOOKS_ROOT) + "/" + bk_code + "/"  # from book_info short description
+        _cmd = "cp -R " + _source_bk + " " + _target_bk
+        _cmd_path = str(MY_BOOKS_ROOT) + "/"
+        _excode = subprocess.run(
+            _cmd,
+            shell = "True",
+            cwd = _cmd_path
+        ).returncode
+        # update books_catalog.json
+        _crt_date = str(
+            datetime.datetime.utcnow().strftime("%Y-%m-%d")
+        )
+        bk_catalog_entry = dict()
+        bk_catalog_entry = {
+            "code": bk_code,
+            "created_date": _crt_date,
+            "created_by": "same as Author",
+            "last_update_date": None,
+            "last_build_date": None,
+            "last_build_exit_code": None,
+            "last_build_location": None,
+            "store_location": None,
+            "preview_url": None,
+            "published_location": None,
+            "nav_file_location": None
+        }
+        bk_catalog_entry |= bk_info
+        rslt = Results(
+            exit_code = _excode,
+            exit_text = bk_catalog_entry
+        )
+        # add or update record to catalog
+        _existing_bk_data = self.getBook()
+        if not _existing_bk_data:  # add book
+            self.db_books_catalog.add(bk_catalog_entry)
+        else:  # update book
+            _bk_ID = _existing_bk_data["id"] #preserve id
+            self.db_books_catalog.updateById(_bk_ID, bk_catalog_entry)
+        return rslt
 
 
 

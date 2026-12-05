@@ -5,6 +5,8 @@ Bine ati venit la *Catalogul cartilor dumneavoastra*. Aici puteti vizualiza cart
 
 ## Lista cartilor
 
+{% raw %}
+
 [Creare carte noua](/booklab/api/newb/)
 
 <table>
@@ -22,7 +24,6 @@ Bine ati venit la *Catalogul cartilor dumneavoastra*. Aici puteti vizualiza cart
         </tr>
     </thead>
     <tbody>
-        {% raw %}
         {% for book in bcat_data %}
         <tr>
             <td>{{ book.id }}</td>
@@ -38,7 +39,6 @@ Bine ati venit la *Catalogul cartilor dumneavoastra*. Aici puteti vizualiza cart
             <td>{{ book.created_date }}</td>
         </tr>
         {% endfor %}
-        {% endraw %}
     </tbody>
 </table>
 
@@ -48,9 +48,11 @@ Bine ati venit la *Catalogul cartilor dumneavoastra*. Aici puteti vizualiza cart
 
 ## Catalogul in format JSON
 
-Mai jos este prezentat catalogul cartilor in forma sa "bruta" de fisier-date JSON:
+Mai jos este prezentat catalogul cartilor in forma sa "bruta" de fisier-date JSON (actualizarea fizica pe disc poate dura citeva secunde - reincarcati pagina daca este necesar):
 
 ```json
-{% include '../developer/books_catalog.json' %}
+{% include '../../my_books/books_catalog.json' %}
 ```
+
+{% endraw %}
 

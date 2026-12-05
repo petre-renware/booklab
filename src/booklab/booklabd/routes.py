@@ -3,7 +3,7 @@ Module that serve `booklabd` interface api-functions as HTTP routes
 
 Important variables:
 
-- `booklab.boolabd.api_app`: web application object (aka Flask.app)
+- `booklab.booklabd.api_app`: web application object (aka Flask.app)
 
 Author: Petre Iordanescu (petre.iordanescu@gmail.com)
 """
@@ -18,7 +18,6 @@ from flask import redirect
 from flask import url_for
 from flask import make_response
 from flask import request
-from flask import request
 from flask import abort
 from werkzeug.urls import quote as url_quote
 
@@ -32,6 +31,7 @@ from booklab.booklabd import api_app
 from booklab.booklabd import db_books
 from booklab.booklabd import db_system
 from booklab.booklabd import pjroot_location
+from booklab.booklabd import book_form as bkf
 
 from booklab.my_books.books_manager import MyBooks
 
@@ -45,15 +45,47 @@ redirect_prefix = url_quote(
 docs_prefix = os.path.join(STATIC_SITE_ROOT)
 
 
-@api_app.route("/api/newb/")
+@api_app.route("/api/newb/", methods=["GET", "POST"])
 def api_newb():
     """Serve _New book (newb)_ functionality.
     """
-    book_code = request.args.get("code")
     ret_str = f"Page for <b>newb</b><br>"
-    ret_str += f"Request for book with code <b>{book_code}</b><br>"
-    #TODO here should integrate wip static page
-    return ret_str
+    form = bkf.BookInfo()
+    if request.method == "POST" and form.validate():
+        # collect data entered by form
+        bk_code = form.code.data
+        bk_info = {
+            "short_desc": form.short_desc.data,
+            "description": form.description.data,
+            "copyright": form.copyright.data,
+            "site_author": form.site_author.data,
+            "notes": form.notes.data,
+            "closed": form.closed.data
+        }
+        my_book = MyBooks(
+            db = db_books,
+            book_code = bk_code
+        )
+        _ret_op = my_book.createPhysicalBook(
+            bk_code, bk_info
+        )
+        # rebuild books catalog and redirect to it
+        _ = api_bcat()  # ignore return because is not relevant
+        redirect_path = url_quote(redirect_prefix + "/bcat/bcat.html")
+        return redirect(redirect_path)
+    # render newb_template and return it
+    rendered_str = render_template(
+        "newb/newb_template.html",
+        form = form
+    )
+    file_to_write = os.path.join(
+        docs_prefix,
+        "newb/newb.html"
+    )
+    with open(file_to_write, "w") as file:
+        file.write(rendered_str)
+    redirect_path = url_quote(redirect_prefix + "/newb/newb.html")
+    return redirect(redirect_path)
 
 
 @api_app.route("/api/bstatus/")
@@ -200,7 +232,6 @@ def api_bbld(
         abort(404, description = "Book not found, does not physically exist.")
         return # this is not reachable but is left for evidence
     #
-    # here stsrt the active core code
     if operation == "showbld":  # display build page case
         # get console out of last build
         _file = book_data["last_build_location"]
@@ -244,13 +275,15 @@ def api_bbld(
             file.write(rendered_str)
         redirect_path = url_quote(redirect_prefix + "/bbld/bbld.html")
         return redirect(redirect_path)
+    #
     if operation == "finbld":  # callback for build finish case
-        _build_date = str(datetime.utcnow().strftime("%Y-%m-%d"))
+        _build_date = str(datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S"))
         my_book.finishAfterBuild(
             build_date = _build_date,
             exit_code = exit_code
         )
         return ret_str
+    #
     if operation == "startbld":  # start a build 9n background (call `bk_build.sh &` for this book)
         my_book.buildBook()
         redirect_path = url_quote(redirect_prefix + "/bbld/bbld_notification.html")
