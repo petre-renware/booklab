@@ -39,8 +39,7 @@
     - ... [0.12.dev...] update system design doc for this newfunctionality
 * [0.12b0] Delivery Book (`dplb`) functionality
     - ... [0.12.dev2] ...
-    - ... [0.12.dev1] bcat just ref developer JSON version instead of includind here the file 
-        and developer verdion send the file as string instead including
+    - [0.12.dev1] bcat justchg to ref developer JSON version instead of including here the file and developer version send the file as string instead including
     - [0.12.dev0] clean old test data, upd action plan
 
 

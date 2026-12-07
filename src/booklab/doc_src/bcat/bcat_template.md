@@ -42,17 +42,14 @@ Bine ati venit la *Catalogul cartilor dumneavoastra*. Aici puteti vizualiza cart
     </tbody>
 </table>
 
+{% endraw %}
 
 ## [Help](../help/880.30-BCAT_usage.md)
 
 
 ## Catalogul in format JSON
 
-Mai jos este prezentat catalogul cartilor in forma sa "bruta" de fisier-date JSON (actualizarea fizica pe disc poate dura citeva secunde - reincarcati pagina daca este necesar):
+Mai jos este prezentat un link catre catalogul cartilor in forma sa "bruta" de fisier-date JSON:
 
-```json
-{% include '../../my_books/books_catalog.json' %}
-```
-
-{% endraw %}
+[Catalogul in format brut JSON](../developer/books_catalog.json)
 

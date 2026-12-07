@@ -79,6 +79,26 @@
          "notes": "test 2",
          "closed": false,
          "id": 117693056488643590
+      },
+      {
+         "code": "_test2-book",
+         "created_date": "2026-12-07",
+         "created_by": "same as Author",
+         "last_update_date": null,
+         "last_build_date": null,
+         "last_build_exit_code": null,
+         "last_build_location": null,
+         "store_location": null,
+         "preview_url": null,
+         "published_location": null,
+         "nav_file_location": null,
+         "short_desc": "titlu 2",
+         "description": "descriere 2",
+         "copyright": "copyright 2",
+         "site_author": "autor 2",
+         "notes": "note/obs 2",
+         "closed": false,
+         "id": 265389608942260245
       }
    ]
 }
