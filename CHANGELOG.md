@@ -33,13 +33,17 @@
 ### FEATURES
 * Inplement Edit Book Info (`edibi`) functionality
 * Implement Delivery Book (`dpvb`) functionality
+* Implement Book Delete (`bdel`) functionality
 ### CHANGELOG
 * [0.12b...] Edit Book Info (`edibi`) functionality
     - ... [0.12.dev...]
-    - ... [0.12.dev...] update system design doc for this newfunctionality
-* [0.12b0] Delivery Book (`dplb`) functionality
-    - ... [0.12.dev2] ...
-    - [0.12.dev1] bcat justchg to ref developer JSON version instead of including here the file and developer version send the file as string instead including
+    - ... [0.12.dev...] update system design doc for this new functionality
+* [0.12b...] Delivery Book (`dplb`) functionality
+    - ... [0.12.dev...]
+* [0.12b0] Delete Book (`delb`) functionality
+    - ... [0.12.dev3] ...update system design doc for this new functionality
+    - [0.12.dev2] fix developer/ link to bokks catalog to a hard link instead od symbolic one as is now
+    - [0.12.dev1] bcat just chg to ref developer JSON version instead of including here the file and developer version send the file as string instead including
     - [0.12.dev0] clean old test data, upd action plan
 
 
