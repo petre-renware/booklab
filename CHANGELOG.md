@@ -27,6 +27,23 @@
 
 
 
+
+
+## [0.12] - not relesed
+### FEATURES
+* Inplement Edit Book Info (`edibi`) functionality
+* Implement Delivery Book (`dpvb`) functionality
+### CHANGELOG
+* [0.12b...] Edit Book Info (`edibi`) functionality
+    - ... [0.12.dev...]
+    - ... [0.12.dev...] update system design doc for this newfunctionality
+* [0.12b0] Delivery Book (`dplb`) functionality
+    - ... [0.12.dev2] ...
+    - ... [0.12.dev1] bcat just ref developer JSON version instead of includind here the file 
+        and developer verdion send the file as string instead including
+    - [0.12.dev0] clean old test data, upd action plan
+
+
 ## [0.11] - 05.dec.2026
 ### FEATURES
 * Implement New Book (`newb`) functionality
