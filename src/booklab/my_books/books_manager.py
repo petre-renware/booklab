@@ -248,6 +248,7 @@ class MyBooks:
             _data = None
             with open(_catalog_file, "r") as f:
                 _data = f.read()
+            _data = str(_data)
             return _data
 
     def getBookSitePackagePath(self) -> str:

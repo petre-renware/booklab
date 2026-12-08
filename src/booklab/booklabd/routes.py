@@ -17,8 +17,10 @@ from flask import render_template
 from flask import redirect
 from flask import url_for
 from flask import make_response
+from flask import Response
 from flask import request
 from flask import abort
+from flask import jsonify
 from werkzeug.urls import quote as url_quote
 
 from booklab.__version__ import __version__
@@ -292,8 +294,8 @@ def api_bbld(
     return
 
 
-#INFO: route is deprecated as covered by bbld route with parameter
 # @api_app.route("/api/finbld/")
+#INFO: route is deprecated as covered by bbld route with parameter
 
 
 @api_app.route("/api/dplb/")
@@ -345,7 +347,12 @@ def jsonbcat():
         book_code = "_"
      )  # book code argument don't care in this function
     _bcatJSON = my_book.getBooksCatalogJSON(as_file = False)
-    return _bcatJSON
+    resp= Response(
+        response = _bcatJSON,
+        status = 200,
+        mimetype="application/json"
+    )
+    return resp
 
 
 @api_app.route("/api/version/")
