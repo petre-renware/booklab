@@ -34,14 +34,20 @@
 * Inplement Edit Book Info (`edibi`) functionality
 * Implement Delivery Book (`dpvb`) functionality
 * Implement Book Delete (`bdel`) functionality
+### F9X3D BUGS
+* View bookcs catalog as raw JSON format in dynammic mode (just in time)
 ### CHANGELOG
 * [0.12b...] Edit Book Info (`edibi`) functionality
     - ... [0.12.dev...]
     - ... [0.12.dev...] update system design doc for this new functionality
 * [0.12b...] Delivery Book (`dplb`) functionality
     - ... [0.12.dev...]
-* [0.12b0] Delete Book (`delb`) functionality
-    - ... [0.12.dev3] ...update system design doc for this new functionality
+* [0.12b...] Delete Book (`delb`) functionality
+    - ... [0.12.dev...] update system design doc for this new functionality
+* [0.12b4] Fix bookcs catalog view as raw JSON format in dynammic mode (just in time)
+    - ... [0.12.dev...] update static site for "developers -> catalig as JSON" to call route created
+    - ... [0.12.dev...] mk new route to get raw JSON catalog
+    - [0.12.dev3] upd MyBooks new method to return Books Catalog as raw JSON or as file reference
     - [0.12.dev2] fix developer/ link to bokks catalog to a hard link instead od symbolic one as is now
     - [0.12.dev1] bcat just chg to ref developer JSON version instead of including here the file and developer version send the file as string instead including
     - [0.12.dev0] clean old test data, upd action plan

@@ -232,6 +232,24 @@ class MyBooks:
         """
         return self.MY_BOOK_URL
 
+    def getBookCatalogJSON(self,
+        as_file: bool = False
+    ) -> str:
+        """Returns Books catalog as raw JSON.
+
+        Arguments:
+
+        `as_file` specify to return only file reference to catalog as absolute path
+        """
+        _catalog_file = str(MY_BOOKS_ROOT) + "/books_catalog.json"
+        if as_file:  # just file refrence as absolute path
+            return _catalog_file
+        else:  # read content and return
+            _data = None
+            with open(_catalog_file, "r") as f:
+                _data = f.read()
+            return _data
+
     def getBookSitePackagePath(self) -> str:
         """Get book site archive full absolute path.
         """
@@ -249,7 +267,7 @@ class MyBooks:
         Produce file `mkdocs.yml` as being the configuration file to build the book.
         File is writen in book root directory.
 
-        Return:
+        Returns:
 
         - `Results object` reference to `self.results`
 
