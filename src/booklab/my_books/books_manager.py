@@ -232,7 +232,7 @@ class MyBooks:
         """
         return self.MY_BOOK_URL
 
-    def getBookCatalogJSON(self,
+    def getBooksCatalogJSON(self,
         as_file: bool = False
     ) -> str:
         """Returns Books catalog as raw JSON.

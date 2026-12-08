@@ -336,9 +336,21 @@ def api_bcat():
     return redirect(redirect_path)
 
 
+@api_app.route("/api/jsonbcat/")
+def jsonbcat():
+    """Return Books Catalog as raw JSON format.
+    """
+    my_book = MyBooks(
+        db = db_books,
+        book_code = "_"
+     )  # book code argument don't care in this function
+    _bcatJSON = my_book.getBooksCatalogJSON(as_file = False)
+    return _bcatJSON
+
+
 @api_app.route("/api/version/")
 def version():
-    """ Return Booklab application version as pure plain raw text (no html).
+    """Return Booklab application version as pure plain raw text (no html).
     """
     response = make_response(__version__, 200)
     response.mimetype = "text/plain"
