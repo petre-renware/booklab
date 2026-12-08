@@ -51,5 +51,5 @@ Bine ati venit la *Catalogul cartilor dumneavoastra*. Aici puteti vizualiza cart
 
 Mai jos este prezentat un link catre catalogul cartilor in forma sa "bruta" de fisier-date JSON:
 
-[Catalogul in format brut JSON](../developer/books_catalog.json)
+[Catalogul in format brut JSON](/booklab/api/jsonbcat/)
 
