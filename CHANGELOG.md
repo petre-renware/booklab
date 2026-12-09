@@ -45,7 +45,8 @@
     - ... [0.12.dev...]
 * [0.12b...] Delete Book (`delb`) functionality
     - ... [0.12.dev...] update system design doc for this new functionality
-    - ... [0.12.dev...] mk MyBook meth0d to `deleteBook()`
+    - ... [0.12.dev11] final MyBook `deleteBook()`
+    - [0.12.dev10] 1st drsft MyBook `deleteBook()` method to `deleteBook()`
     - [0.12.dev9] mk d4aft route `delb/` to delete a book
     - [0.12.dev8] upd bsatus/ layout to accomodate `Delete Book` button
 * [0.12b7] Fix books catalog view as raw JSON format in dynammic mode (just in time)

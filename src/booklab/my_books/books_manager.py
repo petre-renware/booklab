@@ -487,5 +487,15 @@ class MyBooks:
             self.db_books_catalog.updateById(_bk_ID, bk_catalog_entry)
         return rslt
 
+    def deleteBook(self) -> bool:
+        """Delete a book from catalog and physical location.
+
+        _Lateral effects:_
+
+        - _on disk:_ update current books catalog file
+            (`books_catalog.jsob`) and remove directory for the book.
+        """
+        ...#TODO wip.here...
+        return None
 
 
