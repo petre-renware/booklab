@@ -294,10 +294,6 @@ def api_bbld(
     return
 
 
-# @api_app.route("/api/finbld/")
-#INFO: route is deprecated as covered by bbld route with parameter
-
-
 @api_app.route("/api/dplb/")
 def api_dplb(book_code: str = ...):
     """Serve _Book delivery (dplb)_ functionality.
@@ -366,7 +362,7 @@ def version():
 
 @api_app.route("/")
 def index():
-    """Serve accessing Home route.
+    """Serve accessing application home page.
     This route is an alternate option way (but usually the expected one from an end user) to access static site main / home page.
     """
     redirect_path = w3lib.url.canonicalize_url(
@@ -377,7 +373,7 @@ def index():
 
 @api_app.route("/api/about/")
 def about():
-    """Construct and request for "About Booklab" page.
+    """Construct and request for _About Booklab_ page.
     """
     rendered_str = render_template(
         "about/about_template.html",

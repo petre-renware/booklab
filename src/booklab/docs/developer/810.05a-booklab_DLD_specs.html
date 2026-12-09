@@ -942,9 +942,6 @@
 </li>
 <li><a href="#booklabconfbooklab_ext_url">booklab.conf.booklab_ext_url</a></li>
 <li><a href="#booklabmy_booksbook_template">booklab.my_books.book_template</a></li>
-<li><a href="#booklabmy_books_test_3_bk">booklab.my_books._test_3_bk</a></li>
-<li><a href="#booklabmy_books_test2-book">booklab.my_books._test2-book</a></li>
-<li><a href="#booklabmy_books_test_4">booklab.my_books._test_4</a></li>
 <li><a href="#booklabmy_books">booklab.my_books</a></li>
 <li><a href="#booklabmy_booksbooks_manager">booklab.my_books.books_manager</a><ul>
 <li><a href="#results-objects">Results Objects</a><ul>
@@ -1121,18 +1118,6 @@ By external access is understood all URL parts necessary to expose Booklab appli
 <p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
 <p><a id="booklab.my_books.book_template"></a></p>
 <h1 id="booklabmy_booksbook_template">booklab.my_books.book_template</h1>
-<p>Contains the book template used when create a new book (<code>newb</code> funxtion, <code>/api/newb/</code> booklabd route).</p>
-<p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
-<p><a id="booklab.my_books._test_3_bk"></a></p>
-<h1 id="booklabmy_books_test_3_bk">booklab.my_books._test_3_bk</h1>
-<p>Contains the book template used when create a new book (<code>newb</code> funxtion, <code>/api/newb/</code> booklabd route).</p>
-<p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
-<p><a id="booklab.my_books._test2-book"></a></p>
-<h1 id="booklabmy_books_test2-book">booklab.my_books._test2-book</h1>
-<p>Contains the book template used when create a new book (<code>newb</code> funxtion, <code>/api/newb/</code> booklabd route).</p>
-<p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
-<p><a id="booklab.my_books._test_4"></a></p>
-<h1 id="booklabmy_books_test_4">booklab.my_books._test_4</h1>
 <p>Contains the book template used when create a new book (<code>newb</code> funxtion, <code>/api/newb/</code> booklabd route).</p>
 <p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
 <p><a id="booklab.my_books"></a></p>
@@ -1435,14 +1420,14 @@ route <code>/api/bbld/finbld/ ..:</code> sending all neccesary query parameters.
 <div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
 </span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="k">def</span> <span class="nf">index</span><span class="p">()</span>
 </span></code></pre></div>
-<p>Serve accessing Home route.
+<p>Serve accessing application home page.
 This route is an alternate option way (but usually the expected one from an end user) to access static site main / home page.</p>
 <p><a id="booklab.booklabd.routes.about"></a></p>
 <h4 id="about">about</h4>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/about/&quot;</span><span class="p">)</span>
 </span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="k">def</span> <span class="nf">about</span><span class="p">()</span>
 </span></code></pre></div>
-<p>Construct and request for "About Booklab" page.</p>
+<p>Construct and request for <em>About Booklab</em> page.</p>
 <p><a id="booklab.booklabd.app_init"></a></p>
 <h1 id="booklabbooklabdapp_init">booklab.booklabd.app_init</h1>
 <p><strong>app_init</strong> module that initialize <code>booklabd</code> application</p>

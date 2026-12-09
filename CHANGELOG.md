@@ -45,7 +45,7 @@
     - ... [0.12.dev...]
 * [0.12b...] Delete Book (`delb`) functionality
     - ... [0.12.dev...] update system design doc for this new functionality
-* [0.12b4] Fix bookcs catalog view as raw JSON format in dynammic mode (just in time)
+* [0.12b7] Fix books catalog view as raw JSON format in dynammic mode (just in time)
     - [0.12.dev6] upd route jsonbcat/ to format response as JSON mime-type
     - [0.12.dev5] upd static site for "developers -> catalog as JSON" to call route created
     - [0.12.dev4] mk route `jsonbcat/` that returns Books catalog as JSON
