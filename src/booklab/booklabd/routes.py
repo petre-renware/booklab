@@ -17,8 +17,10 @@ from flask import render_template
 from flask import redirect
 from flask import url_for
 from flask import make_response
+from flask import Response
 from flask import request
 from flask import abort
+from flask import jsonify
 from werkzeug.urls import quote as url_quote
 
 from booklab.__version__ import __version__
@@ -292,10 +294,6 @@ def api_bbld(
     return
 
 
-#INFO: route is deprecated as covered by bbld route with parameter
-# @api_app.route("/api/finbld/")
-
-
 @api_app.route("/api/dplb/")
 def api_dplb(book_code: str = ...):
     """Serve _Book delivery (dplb)_ functionality.
@@ -336,9 +334,26 @@ def api_bcat():
     return redirect(redirect_path)
 
 
+@api_app.route("/api/jsonbcat/")
+def jsonbcat():
+    """Return Books Catalog as raw JSON format.
+    """
+    my_book = MyBooks(
+        db = db_books,
+        book_code = "_"
+     )  # book code argument don't care in this function
+    _bcatJSON = my_book.getBooksCatalogJSON(as_file = False)
+    resp= Response(
+        response = _bcatJSON,
+        status = 200,
+        mimetype="application/json"
+    )
+    return resp
+
+
 @api_app.route("/api/version/")
 def version():
-    """ Return Booklab application version as pure plain raw text (no html).
+    """Return Booklab application version as pure plain raw text (no html).
     """
     response = make_response(__version__, 200)
     response.mimetype = "text/plain"
@@ -347,7 +362,7 @@ def version():
 
 @api_app.route("/")
 def index():
-    """Serve accessing Home route.
+    """Serve accessing application home page.
     This route is an alternate option way (but usually the expected one from an end user) to access static site main / home page.
     """
     redirect_path = w3lib.url.canonicalize_url(
@@ -358,7 +373,7 @@ def index():
 
 @api_app.route("/api/about/")
 def about():
-    """Construct and request for "About Booklab" page.
+    """Construct and request for _About Booklab_ page.
     """
     rendered_str = render_template(
         "about/about_template.html",
