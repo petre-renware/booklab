@@ -54,6 +54,7 @@ Aici puteti consulta detaliile cartii **{{ book_data.short_desc }}** (cod `{{ bo
 [Pagina Generare carte](/booklab/api/bbld/showbld/?code={{ book_data.code }}){ .md-button .md-button--primary }
 [Livrare carte](/booklab/api/dplb/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
+[Stergere carte](/booklab/api/delb/?code={{ book_data.code }}){ .md-button .md-button--danger }
 
 ## [Help](../help/880.30-BSTATUS_usage.md)
 
