@@ -45,6 +45,8 @@
     - ... [0.12.dev...]
 * [0.12b...] Delete Book (`delb`) functionality
     - ... [0.12.dev...] update system design doc for this new functionality
+    - ...wip... [0.12.dev8] 
+        upd bsatus/ layout to accomodate `Delete Book` button
 * [0.12b7] Fix books catalog view as raw JSON format in dynammic mode (just in time)
     - [0.12.dev6] upd route jsonbcat/ to format response as JSON mime-type
     - [0.12.dev5] upd static site for "developers -> catalog as JSON" to call route created
