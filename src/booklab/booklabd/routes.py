@@ -47,6 +47,24 @@ redirect_prefix = url_quote(
 docs_prefix = os.path.join(STATIC_SITE_ROOT)
 
 
+@api_app.route("/api/delb/")
+def api_delb(book_code: str = ...):
+    """Serve _Book delete (delb)_ functionality.
+
+    **Query parameters:** `code` for database `boook_code`
+    """
+    if (book_code is ...) or (book_code is None):
+        book_code = request.args.get("code", type = str)
+        if not book_code:
+            abort(404, description = "No Book specified.")
+            return
+    #TODO before getting book test if status.closed is true and if then return a 400 err "Book not editable"
+    ret_str = f"Page for <b>delb</b><br>"
+    ret_str += f"Request for book with code <b>{book_code}</b><br>"
+    #TODO here should integrate wip static page
+    return ret_str
+
+
 @api_app.route("/api/newb/", methods=["GET", "POST"])
 def api_newb():
     """Serve _New book (newb)_ functionality.
