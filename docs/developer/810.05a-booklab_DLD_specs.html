@@ -1352,10 +1352,14 @@ route <code>/api/bbld/finbld/ ..:</code> sending all neccesary query parameters.
 <p><a id="booklab.booklabd.routes.api_delb"></a></p>
 <h4 id="api_delb">api_delb</h4>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/delb/&quot;</span><span class="p">)</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">def</span> <span class="nf">api_delb</span><span class="p">(</span><span class="n">book_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/delb/&lt;string:operation&gt;/&quot;</span><span class="p">)</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">def</span> <span class="nf">api_delb</span><span class="p">(</span><span class="n">operation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">book_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Serve <em>Book delete (delb)</em> functionality.</p>
 <p><strong>Query parameters:</strong> <code>code</code> for database <code>boook_code</code></p>
+<p><code>operation</code> used for async execution:
+    - "start" when start execution
+    - "finish" callback when execution finished</p>
 <p><a id="booklab.booklabd.routes.api_newb"></a></p>
 <h4 id="api_newb">api_newb</h4>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/newb/&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
@@ -1401,13 +1405,17 @@ route <code>/api/bbld/finbld/ ..:</code> sending all neccesary query parameters.
 <p>Serve <em>Book build (bbld)</em> functionality.</p>
 <p><strong>Query parameters:</strong></p>
 <ul>
-<li><code>operation</code> fot build exact operation as:</li>
+<li><code>operation</code> fot build exact operation as:<ul>
 <li>"" display main building page</li>
 <li>"startbld" start a build process in backgroud</li>
 <li>"finbld" callbak when build process ends</li>
-<li>Next parameters are relevant only for "finbld" operation (otherwise are ignored):</li>
+</ul>
+</li>
+<li>Next parameters are relevant only for "finbld" operation (otherwise are ignored):<ul>
 <li><code>code</code> for database <code>boook_code</code></li>
 <li><code>exit_code</code> exit code of buildind process when calkback in called</li>
+</ul>
+</li>
 </ul>
 <p><a id="booklab.booklabd.routes.api_dplb"></a></p>
 <h4 id="api_dplb">api_dplb</h4>

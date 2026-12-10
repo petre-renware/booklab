@@ -48,19 +48,28 @@ docs_prefix = os.path.join(STATIC_SITE_ROOT)
 
 
 @api_app.route("/api/delb/")
-def api_delb(book_code: str = ...):
+@api_app.route("/api/delb/<string:operation>/")
+def api_delb(
+    operation: str = ...,
+    book_code: str = ...
+):
     """Serve _Book delete (delb)_ functionality.
 
     **Query parameters:** `code` for database `boook_code`
+
+    `operation` used for async execution:
+        - "start" when start execution
+        - "finish" callback when execution finished
     """
     if (book_code is ...) or (book_code is None):
         book_code = request.args.get("code", type = str)
         if not book_code:
             abort(404, description = "No Book specified.")
             return
-    #TODO before getting book test if status.closed is true and if then return a 400 err "Book not editable"
     ret_str = f"Page for <b>delb</b><br>"
-    ret_str += f"Request for book with code <b>{book_code}</b><br>"
+    ret_str += f"Request for book with <b>{book_code=}</b> and <b>{operation=}</b><br>"
+    if (operation is ...) or (operation == ""):
+        ...
     #TODO here should integrate wip static page
     return ret_str
 
@@ -220,12 +229,12 @@ def api_bbld(
     **Query parameters:**
 
     - `operation` fot build exact operation as:
-      - "" display main building page
-      - "startbld" start a build process in backgroud
-      - "finbld" callbak when build process ends
+        - "" display main building page
+        - "startbld" start a build process in backgroud
+        - "finbld" callbak when build process ends
     - Next parameters are relevant only for "finbld" operation (otherwise are ignored):
-      - `code` for database `boook_code`
-      - `exit_code` exit code of buildind process when calkback in called
+        - `code` for database `boook_code`
+        - `exit_code` exit code of buildind process when calkback in called
     """
     if (book_code is ...) or (book_code is None):
         book_code = request.args.get("code", type = str)

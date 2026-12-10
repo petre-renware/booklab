@@ -46,8 +46,7 @@
 * [0.12b...] Delete Book (`delb`) functionality
     - ... [0.12.dev...] update system design doc for this new functionality
     - ... [0.12.dev...] final MyBook `deleteBook()`
-    - ... [0.12.dev12] mk script `bk_delete.sh` to delete book / directory where script is located
-        ***cpy it to examples book
+    - [0.12.dev12] 2nd draft route delb/: introduce parameters for start and finish to run async 
     - [0.12.dev11] fix mispeliing errs
     - [0.12.dev10] 1st drsft MyBook `deleteBook()` method to `deleteBook()`
     - [0.12.dev9] mk d4aft route `delb/` to delete a book
