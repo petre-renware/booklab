@@ -57,7 +57,7 @@ def api_delb(
 
     **Query parameters:** `code` for database `boook_code`
 
-    `operation` used for async execution:
+    - `operation` used for async execution:
         - "start" when start execution
         - "finish" callback when execution finished
     """
@@ -66,11 +66,16 @@ def api_delb(
         if not book_code:
             abort(404, description = "No Book specified.")
             return
+    if (operation is ...) or (operation == ""):
+        operation = "start"
     ret_str = f"Page for <b>delb</b><br>"
     ret_str += f"Request for book with <b>{book_code=}</b> and <b>{operation=}</b><br>"
-    if (operation is ...) or (operation == ""):
-        ...
-    #TODO here should integrate wip static page
+    #
+    if operation == "start":
+        ... #TODO
+    #
+    elif operation == "finish":
+        ...#TODO
     return ret_str
 
 

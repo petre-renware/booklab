@@ -1357,9 +1357,13 @@ route <code>/api/bbld/finbld/ ..:</code> sending all neccesary query parameters.
 </span></code></pre></div>
 <p>Serve <em>Book delete (delb)</em> functionality.</p>
 <p><strong>Query parameters:</strong> <code>code</code> for database <code>boook_code</code></p>
-<p><code>operation</code> used for async execution:
-    - "start" when start execution
-    - "finish" callback when execution finished</p>
+<ul>
+<li><code>operation</code> used for async execution:<ul>
+<li>"start" when start execution</li>
+<li>"finish" callback when execution finished</li>
+</ul>
+</li>
+</ul>
 <p><a id="booklab.booklabd.routes.api_newb"></a></p>
 <h4 id="api_newb">api_newb</h4>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/newb/&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
@@ -1523,7 +1527,7 @@ package.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 9, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 10, 2026</span>
       
     
   </small>
