@@ -31,10 +31,10 @@
 
 ## [0.12] - not relesed
 ### FEATURES
-* Inplement Edit Book Info (`edibi`) functionality
+* Implement Edit Book Info (`edibi`) functionality
 * Implement Delivery Book (`dpvb`) functionality
 * Implement Book Delete (`bdel`) functionality
-### F9X3D BUGS
+### FIXED BUGS
 * View bookcs catalog as raw JSON format in dynammic mode (just in time)
 ### CHANGELOG
 * [0.12b...] Edit Book Info (`edibi`) functionality
@@ -45,7 +45,10 @@
     - ... [0.12.dev...]
 * [0.12b...] Delete Book (`delb`) functionality
     - ... [0.12.dev...] update system design doc for this new functionality
-    - ... [0.12.dev11] final MyBook `deleteBook()`
+    - ... [0.12.dev...] final MyBook `deleteBook()`
+    - ... [0.12.dev12] mk script `bk_delete.sh` to delete book / directory where script is located
+        ***cpy it to examples book
+    - [0.12.dev11] fix mispeliing errs
     - [0.12.dev10] 1st drsft MyBook `deleteBook()` method to `deleteBook()`
     - [0.12.dev9] mk d4aft route `delb/` to delete a book
     - [0.12.dev8] upd bsatus/ layout to accomodate `Delete Book` button
