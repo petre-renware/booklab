@@ -45,8 +45,9 @@
     - ... [0.12.dev...]
 * [0.12b...] Delete Book (`delb`) functionality
     - ... [0.12.dev...] update system design doc for this new functionality
-    - ... [0.12.dev...] final MyBook `deleteBook()`
-    - ... [0.12.dev...] final `bk_delete.sh`in book_template
+    - ... [0.12.dev...] 3rd route delb/
+    - ... [0.12.dev18] 3rd MyBook `deleteBook()` complete start operation
+    - [0.12.dev17] 2nd MyBook `deleteBook() introduce argunent <operation: start / finish>`
     - [0.12.dev16] final `bk_delete.sh`
     - [0.12.dev15] 3rd draft `bk_delete.sh` check if book code provided as argument 1
     - [0.12.dev14] 2nd draft `bk_delete.sh` move in MyBooks root to avoid self deletion which could create errors

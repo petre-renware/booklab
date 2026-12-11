@@ -487,15 +487,33 @@ class MyBooks:
             self.db_books_catalog.updateById(_bk_ID, bk_catalog_entry)
         return rslt
 
-    def deleteBook(self) -> bool:
+    def deleteBook(self,
+        operation: str = "start"
+    ) -> bool:
         """Delete a book from catalog and physical location.
+
+        Arguments:
+
+        - `operation` requested operation as:
+            - "start" async physically delete book (directory where is located)
+            - "finish" delete book from catalog
 
         _Lateral effects:_
 
         - _on disk:_ update current books catalog file
             (`books_catalog.jsob`) and remove directory for the book.
         """
-        ...#TODO wip.here...
-        return None
+        #
+        if operation == "start":
+            ... #TODO wip.here...
+            return "start req..." #....
+        #
+        if operation == "finish":
+            bk_data = self.getBook()
+            ... #TODO next wip...
+            return "finish req..." #....
+        return None  # unexpected exit
+
+
 
 

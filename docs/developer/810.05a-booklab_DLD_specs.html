@@ -942,6 +942,7 @@
 </li>
 <li><a href="#booklabconfbooklab_ext_url">booklab.conf.booklab_ext_url</a></li>
 <li><a href="#booklabmy_booksbook_template">booklab.my_books.book_template</a></li>
+<li><a href="#booklabmy_booksmybk_1">booklab.my_books.mybk_1</a></li>
 <li><a href="#booklabmy_books">booklab.my_books</a></li>
 <li><a href="#booklabmy_booksbooks_manager">booklab.my_books.books_manager</a><ul>
 <li><a href="#results-objects">Results Objects</a><ul>
@@ -1120,6 +1121,10 @@ By external access is understood all URL parts necessary to expose Booklab appli
 <p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
 <p><a id="booklab.my_books.book_template"></a></p>
 <h1 id="booklabmy_booksbook_template">booklab.my_books.book_template</h1>
+<p>Contains the book template used when create a new book (<code>newb</code> funxtion, <code>/api/newb/</code> booklabd route).</p>
+<p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
+<p><a id="booklab.my_books.mybk_1"></a></p>
+<h1 id="booklabmy_booksmybk_1">booklab.my_books.mybk_1</h1>
 <p>Contains the book template used when create a new book (<code>newb</code> funxtion, <code>/api/newb/</code> booklabd route).</p>
 <p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
 <p><a id="booklab.my_books"></a></p>
@@ -1308,13 +1313,19 @@ route <code>/api/bbld/finbld/ ..:</code> sending all neccesary query parameters.
 </ul>
 <p><a id="booklab.my_books.books_manager.MyBooks.deleteBook"></a></p>
 <h4 id="deletebook">deleteBook</h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">def</span> <span class="nf">deleteBook</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">def</span> <span class="nf">deleteBook</span><span class="p">(</span><span class="n">operation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;start&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
 </span></code></pre></div>
 <p>Delete a book from catalog and physical location.</p>
+<p><strong>Arguments</strong>:</p>
+<ul>
+<li><code>operation</code> requested operation as:</li>
+<li>"start" async physically delete book (directory where is located)</li>
+<li>"finish" delete book from catalog</li>
+</ul>
 <p><em>Lateral effects:</em></p>
 <ul>
 <li><em>on disk:</em> update current books catalog file
-    (<code>books_catalog.jsob</code>) and remove directory for the book.</li>
+  (<code>books_catalog.jsob</code>) and remove directory for the book.</li>
 </ul>
 <p><a id="booklab.my_books.example"></a></p>
 <h1 id="booklabmy_booksexample">booklab.my_books.example</h1>
