@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 ##
-## script used to build the book from current directory
+## script used to delete a book: its directory and from catalog
 #@ Author: Petre Iordanescu (petre.iordanescu@gmail.com)
 ##
 
@@ -8,11 +8,13 @@ echo Start delete book @ `date`
 $(pdm venv activate)
 BOOK_DIR=`pwd`/`dirname $0`
 cd $BOOK_DIR
-cd ..  # move up to make deletion
-BOOK_CODE=$(basename `pwd`)
+# BOOK_CODE=$(basename `pwd`)
+BOOK_CODE=$1  # retrieved from first parameter
 
 echo Working directory is $(pwd)
 echo Book code is: $BOOK_CODE
+
+exit #...tst ..        
 
 # - variant with filename as <datetime>
 # OUT_FILENAME=$(date +%Y%m%dh%H%M)
