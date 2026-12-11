@@ -47,6 +47,7 @@
     - ... [0.12.dev...] update system design doc for this new functionality
     - ... [0.12.dev...] final MyBook `deleteBook()`
     - ... [0.12.dev...] final `bk_delete.sh`in book_template
+    - [0.12.dev16] final `bk_delete.sh`
     - [0.12.dev15] 3rd draft `bk_delete.sh` check if book code provided as argument 1
     - [0.12.dev14] 2nd draft `bk_delete.sh` move in MyBooks root to avoid self deletion which could create errors
     - [0.12.dev13] 1st draft `bk_delete.sh`in book_template
