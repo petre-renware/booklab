@@ -8,7 +8,14 @@ echo Start delete book @ `date`
 $(pdm venv activate)
 BOOK_DIR=`pwd`/`dirname $0`
 cd $BOOK_DIR
-# BOOK_CODE=$(basename `pwd`)
+# BOOK_CODE=$(basename `pwd`)  #version used when located in book directory
+
+if [ -z "$1" ]
+  then
+    echo "Specificati codul cartii..."
+    exit 1
+fi
+
 BOOK_CODE=$1  # retrieved from first parameter
 
 echo Working directory is $(pwd)
