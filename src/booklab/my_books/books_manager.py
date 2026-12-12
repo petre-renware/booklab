@@ -503,14 +503,26 @@ class MyBooks:
         - _on disk:_ update current books catalog file
             (`books_catalog.jsob`) and remove directory for the book.
         """
+        bk_data = self.getBook()
+        if not bk_data:
+            return False
+        bk_id = bk_data["id"]
         #
         if operation == "start":
-            ... #TODO wip.here...
-            return "start req..." #....
+            _cmd_path = str(MY_BOOKS_ROOT) + "/"
+            _cmd = _cmd_path + \
+                "bk_delete.sh " + \
+                self.book_code + \
+                " &"
+            _ex_code = subprocess.run(
+                _cmd,
+                shell = "True",
+                cwd = _cmd_path
+            ).returncode
+            return bool(_ex_code)
         #
         if operation == "finish":
-            bk_data = self.getBook()
-            ... #TODO next wip...
+            ... #TODO del bk with id=bk_id
             return "finish req..." #....
         return None  # unexpected exit
 

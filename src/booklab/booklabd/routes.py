@@ -70,11 +70,17 @@ def api_delb(
         operation = "start"
     ret_str = f"Page for <b>delb</b><br>"
     ret_str += f"Request for book with <b>{book_code=}</b> and <b>{operation=}</b><br>"
+    my_book = MyBooks(
+        db = db_books,
+        book_code = book_code
+    )
     #
     if operation == "start":
-        ... #TODO
+        _ex_code = my_book.deleteBook("start")
+        redirect_path = url_quote(redirect_prefix + "/bcat/")
+        return redirect(redirect_path)
     #
-    elif operation == "finish":
+    if operation == "finish":
         ...#TODO
     return ret_str
 
