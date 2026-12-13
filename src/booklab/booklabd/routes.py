@@ -82,6 +82,11 @@ def api_delb(
     #
     if operation == "finish":
         ...#TODO
+        _ex_code = my_book.deleteBook("finish")
+        if not ex_code:  # NOT is because UNIX convenention of return from execution (0 if ok)
+            redirect_path = url_quote(redirect_prefix + "/bcat/")
+            return redirect(redirect_path)
+        return "Carte nesteasa.Exista inca fizic... (aceasya esteo eroare asa ca va trebui sa o stergeti manual ...)"
     return ret_str
 
 

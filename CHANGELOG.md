@@ -45,7 +45,7 @@
     - ... [0.12.dev...]
 * [0.12b...] Delete Book (`delb`) functionality
     - ... [0.12.dev...] update system design doc for this new functionality
-    - ... [0.12.dev21...] upd route delb/ "finish" operation
+    - [0.12.dev21] upd route delb/ "finish" operation
     - [0.12.dev20] clean finished code
     - [0.12.dev19] upd MyBook `deleteBook() close "finish" book operation
     - [0.12.dev18] upd MyBook `deleteBook() close "start" book operation
