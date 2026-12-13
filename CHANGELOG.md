@@ -45,9 +45,8 @@
     - ... [0.12.dev...]
 * [0.12b...] Delete Book (`delb`) functionality
     - ... [0.12.dev...] update system design doc for this new functionality
-    - ... [0.12.dev...] 3rd route delb/
-    - ... [0.12.dev...] 4th MyBook `deleteBook() 
-        close "finish" book operation
+    - ... [0.12.dev...] 3rd route delb/ "finish" operation
+    - [0.12.dev19] 4th MyBook `deleteBook() close "finish" book operation
     - [0.12.dev18] 3rd MyBook `deleteBook() close "start" book operation
     - [0.12.dev17] 2nd MyBook `deleteBook() introduce argument <operation: start / finish>`
     - [0.12.dev16] final `bk_delete.sh`

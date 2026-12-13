@@ -507,9 +507,9 @@ class MyBooks:
         if not bk_data:
             return False
         bk_id = bk_data["id"]
+        _cmd_path = str(MY_BOOKS_ROOT) + "/"
         #
         if operation == "start":
-            _cmd_path = str(MY_BOOKS_ROOT) + "/"
             _cmd = _cmd_path + \
                 "bk_delete.sh " + \
                 self.book_code + \
@@ -522,8 +522,10 @@ class MyBooks:
             return bool(_ex_code)
         #
         if operation == "finish":
-            ... #TODO del bk with id=bk_id
-            return "finish req..." #....
+            if os.path.exists(_cmd_path + self.book_code):
+                return "Finish DELETE operation - book exists as physycal path. Please recrete it to add in catalog." #....
+            self.db_books_catalog.deleteById(bk_id)
+            return True
         return None  # unexpected exit
 
 
