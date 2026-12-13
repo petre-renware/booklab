@@ -45,17 +45,18 @@
     - ... [0.12.dev...]
 * [0.12b...] Delete Book (`delb`) functionality
     - ... [0.12.dev...] update system design doc for this new functionality
-    - ... [0.12.dev...] 3rd route delb/ "finish" operation
-    - [0.12.dev19] 4th MyBook `deleteBook() close "finish" book operation
-    - [0.12.dev18] 3rd MyBook `deleteBook() close "start" book operation
-    - [0.12.dev17] 2nd MyBook `deleteBook() introduce argument <operation: start / finish>`
+    - ... [0.12.dev21...] upd route delb/ "finish" operation
+    - [0.12.dev20] clean finished code
+    - [0.12.dev19] upd MyBook `deleteBook() close "finish" book operation
+    - [0.12.dev18] upd MyBook `deleteBook() close "start" book operation
+    - [0.12.dev17] upd MyBook `deleteBook() introduce argument <operation: start / finish>`
     - [0.12.dev16] final `bk_delete.sh`
-    - [0.12.dev15] 3rd draft `bk_delete.sh` check if book code provided as argument 1
-    - [0.12.dev14] 2nd draft `bk_delete.sh` move in MyBooks root to avoid self deletion which could create errors
-    - [0.12.dev13] 1st draft `bk_delete.sh`in book_template
-    - [0.12.dev12] 2nd draft route delb/: introduce parameters for start and finish to run async 
+    - [0.12.dev15] upd `bk_delete.sh` check if book code provided as argument 1
+    - [0.12.dev14] upd `bk_delete.sh` move in MyBooks root to avoid self deletion which could create errors
+    - [0.12.dev13] 1st `bk_delete.sh`in book_template
+    - [0.12.dev12] upd route delb/: introduce parameters for start and finish to run async 
     - [0.12.dev11] fix mispeliing errs
-    - [0.12.dev10] 1st drsft MyBook `deleteBook()` method to `deleteBook()`
+    - [0.12.dev10] mk drsft MyBook `deleteBook()` method to `deleteBook()`
     - [0.12.dev9] mk d4aft route `delb/` to delete a book
     - [0.12.dev8] upd bsatus/ layout to accomodate `Delete Book` button
 * [0.12b7] Fix books catalog view as raw JSON format in dynammic mode (just in time)

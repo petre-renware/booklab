@@ -72,6 +72,7 @@ class MyBooks:
         exit_text = None,
     )  # Keep result of last run method (for methods that should return composite result).
 
+
     def __init__(
             self, db: pysondb,
             book_code: str
@@ -109,6 +110,7 @@ class MyBooks:
             exit_code = None,
             exit_text = None
         )
+
 
     def getBook(self) -> dict | None:
         """Check for a given book code that is not None, exists in database and is exactly 1 record.
@@ -149,6 +151,7 @@ class MyBooks:
         else:
             return None
 
+
     def getBookNav(
             self,
             format: str = None
@@ -184,6 +187,7 @@ class MyBooks:
             return yaml_nav_data
         return None  # If get here its a bug due to logic error.
 
+
     def wrBookNav(self) -> bool:
         """Write out file "book_navigation.yml".
 
@@ -218,6 +222,7 @@ class MyBooks:
             return False
         return True
 
+
     def getBookPath(self) -> str:
         """Get absolute path of current book root directory.
         """
@@ -227,10 +232,12 @@ class MyBooks:
         else:
             return None
 
+
     def getBookURL(self) -> str:
         """Get preview URL (redirectable as is) for current book_code.
         """
         return self.MY_BOOK_URL
+
 
     def getBooksCatalogJSON(self,
         as_file: bool = False
@@ -251,6 +258,7 @@ class MyBooks:
             _data = str(_data)
             return _data
 
+
     def getBookSitePackagePath(self) -> str:
         """Get book site archive full absolute path.
         """
@@ -262,6 +270,7 @@ class MyBooks:
         if os.path.isfile(_bk_site_arch_file):  # chk if fike exists
             return None
         return _bk_site_arch_file
+
 
     def renderBookConfig(self) -> Results:
         """Render current book configuration file.
@@ -370,6 +379,7 @@ class MyBooks:
         )
         return self.results
 
+
     def buildBook(self) -> None:
         """Build (mkdocs build) current boook.
 
@@ -392,6 +402,7 @@ class MyBooks:
             shell = "True",
             cwd = _cmd_path)
         return
+
 
     def finishAfterBuild(self,
         build_date: str,
@@ -423,6 +434,7 @@ class MyBooks:
             data_to_wr
         )
         return
+
 
     def createPhysicalBook(self,
         bk_code: str,
@@ -487,6 +499,7 @@ class MyBooks:
             self.db_books_catalog.updateById(_bk_ID, bk_catalog_entry)
         return rslt
 
+
     def deleteBook(self,
         operation: str = "start"
     ) -> bool:
@@ -523,7 +536,8 @@ class MyBooks:
         #
         if operation == "finish":
             if os.path.exists(_cmd_path + self.book_code):
-                return "Finish DELETE operation - book exists as physycal path. Please recrete it to add in catalog." #....
+                print("Finish DELETE operation - book exists as physycal path. Please recrete it to add in catalog.")
+                return False
             self.db_books_catalog.deleteById(bk_id)
             return True
         return None  # unexpected exit
