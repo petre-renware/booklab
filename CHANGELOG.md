@@ -43,7 +43,8 @@
     - ... [0.12.dev...] mk new route `edibinfo/` to get raw JSON catalog
 * [0.12b...] Delivery Book (`dplb`) functionality
     - ... [0.12.dev...] route dplb/ to send file from book build/ directory
-    - ... [0.12.dev...] upd MyBooks to return link to .../build/<book_code>.site.tar file
+        use getBookBuiltSite()
+    - [0.12.dev24] upd MyBooks to return link to .../build/<book_code>.site.tar file as method `getBookBuiltSite()`
 * [0.12b23] Delete Book (`delb`) functionality (+ release in development branch)
     - [0.12.dev22] update system design doc for this new functionality
     - [0.12.dev21] upd route delb/ "finish" operation

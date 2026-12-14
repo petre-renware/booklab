@@ -58,6 +58,7 @@ def api_delb(
     **Query parameters:** `code` for database `boook_code`
 
     - `operation` used for async execution:
+
         - "start" when start execution
         - "finish" callback when execution finished
     """
@@ -81,7 +82,6 @@ def api_delb(
         return redirect(redirect_path)
     #
     if operation == "finish":
-        ...#TODO
         _ex_code = my_book.deleteBook("finish")
         if not ex_code:  # NOT is because UNIX convenention of return from execution (0 if ok)
             redirect_path = url_quote(redirect_prefix + "/bcat/")
