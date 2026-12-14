@@ -1082,6 +1082,9 @@
 <p><strong>NEWB</strong> - functionalitatile destinata crearii unei carti noi</p>
 </li>
 <li>
+<p><strong>DELB</strong> - functionalitatile destinata stergerii unei carti</p>
+</li>
+<li>
 <p><strong>EDTM</strong> - modul destinat crearii si editarii continutului efectiv al unui material sau a incarcarii materialului din fisier extern</p>
 </li>
 <li>
@@ -1106,6 +1109,7 @@
 <pre class="mermaid"><code>graph TD
     bklab([BookLab])
     newb[[NEWB \n Carte noua]]
+    delb[[DELB \n Stergere carte]]
     edtm[[EDTM \n Creare Editare \n documente]]
     orgm[[ORGM \n Organizare \n documente]]
     prvm[[PRVB \n Previzualizare \n carte]]
@@ -1113,6 +1117,7 @@
     hlps[[HLPS \n Manuale \n aplicatie]]
 
     bklab ---- newb
+    bklab ---- delb
     bklab ---- edtm
     bklab ---- orgm
     bklab ---- prvm
