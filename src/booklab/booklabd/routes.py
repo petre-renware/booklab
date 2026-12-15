@@ -350,8 +350,16 @@ def api_dplb(book_code: str = ...):
             return
     ret_str = f"Page for <b>dplb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
-    #TODO here should integrate wip static page
-    return ret_str
+    my_book = MyBooks(
+        db = db_books,
+        book_code = book_code
+    )
+    ... #TODO ...wip.here
+    _bk_site = my_book.getBookBuiltSite()
+    if _bk_site is None:  # nothing to download
+        return "Nu a fost inca construita (build) cartea..."
+    ret_str += f"<br>Site packagefile {_bk_site=}"
+    return ret_str #TODO ...need.upd
 
 
 @api_app.route("/api/bcat/")
