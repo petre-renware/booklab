@@ -21,6 +21,7 @@ from flask import Response
 from flask import request
 from flask import abort
 from flask import jsonify
+from flask import send_file
 from werkzeug.urls import quote as url_quote
 
 from booklab.__version__ import __version__
@@ -58,6 +59,7 @@ def api_delb(
     **Query parameters:** `code` for database `boook_code`
 
     - `operation` used for async execution:
+
         - "start" when start execution
         - "finish" callback when execution finished
     """
@@ -81,7 +83,6 @@ def api_delb(
         return redirect(redirect_path)
     #
     if operation == "finish":
-        ...#TODO
         _ex_code = my_book.deleteBook("finish")
         if not ex_code:  # NOT is because UNIX convenention of return from execution (0 if ok)
             redirect_path = url_quote(redirect_prefix + "/bcat/")
@@ -339,7 +340,7 @@ def api_bbld(
 
 @api_app.route("/api/dplb/")
 def api_dplb(book_code: str = ...):
-    """Serve _Book delivery (dplb)_ functionality.
+    """Serve _Book delivery / download (dplb)_ functionality.
 
     **Query parameters:** `code` for database `boook_code`
     """
@@ -350,8 +351,17 @@ def api_dplb(book_code: str = ...):
             return
     ret_str = f"Page for <b>dplb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
-    #TODO here should integrate wip static page
-    return ret_str
+    my_book = MyBooks(
+        db = db_books,
+        book_code = book_code
+    )
+    _bk_site = my_book.getBookBuiltSite()
+    if _bk_site is None:  # nothing to download
+        return "Nu a fost inca construita (build) cartea..."
+    return send_file(
+        _bk_site,
+        as_attachment = True
+    )
 
 
 @api_app.route("/api/bcat/")

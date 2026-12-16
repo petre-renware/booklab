@@ -436,6 +436,24 @@ class MyBooks:
         return
 
 
+    def getBookBuiltSite(self,
+    ) -> str | None:
+        """Returns the archive of site built basically in order to be downloaded
+        This method wiill return the absolute path of file.
+        """
+        _site_archieve = None
+        _site_archieve = self.getBookPath()
+        if not _site_archieve:
+            return None
+        _site_archieve += "/builds/" \
+            + self.book_code \
+            + ".site.tar"
+        if os.path.exists(_site_archieve):
+            return _site_archieve
+        else:
+            return None
+
+
     def createPhysicalBook(self,
         bk_code: str,
         bk_info: dict

@@ -24,26 +24,35 @@
 ## ... #TODO future things:
 * tbd... Jupiter Notebooks
 * tbd... ref command "Verificare" (code-name `bstatus`):
+* tbd... [0.12.dev...] upd book build/ to include also the full book archieve as subject to EXPORT to other system (the book complete directory as is now): <bk_code>.export.tar
 
 
-
-
-
-## [0.12] - not relesed
+## [0.13] - future...
 ### FEATURES
 * Implement Edit Book Info (`edibi`) functionality
-* Implement Delivery Book (`dpvb`) functionality
+### FIXED BUGS
+* View bookcs catalog as raw JSON format in dynammic mode (just in time)
+### CHANGELOG
+* [0.13b...] Edit Book Info (`edibi`) functionality
+    - ... [0.13.dev...]
+    - ... [0.13.dev...] update system design doc for this new functionality
+    - ... [0.13.dev...] mk new route `edibinfo/` to get raw JSON catalog
+
+
+
+
+
+## [0.12] - ...not teleased
+### FEATURES
+* Implement Delivery / Download Book (`dpvb`) functionality
 * Implement Book Delete (`bdel`) functionality
 ### FIXED BUGS
 * View bookcs catalog as raw JSON format in dynammic mode (just in time)
 ### CHANGELOG
-* [0.12b...] Edit Book Info (`edibi`) functionality
-    - ... [0.12.dev...]
-    - ... [0.12.dev...] update system design doc for this new functionality
-    - ... [0.12.dev...] mk new route `edibinfo/` to get raw JSON catalog
-* [0.12b...] Delivery Book (`dplb`) functionality
-    - ... [0.12.dev...] route dplb/ to send file from book build/ directory
-    - ... [0.12.dev...] upd MyBooks to return link to .../build/<book_code>.site.tar file
+* [0.12b27] Delivery Book (`dplb`) functionality
+    - [0.12.dev26] upd route dplb/
+    - [0.12.dev25] 1st drat route dplb/ to send file from book build/ directory - use new method getBookBuiltSite()
+    - [0.12.dev24] upd MyBooks to return link to .../build/<book_code>.site.tar file as method `getBookBuiltSite()`
 * [0.12b23] Delete Book (`delb`) functionality (+ release in development branch)
     - [0.12.dev22] update system design doc for this new functionality
     - [0.12.dev21] upd route delb/ "finish" operation
