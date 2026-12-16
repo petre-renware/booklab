@@ -72,6 +72,7 @@ class MyBooks:
         exit_text = None,
     )  # Keep result of last run method (for methods that should return composite result).
 
+
     def __init__(
             self, db: pysondb,
             book_code: str
@@ -109,6 +110,7 @@ class MyBooks:
             exit_code = None,
             exit_text = None
         )
+
 
     def getBook(self) -> dict | None:
         """Check for a given book code that is not None, exists in database and is exactly 1 record.
@@ -149,6 +151,7 @@ class MyBooks:
         else:
             return None
 
+
     def getBookNav(
             self,
             format: str = None
@@ -184,6 +187,7 @@ class MyBooks:
             return yaml_nav_data
         return None  # If get here its a bug due to logic error.
 
+
     def wrBookNav(self) -> bool:
         """Write out file "book_navigation.yml".
 
@@ -218,6 +222,7 @@ class MyBooks:
             return False
         return True
 
+
     def getBookPath(self) -> str:
         """Get absolute path of current book root directory.
         """
@@ -227,10 +232,32 @@ class MyBooks:
         else:
             return None
 
+
     def getBookURL(self) -> str:
         """Get preview URL (redirectable as is) for current book_code.
         """
         return self.MY_BOOK_URL
+
+
+    def getBooksCatalogJSON(self,
+        as_file: bool = False
+    ) -> str:
+        """Returns Books catalog as raw JSON.
+
+        Arguments:
+
+        `as_file` specify to return only file reference to catalog as absolute path
+        """
+        _catalog_file = str(MY_BOOKS_ROOT) + "/books_catalog.json"
+        if as_file:  # just file refrence as absolute path
+            return _catalog_file
+        else:  # read content and return
+            _data = None
+            with open(_catalog_file, "r") as f:
+                _data = f.read()
+            _data = str(_data)
+            return _data
+
 
     def getBookSitePackagePath(self) -> str:
         """Get book site archive full absolute path.
@@ -244,12 +271,13 @@ class MyBooks:
             return None
         return _bk_site_arch_file
 
+
     def renderBookConfig(self) -> Results:
         """Render current book configuration file.
         Produce file `mkdocs.yml` as being the configuration file to build the book.
         File is writen in book root directory.
 
-        Return:
+        Returns:
 
         - `Results object` reference to `self.results`
 
@@ -351,6 +379,7 @@ class MyBooks:
         )
         return self.results
 
+
     def buildBook(self) -> None:
         """Build (mkdocs build) current boook.
 
@@ -373,6 +402,7 @@ class MyBooks:
             shell = "True",
             cwd = _cmd_path)
         return
+
 
     def finishAfterBuild(self,
         build_date: str,
@@ -404,6 +434,25 @@ class MyBooks:
             data_to_wr
         )
         return
+
+
+    def getBookBuiltSite(self,
+    ) -> str | None:
+        """Returns the archive of site built basically in order to be downloaded
+        This method wiill return the absolute path of file.
+        """
+        _site_archieve = None
+        _site_archieve = self.getBookPath()
+        if not _site_archieve:
+            return None
+        _site_archieve += "/builds/" \
+            + self.book_code \
+            + ".site.tar"
+        if os.path.exists(_site_archieve):
+            return _site_archieve
+        else:
+            return None
+
 
     def createPhysicalBook(self,
         bk_code: str,
@@ -467,6 +516,50 @@ class MyBooks:
             _bk_ID = _existing_bk_data["id"] #preserve id
             self.db_books_catalog.updateById(_bk_ID, bk_catalog_entry)
         return rslt
+
+
+    def deleteBook(self,
+        operation: str = "start"
+    ) -> bool:
+        """Delete a book from catalog and physical location.
+
+        Arguments:
+
+        - `operation` requested operation as:
+            - "start" async physically delete book (directory where is located)
+            - "finish" delete book from catalog
+
+        _Lateral effects:_
+
+        - _on disk:_ update current books catalog file
+            (`books_catalog.jsob`) and remove directory for the book.
+        """
+        bk_data = self.getBook()
+        if not bk_data:
+            return False
+        bk_id = bk_data["id"]
+        _cmd_path = str(MY_BOOKS_ROOT) + "/"
+        #
+        if operation == "start":
+            _cmd = _cmd_path + \
+                "bk_delete.sh " + \
+                self.book_code + \
+                " &"
+            _ex_code = subprocess.run(
+                _cmd,
+                shell = "True",
+                cwd = _cmd_path
+            ).returncode
+            return bool(_ex_code)
+        #
+        if operation == "finish":
+            if os.path.exists(_cmd_path + self.book_code):
+                print("Finish DELETE operation - book exists as physycal path. Please recrete it to add in catalog.")
+                return False
+            self.db_books_catalog.deleteById(bk_id)
+            return True
+        return None  # unexpected exit
+
 
 
 

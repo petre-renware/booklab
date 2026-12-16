@@ -24,7 +24,59 @@
 ## ... #TODO future things:
 * tbd... Jupiter Notebooks
 * tbd... ref command "Verificare" (code-name `bstatus`):
+* tbd... [0.12.dev...] upd book build/ to include also the full book archieve as subject to EXPORT to other system (the book complete directory as is now): <bk_code>.export.tar
 
+
+## [0.13] - future...
+### FEATURES
+* Implement Edit Book Info (`edibi`) functionality
+### FIXED BUGS
+* View bookcs catalog as raw JSON format in dynammic mode (just in time)
+### CHANGELOG
+* [0.13b...] Edit Book Info (`edibi`) functionality
+    - ... [0.13.dev...]
+    - ... [0.13.dev...] update system design doc for this new functionality
+    - ... [0.13.dev...] mk new route `edibinfo/` to get raw JSON catalog
+
+
+
+
+
+## [0.12] - 16.dec.2026
+### FEATURES
+* Implement Delivery / Download Book (`dpvb`) functionality
+* Implement Book Delete (`bdel`) functionality
+### FIXED BUGS
+* View bookcs catalog as raw JSON format in dynammic mode (just in time)
+### CHANGELOG
+* [0.12b27] Delivery Book (`dplb`) functionality
+    - [0.12.dev26] upd route dplb/
+    - [0.12.dev25] 1st drat route dplb/ to send file from book build/ directory - use new method getBookBuiltSite()
+    - [0.12.dev24] upd MyBooks to return link to .../build/<book_code>.site.tar file as method `getBookBuiltSite()`
+* [0.12b23] Delete Book (`delb`) functionality (+ release in development branch)
+    - [0.12.dev22] update system design doc for this new functionality
+    - [0.12.dev21] upd route delb/ "finish" operation
+    - [0.12.dev20] clean finished code
+    - [0.12.dev19] upd MyBook `deleteBook() close "finish" book operation
+    - [0.12.dev18] upd MyBook `deleteBook() close "start" book operation
+    - [0.12.dev17] upd MyBook `deleteBook() introduce argument <operation: start / finish>`
+    - [0.12.dev16] final `bk_delete.sh`
+    - [0.12.dev15] upd `bk_delete.sh` check if book code provided as argument 1
+    - [0.12.dev14] upd `bk_delete.sh` move in MyBooks root to avoid self deletion which could create errors
+    - [0.12.dev13] 1st `bk_delete.sh`in book_template
+    - [0.12.dev12] upd route delb/: introduce parameters for start and finish to run async 
+    - [0.12.dev11] fix mispeliing errs
+    - [0.12.dev10] mk drsft MyBook `deleteBook()` method to `deleteBook()`
+    - [0.12.dev9] mk d4aft route `delb/` to delete a book
+    - [0.12.dev8] upd bsatus/ layout to accomodate `Delete Book` button
+* [0.12b7] Fix books catalog view as raw JSON format in dynammic mode (just in time)
+    - [0.12.dev6] upd route jsonbcat/ to format response as JSON mime-type
+    - [0.12.dev5] upd static site for "developers -> catalog as JSON" to call route created
+    - [0.12.dev4] mk route `jsonbcat/` that returns Books catalog as JSON
+    - [0.12.dev3] upd MyBooks new method to return Books Catalog as raw JSON or as file reference
+    - [0.12.dev2] fix developer/ link to bokks catalog to a hard link instead od symbolic one as is now
+    - [0.12.dev1] bcat just chg to ref developer JSON version instead of including here the file and developer version send the file as string instead including
+    - [0.12.dev0] clean old test data, upd action plan
 
 
 ## [0.11] - 05.dec.2026

@@ -17,8 +17,11 @@ from flask import render_template
 from flask import redirect
 from flask import url_for
 from flask import make_response
+from flask import Response
 from flask import request
 from flask import abort
+from flask import jsonify
+from flask import send_file
 from werkzeug.urls import quote as url_quote
 
 from booklab.__version__ import __version__
@@ -43,6 +46,49 @@ redirect_prefix = url_quote(
 )
 # construct prefix file-path for docs (static site) directory
 docs_prefix = os.path.join(STATIC_SITE_ROOT)
+
+
+@api_app.route("/api/delb/")
+@api_app.route("/api/delb/<string:operation>/")
+def api_delb(
+    operation: str = ...,
+    book_code: str = ...
+):
+    """Serve _Book delete (delb)_ functionality.
+
+    **Query parameters:** `code` for database `boook_code`
+
+    - `operation` used for async execution:
+
+        - "start" when start execution
+        - "finish" callback when execution finished
+    """
+    if (book_code is ...) or (book_code is None):
+        book_code = request.args.get("code", type = str)
+        if not book_code:
+            abort(404, description = "No Book specified.")
+            return
+    if (operation is ...) or (operation == ""):
+        operation = "start"
+    ret_str = f"Page for <b>delb</b><br>"
+    ret_str += f"Request for book with <b>{book_code=}</b> and <b>{operation=}</b><br>"
+    my_book = MyBooks(
+        db = db_books,
+        book_code = book_code
+    )
+    #
+    if operation == "start":
+        _ex_code = my_book.deleteBook("start")
+        redirect_path = url_quote(redirect_prefix + "/bcat/")
+        return redirect(redirect_path)
+    #
+    if operation == "finish":
+        _ex_code = my_book.deleteBook("finish")
+        if not ex_code:  # NOT is because UNIX convenention of return from execution (0 if ok)
+            redirect_path = url_quote(redirect_prefix + "/bcat/")
+            return redirect(redirect_path)
+        return "Carte nesteasa.Exista inca fizic... (aceasya esteo eroare asa ca va trebui sa o stergeti manual ...)"
+    return ret_str
 
 
 @api_app.route("/api/newb/", methods=["GET", "POST"])
@@ -200,12 +246,12 @@ def api_bbld(
     **Query parameters:**
 
     - `operation` fot build exact operation as:
-      - "" display main building page
-      - "startbld" start a build process in backgroud
-      - "finbld" callbak when build process ends
+        - "" display main building page
+        - "startbld" start a build process in backgroud
+        - "finbld" callbak when build process ends
     - Next parameters are relevant only for "finbld" operation (otherwise are ignored):
-      - `code` for database `boook_code`
-      - `exit_code` exit code of buildind process when calkback in called
+        - `code` for database `boook_code`
+        - `exit_code` exit code of buildind process when calkback in called
     """
     if (book_code is ...) or (book_code is None):
         book_code = request.args.get("code", type = str)
@@ -292,13 +338,9 @@ def api_bbld(
     return
 
 
-#INFO: route is deprecated as covered by bbld route with parameter
-# @api_app.route("/api/finbld/")
-
-
 @api_app.route("/api/dplb/")
 def api_dplb(book_code: str = ...):
-    """Serve _Book delivery (dplb)_ functionality.
+    """Serve _Book delivery / download (dplb)_ functionality.
 
     **Query parameters:** `code` for database `boook_code`
     """
@@ -309,8 +351,17 @@ def api_dplb(book_code: str = ...):
             return
     ret_str = f"Page for <b>dplb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
-    #TODO here should integrate wip static page
-    return ret_str
+    my_book = MyBooks(
+        db = db_books,
+        book_code = book_code
+    )
+    _bk_site = my_book.getBookBuiltSite()
+    if _bk_site is None:  # nothing to download
+        return "Nu a fost inca construita (build) cartea..."
+    return send_file(
+        _bk_site,
+        as_attachment = True
+    )
 
 
 @api_app.route("/api/bcat/")
@@ -336,9 +387,26 @@ def api_bcat():
     return redirect(redirect_path)
 
 
+@api_app.route("/api/jsonbcat/")
+def jsonbcat():
+    """Return Books Catalog as raw JSON format.
+    """
+    my_book = MyBooks(
+        db = db_books,
+        book_code = "_"
+     )  # book code argument don't care in this function
+    _bcatJSON = my_book.getBooksCatalogJSON(as_file = False)
+    resp= Response(
+        response = _bcatJSON,
+        status = 200,
+        mimetype="application/json"
+    )
+    return resp
+
+
 @api_app.route("/api/version/")
 def version():
-    """ Return Booklab application version as pure plain raw text (no html).
+    """Return Booklab application version as pure plain raw text (no html).
     """
     response = make_response(__version__, 200)
     response.mimetype = "text/plain"
@@ -347,7 +415,7 @@ def version():
 
 @api_app.route("/")
 def index():
-    """Serve accessing Home route.
+    """Serve accessing application home page.
     This route is an alternate option way (but usually the expected one from an end user) to access static site main / home page.
     """
     redirect_path = w3lib.url.canonicalize_url(
@@ -358,7 +426,7 @@ def index():
 
 @api_app.route("/api/about/")
 def about():
-    """Construct and request for "About Booklab" page.
+    """Construct and request for _About Booklab_ page.
     """
     rendered_str = render_template(
         "about/about_template.html",
