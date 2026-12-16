@@ -42,14 +42,14 @@
 
 
 
-## [0.12] - not relesed
+## [0.12] - ...not teleased
 ### FEATURES
 * Implement Delivery / Download Book (`dpvb`) functionality
 * Implement Book Delete (`bdel`) functionality
 ### FIXED BUGS
 * View bookcs catalog as raw JSON format in dynammic mode (just in time)
 ### CHANGELOG
-* ... [0.12b27] Delivery Book (`dplb`) functionality
+* [0.12b27] Delivery Book (`dplb`) functionality
     - [0.12.dev26] upd route dplb/
     - [0.12.dev25] 1st drat route dplb/ to send file from book build/ directory - use new method getBookBuiltSite()
     - [0.12.dev24] upd MyBooks to return link to .../build/<book_code>.site.tar file as method `getBookBuiltSite()`
