@@ -42,7 +42,7 @@
 
 
 
-## [0.12] - ...not teleased
+## [0.12] - 16.dec.2026
 ### FEATURES
 * Implement Delivery / Download Book (`dpvb`) functionality
 * Implement Book Delete (`bdel`) functionality
