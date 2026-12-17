@@ -37,9 +37,7 @@
     - ... [0.13.dev...]
     - ... [0.13.dev...] update system design doc for this new functionality
     - ... [0.13.dev...] mk new route `edibinfo/` to get raw JSON catalog
-
-
-
+    - [0.13.dev0] prepare UI environment in bstatus/ link to a detailed edtb/ page
 
 
 ## [0.12] - 16.dec.2026
