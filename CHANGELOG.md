@@ -33,10 +33,13 @@
 ### FIXED BUGS
 * View bookcs catalog as raw JSON format in dynammic mode (just in time)
 ### CHANGELOG
-* [0.13b...] Edit Book Info (`edibi`) functionality
+* [0.13b...] Edit Book info (`edibi`) functionality as part of 'edtm/' functionaloty
     - ... [0.13.dev...]
     - ... [0.13.dev...] update system design doc for this new functionality
-    - ... [0.13.dev...] mk new route `edibinfo/` to get raw JSON catalog
+    - ... [0.13.dev...]
+    - ... [0.13.dev...]
+    - ... [0.13.dev...]
+    - [0.13.dev1] upd route edtb/`` operation "edibi" to get raw JSON catalog
     - [0.13.dev0] prepare UI environment in bstatus/ link to a detailed edtb/ page
 
 

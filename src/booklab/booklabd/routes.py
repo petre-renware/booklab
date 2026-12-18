@@ -58,8 +58,9 @@ def api_delb(
 
     **Query parameters:** `code` for database `boook_code`
 
-    - `operation` used for async execution:
+    Arguments:
 
+    - `operation` used for async execution:
         - "start" when start execution
         - "finish" callback when execution finished
     """
@@ -177,11 +178,23 @@ def api_bstatus(book_code: str = ...):
     return redirect(redirect_path)
 
 
-@api_app.route("/api/edtb/")
-def api_edtb(book_code: str = ...):
-    """Serve _Book edit (edtb)_ functionality.
+@api_app.route("/api/edtb/", methods=["GET", "POST"])
+@api_app.route("/api/edtb/<string:operation>", methods=["GET", "POST"])
+def api_edtb(
+    operation: str = ...,
+    book_code: str = ...
+):
+    """Serve _Book Edit (edtb)_ functionality for all subsequent operations (see argument `operation` for more details.
 
     **Query parameters:** `code` for database `boook_code`
+
+    Arguments:
+
+    - `operation` specify operation t0 be performed as:
+        - "" display Edit Book dedicated page
+        - "edibi" edit book info
+        - "edtm" edit book materials (content of pages)
+        - ...more operations
     """
     if (book_code is ...) or (book_code is None):
         book_code = request.args.get("code", type = str)
@@ -192,6 +205,16 @@ def api_edtb(book_code: str = ...):
     ret_str = f"Page for <b>edtb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
     #TODO here should integrate wip static page
+    #
+    if operation == "":
+        ...
+    #
+    if operation == "edibi":
+        ...
+    #
+    if operation == "edtm":
+        ...
+    ...
     return ret_str
 
 
