@@ -37,7 +37,8 @@
     - ... [0.13.dev...]
     - ... [0.13.dev...] update system design doc for this new functionality
     - ... [0.13.dev...]
-    - ... [0.13.dev...]
+    - ... [0.13.dev...]    
+    - [0.13.dev3] upd MyBook to default parameter `db_books` from JSON catalog in its directory
     - [0.13.dev2] upd route `edtb/` operation "" (show edtb page)
     - [0.13.dev1] upd route `edtb/` operation "" (show pagee)
     - [0.13.dev0] prepare UI environment in bstatus/ link to a detailed edtb/ page

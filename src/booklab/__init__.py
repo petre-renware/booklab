@@ -39,8 +39,3 @@ STATIC_SITE_ROOT = PACKAGE_ROOT.joinpath("docs")
 
 #4dbg print(f"{PACKAGE_ROOT=}\n {PROJECT_ROOT=}\n {DATA_ROOT=}\n {CONF_ROOT=}\n {STATIC_SITE_ROOT=}\n")
 
-
-
-
-
-

@@ -1189,7 +1189,7 @@ objects to protect them to be altered outside the object.</p>
 <p>Keep result of last run method (for methods that should return composite result).</p>
 <p><a id="booklab.my_books.books_manager.MyBooks.__init__"></a></p>
 <h4 id="__init__">__init__</h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="n">db</span><span class="p">:</span> <span class="n">pysondb</span><span class="p">,</span> <span class="n">book_code</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="n">db</span><span class="p">:</span> <span class="n">pysondb</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">book_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </span></code></pre></div>
 <p>Init an instance of class MyBooks.</p>
 <p><a id="booklab.my_books.books_manager.MyBooks.getBook"></a></p>
@@ -1371,11 +1371,9 @@ This method wiill return the absolute path of file.</p>
 <p>Serve <em>Book delete (delb)</em> functionality.</p>
 <p><strong>Query parameters:</strong> <code>code</code> for database <code>boook_code</code></p>
 <p><strong>Arguments</strong>:</p>
-<ul>
-<li><code>operation</code> used for async execution:</li>
-<li>"start" when start execution</li>
-<li>"finish" callback when execution finished</li>
-</ul>
+<p><code>operation</code> used for async execution:
+  "start" when start execution
+  "finish" callback when execution finished</p>
 <p><a id="booklab.booklabd.routes.api_newb"></a></p>
 <h4 id="api_newb">api_newb</h4>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/newb/&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
@@ -1398,13 +1396,11 @@ This method wiill return the absolute path of file.</p>
 <p>Serve <em>Book Edit (edtb)</em> functionality for all subsequent operations (see argument <code>operation</code> for more details.</p>
 <p><strong>Query parameters:</strong> <code>code</code> for database <code>boook_code</code></p>
 <p><strong>Arguments</strong>:</p>
-<ul>
-<li><code>operation</code> specify operation t0 be performed as:</li>
-<li>"", "display", None, Eliossis: display Edit Book dedicated page</li>
-<li>"edibi": edit book info</li>
-<li>"edtm": edit book materials (content of pages)</li>
-<li>TODO ...more operations</li>
-</ul>
+<p><code>operation</code> specify operation t0 be performed as:
+  "", "display", None, Eliossis: display Edit Book dedicated page
+- <code>"edibi"</code> - edit book info
+- <code>"edtm"</code> - edit book materials (content of pages)
+  TODO ...more operations</p>
 <p><a id="booklab.booklabd.routes.api_orgm"></a></p>
 <h4 id="api_orgm">api_orgm</h4>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/orgm/&quot;</span><span class="p">)</span>

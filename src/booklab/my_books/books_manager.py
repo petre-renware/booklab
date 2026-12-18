@@ -73,15 +73,20 @@ class MyBooks:
     )  # Keep result of last run method (for methods that should return composite result).
 
 
-    def __init__(
-            self, db: pysondb,
-            book_code: str
+    def __init__(self,
+        db: pysondb = ...,
+        book_code: str = ...
     ) -> None:
         """Init an instance of class MyBooks.
         """
         self.MY_BOOKS_ROOT = MY_BOOKS_ROOT  # Confusing name ? just duplicate the global one in class namespace
         self.book_code = book_code
-        self.db_books_catalog = db
+        #
+        if db is ...:
+            _db_file = str(MY_BOOKS_ROOT) + "/" + "books_catalog.json"
+            self.db_books_catalog = pysondb.getDb(_db_file)
+        else:
+            self.db_books_catalog = db      
         #
         self.MY_BOOK_URL = w3lib.url.canonicalize_url(
             url_quote(

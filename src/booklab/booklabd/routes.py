@@ -60,9 +60,9 @@ def api_delb(
 
     Arguments:
 
-    - `operation` used for async execution:
-        - "start" when start execution
-        - "finish" callback when execution finished
+    `operation` used for async execution:
+      "start" when start execution
+      "finish" callback when execution finished
     """
     if (book_code is ...) or (book_code is None):
         book_code = request.args.get("code", type = str)
@@ -190,11 +190,11 @@ def api_edtb(
 
     Arguments:
 
-    - `operation` specify operation t0 be performed as:
-        - "", "display", None, Eliossis: display Edit Book dedicated page
-        - "edibi": edit book info
-        - "edtm": edit book materials (content of pages)
-        - TODO ...more operations
+    `operation` specify operation t0 be performed as:
+      "", "display", None, Eliossis: display Edit Book dedicated page
+      "edibi": edit book info
+      "edtm": edit book materials (content of pages)
+      TODO ...more operations
     """
     if (book_code is ...) or (book_code is None):
         book_code = request.args.get("code", type = str)
