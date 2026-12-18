@@ -191,30 +191,33 @@ def api_edtb(
     Arguments:
 
     - `operation` specify operation t0 be performed as:
-        - "" display Edit Book dedicated page
-        - "edibi" edit book info
-        - "edtm" edit book materials (content of pages)
-        - ...more operations
+        - "", "display", None, Eliossis: display Edit Book dedicated page
+        - "edibi": edit book info
+        - "edtm": edit book materials (content of pages)
+        - TODO ...more operations
     """
     if (book_code is ...) or (book_code is None):
         book_code = request.args.get("code", type = str)
         if not book_code:
             abort(404, description = "No Book specified.")
             return
-    #TODO before getting book test if status.closed is true and if then return a 400 err "Book not editable"
+    if (operation is ...) or (operation is None):
+        operation = "display"
     ret_str = f"Page for <b>edtb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
-    #TODO here should integrate wip static page
+    #TODO get book data
+    ...
     #
-    if operation == "":
-        ...
+    if operation == "display":
+        ...#TODO
     #
     if operation == "edibi":
-        ...
+        ...#TODO
     #
     if operation == "edtm":
-        ...
-    ...
+        ...#TODO
+    ...#TODO maybe more operations
+    ret_str += f"<br>{operation=}" #...tst...
     return ret_str
 
 
