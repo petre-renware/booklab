@@ -205,11 +205,16 @@ def api_edtb(
         operation = "display"
     ret_str = f"Page for <b>edtb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
-    #TODO get book data
-    ...
+    #
+    my_book = MyBooks(
+        book_code = book_code
+    )
+    book_data = my_book.getBook()
+    if not book_data:
+        abort(404, description = "Book not found' Possible was not yet built.")
     #
     if operation == "display":
-        ...#TODO
+        ...#TODO render with book_data
     #
     if operation == "edibi":
         ...#TODO
