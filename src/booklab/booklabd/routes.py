@@ -48,6 +48,37 @@ redirect_prefix = url_quote(
 docs_prefix = os.path.join(STATIC_SITE_ROOT)
 
 
+def render_and_write_output(
+    source: str,
+    target: str,
+    **kwargs
+):
+    """Render from a source file and write output to a target file.
+    Typical usage is to prepare a HTML for another pure static web server.
+
+    Arguments:
+
+    `source`, `target` both arguments must be relative to Flask conventions regarding "templates directory", even is starts with `/` character, the real root will be Flask template directory as declared at application instantiate.
+
+    Returns:
+
+    `local URL path` to redirect to view rendered page
+    """
+    with api_app.app_context():
+        rendered_str = render_template(
+            source,
+            **kwargs
+        )
+    file_to_write = os.path.join(
+        docs_prefix,
+        target
+    )
+    with open(file_to_write, "w") as file:
+        file.write(rendered_str)
+    redirect_path = url_quote(redirect_prefix + "/" + target)
+    return redirect_path
+
+
 @api_app.route("/api/delb/")
 @api_app.route("/api/delb/<string:operation>/")
 def api_delb(
@@ -214,7 +245,13 @@ def api_edtb(
         abort(404, description = "Book not found' Possible was not yet built.")
     #
     if operation == "display":
-        ...#TODO render with book_data
+        # render template and write it as html served from static site menu
+        redirect_path = render_and_write_output(
+            "edtb/edtb_template.html",
+            "edtb/edtb.html",
+            book_data = book_data
+        )
+        return redirect(redirect_path)
     #
     if operation == "edibi":
         ...#TODO
