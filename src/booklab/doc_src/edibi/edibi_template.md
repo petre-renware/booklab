@@ -1,9 +1,8 @@
+{% raw %}
 
 # Editare informatii carte
 
 Pentru cartea cu codul **{{ book_data.code }}** introduceti mai jos noileinformatii despre carte.
-
-{% raw %}
 
 {% from "/developer/form_macro.jinja" import render_field %}
 

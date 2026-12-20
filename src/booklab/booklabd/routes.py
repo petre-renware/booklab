@@ -232,7 +232,8 @@ def api_edibi(book_code: str = ...):
     redirect_path = render_and_write_output(
         "edibi/edibi_template.html",
         "edibi/edibi.html",
-        book_data = book_data
+        book_data = book_data,
+        form = {"code": "555"} #TODO...tb.uod.when.include.form
     )
     ...#TODO finish me with code from newb/ for form ...
     return redirect(redirect_path)
