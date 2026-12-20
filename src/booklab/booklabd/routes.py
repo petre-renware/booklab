@@ -222,9 +222,10 @@ def api_edtb(
     Arguments:
 
     `operation` specify operation t0 be performed as:
-      "", "display", None, Eliossis: display Edit Book dedicated page
-      "edibi": edit book info
-      "edtm": edit book materials (content of pages)
+      `empty-str, display, None, Elipssis`: display Edit Book dedicated page
+      `edibi`: edit book info
+      `edtm`: edit book materials (content of pages)
+      `orgb`: edit book structure & navigation
       TODO ...more operations
     """
     if (book_code is ...) or (book_code is None):
@@ -254,10 +255,24 @@ def api_edtb(
         return redirect(redirect_path)
     #
     if operation == "edibi":
-        ...#TODO
+        ...#TODO ...wip here...
+        '''--model of intended code and organization
+        
+        # render template and write it as html served from static site menu
+        redirect_path = render_and_write_output(
+            "edtb/edibi_template.html",
+            "edtb/edibi.html",
+            book_data = book_data
+        )
+        return redirect(redirect_path)
+        '''
     #
     if operation == "edtm":
         ...#TODO
+    #
+    if operation == "orgb":
+        ...#TODO
+
     ...#TODO maybe more operations
     ret_str += f"<br>{operation=}" #...tst...
     return ret_str

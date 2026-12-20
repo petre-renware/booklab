@@ -37,7 +37,9 @@
     - ... [0.13.dev...]
     - ... [0.13.dev...] update system design doc for this new functionality
     - ... [0.13.dev...]
-    - ... [0.13.dev...] upd edtb page
+    - ... [0.13.dev...]
+    - ... [0.13.dev...]
+    - [0.13.dev6] upd edtb page & operation coresponding pages / routes
     - [0.13.dev5] clear code and in routes generalize `render_and_write()` as a function to render from string and writeoutput to a html fike for another static web server
     - [0.13.dev4] upd route edtb/ with getting book data (instanciate MyBook)
     - [0.13.dev3] upd MyBook to default parameter `db_books` from JSON catalog in its directory

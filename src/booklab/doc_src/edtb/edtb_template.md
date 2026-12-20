@@ -11,16 +11,15 @@ Aici puteti edita cartea **{{ book_data.short_desc }}** (cod `{{ book_data.code 
 
 Butoane care trebuie:
 
-- Editare info
+- (done) Editare info
 - Sectiuni carte (organizare carte)
 - Navigare carte (cred ca la fel ca mai sus...)
 - Editare materiale
 - ...
 
-[Generare carte](/booklab/api/bbld/startbld/?code={{ book_data.code }}){ .md-button .md-button--primary }
-[Descarcare site carte](/booklab/api/dplb/?code={{ book_data.code }}){ .md-button .md-button--primary }
+[Editare informatii carte](/booklab/api/edtb/edibi/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
-
+... other butt here ...
 
 
 

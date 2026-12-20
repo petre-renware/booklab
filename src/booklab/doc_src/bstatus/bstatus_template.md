@@ -50,8 +50,6 @@ Aici puteti consulta detaliile cartii **{{ book_data.short_desc }}** (cod `{{ bo
 
 [Paginna Editare carte](/booklab/api/edtb/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
-[...to.mv.edtb... .Sectiuni carte](/booklab/api/orgm/?code={{ book_data.code }}){ .md-button .md-button--primary }
-
 [Pagina Generare si Descarcare site carte](/booklab/api/bbld/showbld/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
 [Descarcare site carte](/booklab/api/dplb/?code={{ book_data.code }}){ .md-button .md-button--primary }
