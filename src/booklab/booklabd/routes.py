@@ -209,8 +209,37 @@ def api_bstatus(book_code: str = ...):
     return redirect(redirect_path)
 
 
-@api_app.route("/api/edtb/", methods=["GET", "POST"])
-@api_app.route("/api/edtb/<string:operation>", methods=["GET", "POST"])
+@api_app.route("/api/edibi/", methods=["GET", "POST"])
+def api_edibi(book_code: str = ...):
+    """Serve _Book Edit (edtb)_ functionality for all subsequent operations (see argument `operation` for more details.
+
+    **Query parameters:** `code` for database `boook_code`
+    """
+    if (book_code is ...) or (book_code is None):
+        book_code = request.args.get("code", type = str)
+        if not book_code:
+            abort(404, description = "No Book specified.")
+            return
+    my_book = MyBooks(
+        book_code = book_code
+    )
+    book_data = my_book.getBook()
+    if not book_data:
+        abort(404, description = "Book not found' Possible was not yet built.")    
+    ret_str = f"Page for <b>edtb</b><br>"
+    ret_str += f"Request for book with code <b>{book_code}</b><br>"
+    # render template and write it as html served from static site menu
+    redirect_path = render_and_write_output(
+        "edibi/edibi_template.html",
+        "edibi/edibi.html",
+        book_data = book_data
+    )
+    ...#TODO finish me with code from newb/ for form ...
+    return redirect(redirect_path)
+
+
+@api_app.route("/api/edtb/")
+@api_app.route("/api/edtb/<string:operation>/")
 def api_edtb(
     operation: str = ...,
     book_code: str = ...
@@ -256,16 +285,8 @@ def api_edtb(
     #
     if operation == "edibi":
         ...#TODO ...wip here...
-        '''--model of intended code and organization
-        
-        # render template and write it as html served from static site menu
-        redirect_path = render_and_write_output(
-            "edtb/edibi_template.html",
-            "edtb/edibi.html",
-            book_data = book_data
-        )
-        return redirect(redirect_path)
-        '''
+        ret_str = api_edibi(book_code)
+        return ret_str
     #
     if operation == "edtm":
         ...#TODO

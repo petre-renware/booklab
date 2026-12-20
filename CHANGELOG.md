@@ -37,8 +37,9 @@
     - ... [0.13.dev...]
     - ... [0.13.dev...] update system design doc for this new functionality
     - ... [0.13.dev...]
-    - ... [0.13.dev...]
-    - ... [0.13.dev...]
+    - ... [0.13.dev...] u=d edibi/ route for 
+        form loading as 9n newb/
+    - [0.13.dev7] mk 1st draft `edibi` route both in static and dynamic server
     - [0.13.dev6] upd edtb page & operation coresponding pages / routes
     - [0.13.dev5] clear code and in routes generalize `render_and_write()` as a function to render from string and writeoutput to a html fike for another static web server
     - [0.13.dev4] upd route edtb/ with getting book data (instanciate MyBook)
