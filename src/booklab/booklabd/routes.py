@@ -212,7 +212,7 @@ def api_bstatus(book_code: str = ...):
 
 @api_app.route("/api/edibi/", methods=["GET", "POST"])
 def api_edibi(book_code: str = ...):
-    """Serve _Book Edit (edtb)_ functionality for all subsequent operations (see argument `operation` for more details.
+    """Serve _Book Edit Book Info (edibi)_ functionality for all subsequent operations (see argument `operation` for more details.
 
     **Query parameters:** `code` for database `boook_code`
     """
@@ -229,6 +229,8 @@ def api_edibi(book_code: str = ...):
         abort(404, description = "Book not found' Possible was not yet built.")    
     ret_str = f"Page for <b>edtb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
+    #TODO load form code from newb/ for form ...
+    ...
     # render template and write it as html served from static site menu
     redirect_path = render_and_write_output(
         "edibi/edibi_template.html",
@@ -236,7 +238,6 @@ def api_edibi(book_code: str = ...):
         book_data = book_data,
         form = {"code": "555"} #TODO...tb.uod.when.include.form
     )
-    ...#TODO finish me with code from newb/ for form ...
     return redirect(redirect_path)
 
 
@@ -252,11 +253,11 @@ def api_edtb(
 
     Arguments:
 
-    `operation` specify operation t0 be performed as:
-      `empty-str, display, None, Elipssis`: display Edit Book dedicated page
-      `edibi`: edit book info
-      `edtm`: edit book materials (content of pages)
-      `orgb`: edit book structure & navigation
+    `"operation"`: route part to specify operation to be performed as:
+        `"", "display", None, Elipssis`: display Edit Book dedicated page
+        `"edibi"`: edit book info
+        `"edtm"`: edit book materials (content of pages)
+        `"orgb"`: edit book structure & navigation
       TODO ...more operations
     """
     if (book_code is ...) or (book_code is None):
@@ -296,7 +297,7 @@ def api_edtb(
     if operation == "orgb":
         ...#TODO
 
-    ...#TODO maybe more operations
+    #TODO maybe more operations
     ret_str += f"<br>{operation=}" #...tst...
     return ret_str
 

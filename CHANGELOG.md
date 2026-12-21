@@ -39,6 +39,7 @@
     - ... [0.13.dev...]
     - ... [0.13.dev...] upd edibi/ route for 
         form loading as in newb/
+    - [0.13.dev10] clean edibi/ route
     - [0.13.dev9] clean edtb/ route
     - [0.13.dev8] clean edibi_template.md and fix gross errors of rendering
     - [0.13.dev7] mk 1st draft `edibi` route both in static and dynamic server
