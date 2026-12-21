@@ -230,13 +230,24 @@ def api_edibi(book_code: str = ...):
     ret_str = f"Page for <b>edtb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
     #TODO load form code from newb/ for form ...
-    ...
+    form = bkf.BookInfo()
+    # preload data from database
+    form.code.data = book_data.get("code")
+    form.short_desc.data = book_data.get("short_desc")
+    form.description.data = book_data.get("description")
+    form.copyright.data = book_data.get("copyright")
+    form.site_author.data = book_data.get("site_author")
+    form.notes.data = book_data.get("notes")
+    form.closed.data = book_data.get("closed")
+    #...tst form.code(disabled = True)  # this field must be disable fo edit as is AK in record
+    form.code(readonly = True)  # this field must be disable fo edit as is AK in record
+    ... # here if validatw go to catalog wlse remain inform ???
     # render template and write it as html served from static site menu
     redirect_path = render_and_write_output(
         "edibi/edibi_template.html",
         "edibi/edibi.html",
         book_data = book_data,
-        form = {"code": "555"} #TODO...tb.uod.when.include.form
+        form = form
     )
     return redirect(redirect_path)
 

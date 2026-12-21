@@ -902,13 +902,14 @@
 
 
 <h1 id="editare-informatii-carte">Editare informatii carte</h1>
-<p>Pentru cartea cu codul <strong>{{ book_data.code }}</strong> introduceti mai jos noileinformatii despre carte.</p>
+<p>Pentru cartea cu codul <strong>{{ form.code.data }}</strong> introduceti mai jos noile informatii despre carte.</p>
 <p>{% from "/developer/form_macro.jinja" import render_field %}</p>
+<!-- NOTE: form returns to newb/ as it is able to overwrite book infoif it exists -->
 <form action="/booklab/api/newb/" method="POST">
   {{ form.csrf_token }}
   {{ form.hidden_tag() }}
   <dl>
-    {{ render_field(form.code) }}
+    {{ render_field(form.code, type="hidden") }}`{{ form.code.data }}`
     {{ render_field(form.short_desc) }}
     {{ render_field(form.description) }}
     {{ render_field(form.copyright) }}

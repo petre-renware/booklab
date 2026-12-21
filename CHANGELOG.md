@@ -37,8 +37,8 @@
     - ... [0.13.dev...]
     - ... [0.13.dev...] update system design doc for this new functionality
     - ... [0.13.dev...]
-    - ... [0.13.dev...] upd edibi/ route for 
-        form loading as in newb/
+    - ... [0.13.dev...]
+    - [0.13.dev11] upd edibi/ route for form loading as in newb/ (NOTE: template will keep submit action ref to newb/ being able to perform book info overwrite if exists)
     - [0.13.dev10] clean edibi/ route
     - [0.13.dev9] clean edtb/ route
     - [0.13.dev8] clean edibi_template.md and fix gross errors of rendering
