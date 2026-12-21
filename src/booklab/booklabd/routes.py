@@ -22,6 +22,7 @@ from flask import request
 from flask import abort
 from flask import jsonify
 from flask import send_file
+from flask import url_for
 from werkzeug.urls import quote as url_quote
 
 from booklab.__version__ import __version__
@@ -240,7 +241,7 @@ def api_edibi(book_code: str = ...):
 
 
 @api_app.route("/api/edtb/")
-@api_app.route("/api/edtb/<string:operation>/")
+@api_app.route("/api/edtb/<string:operation>/", methods=["GET", "POST"])
 def api_edtb(
     operation: str = ...,
     book_code: str = ...
@@ -285,9 +286,9 @@ def api_edtb(
         return redirect(redirect_path)
     #
     if operation == "edibi":
-        ...#TODO ...wip here...
-        ret_str = api_edibi(book_code)
-        return ret_str
+        # for this op there is a dedicated route so redirect to it
+       _dest = "/booklab/api/edibi/?code=" + book_code
+       return redirect(_dest)
     #
     if operation == "edtm":
         ...#TODO

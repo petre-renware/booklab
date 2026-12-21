@@ -39,7 +39,8 @@
     - ... [0.13.dev...]
     - ... [0.13.dev...] upd edibi/ route for 
         form loading as in newb/
-    - [0.13.dev8] clean edibi_tem-late.md and fix gross error of rendering
+    - [0.13.dev9] clean edtb/ route
+    - [0.13.dev8] clean edibi_template.md and fix gross errors of rendering
     - [0.13.dev7] mk 1st draft `edibi` route both in static and dynamic server
     - [0.13.dev6] upd edtb page & operation coresponding pages / routes
     - [0.13.dev5] clear code and in routes generalize `render_and_write()` as a function to render from string and writeoutput to a html fike for another static web server

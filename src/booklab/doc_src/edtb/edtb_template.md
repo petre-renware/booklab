@@ -7,19 +7,18 @@ Aici puteti edita cartea **{{ book_data.short_desc }}** (cod `{{ book_data.code 
 - sa definiti (structurati) cuprinsul cartii si meniul de navigare
 - sa incarcati continut / materiale ake cartii
 
-**------ DE AICI TREBUIE REVIZUIT -----**
+Butoane care trebuie: (...drop.this.at.final.release...)
 
-Butoane care trebuie:
-
-- (done) Editare info
 - Sectiuni carte (organizare carte)
 - Navigare carte (cred ca la fel ca mai sus...)
-- Editare materiale
+- Incarcare continut materiale (in dir `pool/`)
+- Transfer continut materiale din `pool/` catre sectiunea dorita
+- Editare continut materiale
 - ...
 
 [Editare informatii carte](/booklab/api/edtb/edibi/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
-... other butt here ...
+
 
 
 
