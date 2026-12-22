@@ -909,7 +909,7 @@
   {{ form.csrf_token }}
   {{ form.hidden_tag() }}
   <dl>
-    {{ render_field(form.code, type="hidden") }}`{{ form.code.data }}`
+    {{ render_field(form.code, readonly="") }}
     {{ render_field(form.short_desc) }}
     {{ render_field(form.description) }}
     {{ render_field(form.copyright) }}
@@ -925,7 +925,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 20, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 21, 2026</span>
       
     
   </small>

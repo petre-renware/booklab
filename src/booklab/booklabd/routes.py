@@ -239,9 +239,11 @@ def api_edibi(book_code: str = ...):
     form.site_author.data = book_data.get("site_author")
     form.notes.data = book_data.get("notes")
     form.closed.data = book_data.get("closed")
+    ... #fr0m.here.to.clean
     #...tst form.code(disabled = True)  # this field must be disable fo edit as is AK in record
     form.code(readonly = True)  # this field must be disable fo edit as is AK in record
-    ... # here if validatw go to catalog wlse remain inform ???
+    # here if validatw go to catalog wlse remain inform ???
+    ... #clean.up.here
     # render template and write it as html served from static site menu
     redirect_path = render_and_write_output(
         "edibi/edibi_template.html",

@@ -10,7 +10,7 @@ Pentru cartea cu codul **{{ form.code.data }}** introduceti mai jos noile inform
   {{ form.csrf_token }}
   {{ form.hidden_tag() }}
   <dl>
-    {{ render_field(form.code, type="hidden") }}`{{ form.code.data }}`
+    {{ render_field(form.code, readonly="") }}
     {{ render_field(form.short_desc) }}
     {{ render_field(form.description) }}
     {{ render_field(form.copyright) }}
