@@ -1078,43 +1078,35 @@
 <h2 id="structura-si-componenta-booklab">Structura si componenta BookLab</h2>
 <p><strong>BookLab</strong> este compus din:</p>
 <ul>
-<li>
-<p><strong>NEWB</strong> - functionalitatile destinata crearii unei carti noi</p>
-</li>
-<li>
-<p><strong>DELB</strong> - functionalitatile destinata stergerii unei carti</p>
-</li>
-<li>
-<p><strong>EDTM</strong> - modul destinat crearii si editarii continutului efectiv al unui material sau a incarcarii materialului din fisier extern</p>
-</li>
-<li>
-<p><strong>ORGM</strong> - modul destinat organizari materialelor in diverse sectiuni, capitole, etc ai generarea "cuprinsului" (indexul general)</p>
-</li>
-<li>
-<p><strong>PRVB</strong> - modul destinat previzualizarii si testarii materialelor realizate si a ansamblului acestora ("cartea" finala)</p>
-</li>
-<li>
-<p><strong>DPLB</strong> - modul destinat descarcarii cartii in forma electronica ca site static ce poate fi deservit de orice "Web Server" clasic (Apache, Nginx, etc)</p>
-</li>
-<li>
-<p><strong>HLPS</strong> - modulul de asistenta, help destimat accesarii manualelor aplicatiei</p>
-</li>
+<li><strong>NEWB</strong> - functionalitatile destinata crearii unei carti noi</li>
+<li><strong>DELB</strong> - functionalitatile destinata stergerii unei carti</li>
+<li><strong>EDTM</strong> - modul destinat crearii si editarii continutului efectiv al unui material sau a incarcarii materialului din fisier extern</li>
+<li><strong>EDTB</strong> - modul destinat editarii in general a unei carti, un dashboard pentruoperatiile de editare disponibile</li>
+<li><strong>EDIBI</strong> - componenta destinata editarii informatiilor generale ale cartii</li>
+<li><strong>ORGB</strong> - modul destinat organizari materialelor in diverse sectiuni, capitole, etc ai generarea "cuprinsului" (indexul general)</li>
+<li><strong>PRVB</strong> - modul destinat previzualizarii si testarii materialelor realizate si a ansamblului acestora ("cartea" finala)</li>
+<li><strong>DPLB</strong> - modul destinat descarcarii cartii in forma electronica ca site static ce poate fi deservit de orice "Web Server" clasic (Apache, Nginx, etc)</li>
+<li><strong>HLPS</strong> - modulul de asistenta, help destimat accesarii manualelor aplicatiei</li>
 </ul>
 <h2 id="arhitectura-structurala">Arhitectura structurala</h2>
 <pre class="mermaid"><code>graph TD
     bklab([BookLab])
     newb[[NEWB \n Carte noua]]
     delb[[DELB \n Stergere carte]]
+    edtb[[EDTB \n Editare generala \n carte]]
     edtm[[EDTM \n Creare Editare \n documente]]
-    orgm[[ORGM \n Organizare \n documente]]
+    edibi[[EDIBI \n Editare informatii \n generale carte]]
+    orgb[[ORGB \n Organizare \n documente]]
     prvm[[PRVB \n Previzualizare \n carte]]
     dplm[[DPLB \n Asamblare \n carte]]
     hlps[[HLPS \n Manuale \n aplicatie]]
 
     bklab ---- newb
     bklab ---- delb
+    bklab ---- edtb
     bklab ---- edtm
-    bklab ---- orgm
+    edtb ---- edibi
+    bklab ---- orgb
     bklab ---- prvm
     bklab ---- dplm
     bklab ---- hlps
@@ -1202,7 +1194,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 14, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 22, 2026</span>
       
     
   </small>

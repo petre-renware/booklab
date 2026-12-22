@@ -27,19 +27,32 @@
 * tbd... [0.12.dev...] upd book build/ to include also the full book archieve as subject to EXPORT to other system (the book complete directory as is now): <bk_code>.export.tar
 
 
-## [0.13] - future...
+
+
+
+
+## [0.13] - 22.dec.2026
 ### FEATURES
 * Implement Edit Book Info (`edibi`) functionality
 ### FIXED BUGS
 * View bookcs catalog as raw JSON format in dynammic mode (just in time)
 ### CHANGELOG
-* [0.13b...] Edit Book Info (`edibi`) functionality
-    - ... [0.13.dev...]
-    - ... [0.13.dev...] update system design doc for this new functionality
-    - ... [0.13.dev...] mk new route `edibinfo/` to get raw JSON catalog
-
-
-
+* [0.13b14] Edit Book info (`edibi`) functionality as part of 'edtm/' functionaloty
+    - [0.13.dev14] clean edtb_template.md and upd system design doc for this new functionality
+    - [0.13.dev13] clean code for  edibi/ and edibi_template and fix redirect addressing from edtb/edibi/
+    - [0.13.dev12] fix edibi_template for readonly field code
+    - [0.13.dev11] upd edibi/ route for form loading as in newb/ (NOTE: template will keep submit action ref to newb/ being able to perform book info overwrite if exists)
+    - [0.13.dev10] clean edibi/ route
+    - [0.13.dev9] clean edtb/ route
+    - [0.13.dev8] clean edibi_template.md and fix gross errors of rendering
+    - [0.13.dev7] mk 1st draft `edibi` route both in static and dynamic server
+    - [0.13.dev6] upd edtb page & operation coresponding pages / routes
+    - [0.13.dev5] clear code and in routes generalize `render_and_write()` as a function to render from string and writeoutput to a html fike for another static web server
+    - [0.13.dev4] upd route edtb/ with getting book data (instanciate MyBook)
+    - [0.13.dev3] upd MyBook to default parameter `db_books` from JSON catalog in its directory
+    - [0.13.dev2] upd route `edtb/` operation "" (show edtb page)
+    - [0.13.dev1] upd route `edtb/` operation "" (show pagee)
+    - [0.13.dev0] prepare UI environment in bstatus/ link to a detailed edtb/ page
 
 
 ## [0.12] - 16.dec.2026
