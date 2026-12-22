@@ -22,6 +22,7 @@ from flask import request
 from flask import abort
 from flask import jsonify
 from flask import send_file
+from flask import url_for
 from werkzeug.urls import quote as url_quote
 
 from booklab.__version__ import __version__
@@ -48,6 +49,37 @@ redirect_prefix = url_quote(
 docs_prefix = os.path.join(STATIC_SITE_ROOT)
 
 
+def render_and_write_output(
+    source: str,
+    target: str,
+    **kwargs
+):
+    """Render from a source file and write output to a target file.
+    Typical usage is to prepare a HTML for another pure static web server.
+
+    Arguments:
+
+    `source`, `target` both arguments must be relative to Flask conventions regarding "templates directory", even is starts with `/` character, the real root will be Flask template directory as declared at application instantiate.
+
+    Returns:
+
+    `local URL path` to redirect to view rendered page
+    """
+    with api_app.app_context():
+        rendered_str = render_template(
+            source,
+            **kwargs
+        )
+    file_to_write = os.path.join(
+        docs_prefix,
+        target
+    )
+    with open(file_to_write, "w") as file:
+        file.write(rendered_str)
+    redirect_path = url_quote(redirect_prefix + "/" + target)
+    return redirect_path
+
+
 @api_app.route("/api/delb/")
 @api_app.route("/api/delb/<string:operation>/")
 def api_delb(
@@ -58,10 +90,11 @@ def api_delb(
 
     **Query parameters:** `code` for database `boook_code`
 
-    - `operation` used for async execution:
+    Arguments:
 
-        - "start" when start execution
-        - "finish" callback when execution finished
+    `operation` used for async execution:
+      "start" when start execution
+      "finish" callback when execution finished
     """
     if (book_code is ...) or (book_code is None):
         book_code = request.args.get("code", type = str)
@@ -177,9 +210,9 @@ def api_bstatus(book_code: str = ...):
     return redirect(redirect_path)
 
 
-@api_app.route("/api/edtb/")
-def api_edtb(book_code: str = ...):
-    """Serve _Book edit (edtb)_ functionality.
+@api_app.route("/api/edibi/", methods=["GET", "POST"])
+def api_edibi(book_code: str = ...):
+    """Serve _Book Edit Book Info (edibi)_ functionality for all subsequent operations (see argument `operation` for more details.
 
     **Query parameters:** `code` for database `boook_code`
     """
@@ -188,16 +221,102 @@ def api_edtb(book_code: str = ...):
         if not book_code:
             abort(404, description = "No Book specified.")
             return
-    #TODO before getting book test if status.closed is true and if then return a 400 err "Book not editable"
+    my_book = MyBooks(
+        book_code = book_code
+    )
+    book_data = my_book.getBook()
+    if not book_data:
+        abort(404, description = "Book not found' Possible was not yet built.")    
     ret_str = f"Page for <b>edtb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
-    #TODO here should integrate wip static page
+    # preload data from database
+    form = bkf.BookInfo()
+    form.code.data = book_data.get("code")
+    form.short_desc.data = book_data.get("short_desc")
+    form.description.data = book_data.get("description")
+    form.copyright.data = book_data.get("copyright")
+    form.site_author.data = book_data.get("site_author")
+    form.notes.data = book_data.get("notes")
+    form.closed.data = book_data.get("closed")
+    # render template and write it as html served from static site menu
+    redirect_path = render_and_write_output(
+        "edibi/edibi_template.html",
+        "edibi/edibi.html",
+        book_data = book_data,
+        form = form
+    )
+    return redirect(redirect_path)
+
+
+@api_app.route("/api/edtb/")
+@api_app.route("/api/edtb/<string:operation>/", methods=["GET", "POST"])
+def api_edtb(
+    operation: str = ...,
+    book_code: str = ...
+):
+    """Serve _Book Edit (edtb)_ functionality for all subsequent operations (see argument `operation` for more details.
+
+    **Query parameters:** `code` for database `boook_code`
+
+    Arguments:
+
+    `"operation"`: route part to specify operation to be performed as:
+        `""`: display Edit Book dedicated page
+        `"edibi"`: edit book info
+        `"orgb"`: edit book structure & navigation
+        `"edtm"`: edit book materials (content of pages)
+      TODO ...more operations
+    """
+    if (book_code is ...) or (book_code is None):
+        book_code = request.args.get("code", type = str)
+        if not book_code:
+            abort(404, description = "No Book specified.")
+            return
+    if (operation is ...) or (operation is None):
+        operation = "display"
+    ret_str = f"Page for <b>edtb</b><br>"
+    ret_str += f"Request for book with code <b>{book_code}</b><br>"
+    #
+    my_book = MyBooks(
+        book_code = book_code
+    )
+    book_data = my_book.getBook()
+    if not book_data:
+        abort(404, description = "Book not found' Possible was not yet built.")
+    #
+    if operation == "display":
+        # render template and write it as html served from static site menu
+        redirect_path = render_and_write_output(
+            "edtb/edtb_template.html",
+            "edtb/edtb.html",
+            book_data = book_data
+        )
+        return redirect(redirect_path)
+    #
+    if operation == "edibi":
+        # for this op there is a dedicated route so redirect to it
+        _dest = "/api/edibi/?code=" + book_code
+        redirect_path = FULL_EXT_URL + "/" + _dest
+        return redirect(redirect_path)
+    #
+    if operation == "orgb":
+        ... #TODO ...nxt @22.dec 15:40
+        ... #ck.nxt
+        # for this op there is a dedicated route so redirect to it
+        _dest = "/api/orgb/?code=" + book_code
+        redirect_path = FULL_EXT_URL + "/" + _dest
+        return redirect(redirect_path)
+    #
+    if operation == "edtm":
+        ... #TODO
+    #TODO maybe more operations
+    ret_str += f"<br>{operation=}" #...tst...
     return ret_str
 
 
-@api_app.route("/api/orgm/")
-def api_orgm(book_code: str = ...):
-    """Serve _Book structure & navigation organization (orgm)_ functionality.
+@api_app.route("/api/orgb/")
+def api_orgb(book_code: str = ...):
+    """Serve _Book structure & navigation organization (orgb)_ functionality.
 
     **Query parameters:** `code` for database `boook_code`
     """
@@ -206,7 +325,7 @@ def api_orgm(book_code: str = ...):
         if not book_code:
             abort(404, description = "No Book specified.")
             return
-    ret_str = f"Page for <b>orgm</b><br>"
+    ret_str = f"Page for <b>orgb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
     #TODO here should integrate wip static page
     return ret_str

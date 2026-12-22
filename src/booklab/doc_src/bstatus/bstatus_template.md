@@ -48,8 +48,7 @@ Aici puteti consulta detaliile cartii **{{ book_data.short_desc }}** (cod `{{ bo
 [Creare carte noua](/booklab/api/newb/){ .md-button .md-button--primary }
 [Previzualizare](/booklab/api/prvb/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
-[Editare materiale](/booklab/api/edtb/?code={{ book_data.code }}){ .md-button .md-button--primary }
-[Sectiuni carte](/booklab/api/orgm/?code={{ book_data.code }}){ .md-button .md-button--primary }
+[Paginna Editare carte](/booklab/api/edtb/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
 [Pagina Generare si Descarcare site carte](/booklab/api/bbld/showbld/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
