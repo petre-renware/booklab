@@ -34,9 +34,9 @@
 * View bookcs catalog as raw JSON format in dynammic mode (just in time)
 ### CHANGELOG
 * [0.13b...] Edit Book info (`edibi`) functionality as part of 'edtm/' functionaloty
-    - ... [0.13.dev...]
-    - ... [0.13.dev...] update system design doc for this new functionality
-    - ... [0.13.dev...]
+    - ... [0.13.dev...] review, clean and close version
+    - [0.13.dev14] clean edtb_template.md 
+            and upd system design doc for this new functionality
     - [0.13.dev13] clean code for  edibi/ and edibi_template and fix redirect addressing from edtb/edibi/
     - [0.13.dev12] fix edibi_template for readonly field code
     - [0.13.dev11] upd edibi/ route for form loading as in newb/ (NOTE: template will keep submit action ref to newb/ being able to perform book info overwrite if exists)

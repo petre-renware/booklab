@@ -904,20 +904,20 @@
 <h1 id="editare-carte">Editare carte</h1>
 <p>Aici puteti edita cartea <strong>{{ book_data.short_desc }}</strong> (cod <code>{{ book_data.code }}</code>):</p>
 <ul>
-<li>sa editati informatiike generale ale cartii</li>
+<li>sa editati informatiile generale ale cartii</li>
 <li>sa definiti (structurati) cuprinsul cartii si meniul de navigare</li>
 <li>sa incarcati continut / materiale ake cartii</li>
 </ul>
 <p>Butoane care trebuie: (...drop.this.at.final.release...)</p>
 <ul>
-<li>Sectiuni carte (organizare carte)</li>
 <li>Navigare carte (cred ca la fel ca mai sus...)</li>
 <li>Incarcare continut materiale (in dir <code>pool/</code>)</li>
 <li>Transfer continut materiale din <code>pool/</code> catre sectiunea dorita</li>
 <li>Editare continut materiale</li>
 <li>...</li>
 </ul>
-<p><a class="md-button md-button--primary" href="/booklab/api/edtb/edibi/?code={{ book_data.code }}">Editare informatii carte</a></p>
+<p><a class="md-button md-button--primary" href="/booklab/api/edtb/edibi/?code={{ book_data.code }}">Informatii generale carte</a></p>
+<p><a class="md-button md-button--primary" href="/booklab/api/edtb/orgb/?code={{ book_data.code }}">...nxt Sectiuni carte (organizare carte)</a></p>
 
   <hr>
 <div class="md-source-file">

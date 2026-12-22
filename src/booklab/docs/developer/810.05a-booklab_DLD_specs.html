@@ -989,7 +989,7 @@
 <li><a href="#api_bstatus">api_bstatus</a></li>
 <li><a href="#api_edibi">api_edibi</a></li>
 <li><a href="#api_edtb">api_edtb</a></li>
-<li><a href="#api_orgm">api_orgm</a></li>
+<li><a href="#api_orgb">api_orgb</a></li>
 <li><a href="#api_prvb">api_prvb</a></li>
 <li><a href="#api_bbld">api_bbld</a></li>
 <li><a href="#api_dplb">api_dplb</a></li>
@@ -1419,16 +1419,16 @@ Typical usage is to prepare a HTML for another pure static web server.</p>
 <li><code>"operation"</code> - route part to specify operation to be performed as:</li>
 <li><code>""</code> - display Edit Book dedicated page</li>
 <li><code>"edibi"</code> - edit book info</li>
-<li><code>"edtm"</code> - edit book materials (content of pages)</li>
-<li><code>"orgb"</code> - edit book structure &amp; navigation
+<li><code>"orgb"</code> - edit book structure &amp; navigation</li>
+<li><code>"edtm"</code> - edit book materials (content of pages)
   TODO ...more operations</li>
 </ul>
-<p><a id="booklab.booklabd.routes.api_orgm"></a></p>
-<h4 id="api_orgm">api_orgm</h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/orgm/&quot;</span><span class="p">)</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="k">def</span> <span class="nf">api_orgm</span><span class="p">(</span><span class="n">book_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
+<p><a id="booklab.booklabd.routes.api_orgb"></a></p>
+<h4 id="api_orgb">api_orgb</h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/orgb/&quot;</span><span class="p">)</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="k">def</span> <span class="nf">api_orgb</span><span class="p">(</span><span class="n">book_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
 </span></code></pre></div>
-<p>Serve <em>Book structure &amp; navigation organization (orgm)</em> functionality.</p>
+<p>Serve <em>Book structure &amp; navigation organization (orgb)</em> functionality.</p>
 <p><strong>Query parameters:</strong> <code>code</code> for database <code>boook_code</code></p>
 <p><a id="booklab.booklabd.routes.api_prvb"></a></p>
 <h4 id="api_prvb">api_prvb</h4>
@@ -1566,7 +1566,7 @@ package.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 21, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 22, 2026</span>
       
     
   </small>

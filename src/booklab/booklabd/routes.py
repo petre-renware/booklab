@@ -263,8 +263,8 @@ def api_edtb(
     `"operation"`: route part to specify operation to be performed as:
         `""`: display Edit Book dedicated page
         `"edibi"`: edit book info
-        `"edtm"`: edit book materials (content of pages)
         `"orgb"`: edit book structure & navigation
+        `"edtm"`: edit book materials (content of pages)
       TODO ...more operations
     """
     if (book_code is ...) or (book_code is None):
@@ -299,20 +299,24 @@ def api_edtb(
         redirect_path = FULL_EXT_URL + "/" + _dest
         return redirect(redirect_path)
     #
+    if operation == "orgb":
+        ... #TODO ...nxt @22.dec 15:40
+        ... #ck.nxt
+        # for this op there is a dedicated route so redirect to it
+        _dest = "/api/orgb/?code=" + book_code
+        redirect_path = FULL_EXT_URL + "/" + _dest
+        return redirect(redirect_path)
+    #
     if operation == "edtm":
         ... #TODO
-    #
-    if operation == "orgb":
-        ... #TODO
-
     #TODO maybe more operations
     ret_str += f"<br>{operation=}" #...tst...
     return ret_str
 
 
-@api_app.route("/api/orgm/")
-def api_orgm(book_code: str = ...):
-    """Serve _Book structure & navigation organization (orgm)_ functionality.
+@api_app.route("/api/orgb/")
+def api_orgb(book_code: str = ...):
+    """Serve _Book structure & navigation organization (orgb)_ functionality.
 
     **Query parameters:** `code` for database `boook_code`
     """
@@ -321,7 +325,7 @@ def api_orgm(book_code: str = ...):
         if not book_code:
             abort(404, description = "No Book specified.")
             return
-    ret_str = f"Page for <b>orgm</b><br>"
+    ret_str = f"Page for <b>orgb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
     #TODO here should integrate wip static page
     return ret_str
