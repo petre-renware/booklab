@@ -229,9 +229,8 @@ def api_edibi(book_code: str = ...):
         abort(404, description = "Book not found' Possible was not yet built.")    
     ret_str = f"Page for <b>edtb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
-    #TODO load form code from newb/ for form ...
-    form = bkf.BookInfo()
     # preload data from database
+    form = bkf.BookInfo()
     form.code.data = book_data.get("code")
     form.short_desc.data = book_data.get("short_desc")
     form.description.data = book_data.get("description")
@@ -239,11 +238,6 @@ def api_edibi(book_code: str = ...):
     form.site_author.data = book_data.get("site_author")
     form.notes.data = book_data.get("notes")
     form.closed.data = book_data.get("closed")
-    ... #fr0m.here.to.clean
-    #...tst form.code(disabled = True)  # this field must be disable fo edit as is AK in record
-    form.code(readonly = True)  # this field must be disable fo edit as is AK in record
-    # here if validatw go to catalog wlse remain inform ???
-    ... #clean.up.here
     # render template and write it as html served from static site menu
     redirect_path = render_and_write_output(
         "edibi/edibi_template.html",
@@ -267,7 +261,7 @@ def api_edtb(
     Arguments:
 
     `"operation"`: route part to specify operation to be performed as:
-        `"", "display", None, Elipssis`: display Edit Book dedicated page
+        `""`: display Edit Book dedicated page
         `"edibi"`: edit book info
         `"edtm"`: edit book materials (content of pages)
         `"orgb"`: edit book structure & navigation
@@ -301,14 +295,15 @@ def api_edtb(
     #
     if operation == "edibi":
         # for this op there is a dedicated route so redirect to it
-       _dest = "/booklab/api/edibi/?code=" + book_code
-       return redirect(_dest)
+        _dest = "/api/edibi/?code=" + book_code
+        redirect_path = FULL_EXT_URL + "/" + _dest
+        return redirect(redirect_path)
     #
     if operation == "edtm":
-        ...#TODO
+        ... #TODO
     #
     if operation == "orgb":
-        ...#TODO
+        ... #TODO
 
     #TODO maybe more operations
     ret_str += f"<br>{operation=}" #...tst...
