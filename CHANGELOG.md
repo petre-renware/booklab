@@ -27,7 +27,11 @@
 * tbd... [0.12.dev...] upd book build/ to include also the full book archieve as subject to EXPORT to other system (the book complete directory as is now): <bk_code>.export.tar
 
 
-## [0.13] - future...
+
+
+
+
+## [0.13] - 22.dec.2026
 ### FEATURES
 * Implement Edit Book Info (`edibi`) functionality
 ### FIXED BUGS
