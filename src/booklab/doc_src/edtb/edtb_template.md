@@ -17,7 +17,7 @@ Butoane care trebuie: (...drop.this.at.final.release...)
 
 [Informatii generale carte](/booklab/api/edtb/edibi/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
-[...nxt Sectiuni carte (organizare carte)](/booklab/api/edtb/orgb/?code={{ book_data.code }}){ .md-button .md-button--primary }
+[Sectiuni carte (organizare carte)](/booklab/api/edtb/orgb/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
 
 

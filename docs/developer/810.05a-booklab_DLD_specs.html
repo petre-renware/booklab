@@ -942,6 +942,7 @@
 </li>
 <li><a href="#booklabconfbooklab_ext_url">booklab.conf.booklab_ext_url</a></li>
 <li><a href="#booklabmy_booksbook_template">booklab.my_books.book_template</a></li>
+<li><a href="#booklabmy_booksmytstbk">booklab.my_books.mytstbk</a></li>
 <li><a href="#booklabmy_books">booklab.my_books</a></li>
 <li><a href="#booklabmy_books_tst_orgb">booklab.my_books._tst_orgb</a></li>
 <li><a href="#booklabmy_booksbooks_manager">booklab.my_books.books_manager</a><ul>
@@ -1124,6 +1125,10 @@ By external access is understood all URL parts necessary to expose Booklab appli
 <p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
 <p><a id="booklab.my_books.book_template"></a></p>
 <h1 id="booklabmy_booksbook_template">booklab.my_books.book_template</h1>
+<p>Contains the book template used when create a new book (<code>newb</code> funxtion, <code>/api/newb/</code> booklabd route).</p>
+<p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
+<p><a id="booklab.my_books.mytstbk"></a></p>
+<h1 id="booklabmy_booksmytstbk">booklab.my_books.mytstbk</h1>
 <p>Contains the book template used when create a new book (<code>newb</code> funxtion, <code>/api/newb/</code> booklabd route).</p>
 <p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
 <p><a id="booklab.my_books"></a></p>
@@ -1419,22 +1424,34 @@ Typical usage is to prepare a HTML for another pure static web server.</p>
 </span></code></pre></div>
 <p>Serve <em>Book Edit (edtb)</em> functionality for all subsequent operations (see argument <code>operation</code> for more details.</p>
 <p><strong>Query parameters:</strong> <code>code</code> for database <code>boook_code</code></p>
-<p><strong>Arguments</strong>:</p>
+<p><strong>Route parameters:</strong></p>
 <ul>
-<li><code>"operation"</code> - route part to specify operation to be performed as:</li>
-<li><code>""</code> - display Edit Book dedicated page</li>
-<li><code>"edibi"</code> - edit book info</li>
-<li><code>"orgb"</code> - edit book structure &amp; navigation</li>
-<li><code>"edtm"</code> - edit book materials (content of pages)
-  TODO ...more operations</li>
+<li><code>"operation"</code>: route part to specify operation to be performed as:<ul>
+<li><code>""</code>: display Edit Book dedicated page</li>
+<li><code>"edibi"</code>: edit book info</li>
+<li><code>"orgb"</code>: edit book structure &amp; navigation</li>
+<li><code>"edtm"</code>: edit book materials (content of pages)</li>
+<li>TODO ...more operations</li>
+</ul>
+</li>
 </ul>
 <p><a id="booklab.booklabd.routes.api_orgb"></a></p>
 <h4 id="api_orgb">api_orgb</h4>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/orgb/&quot;</span><span class="p">)</span>
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="k">def</span> <span class="nf">api_orgb</span><span class="p">(</span><span class="n">book_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/orgbb/&lt;string:operation&gt;/&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="k">def</span> <span class="nf">api_orgb</span><span class="p">(</span><span class="n">book_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">operation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Serve <em>Book structure &amp; navigation organization (orgb)</em> functionality.</p>
 <p><strong>Query parameters:</strong> <code>code</code> for database <code>boook_code</code></p>
+<p><strong>Route parameters:</strong></p>
+<ul>
+<li><code>"operation"</code>: route part to specify operation to be performed as:<ul>
+<li><code>""</code>: display Organization Book dedicated page</li>
+<li><code>"savechapter"</code> assure POST ooeration saving the book chapter (section)</li>
+<li>TODO ... more operations</li>
+</ul>
+</li>
+</ul>
 <p><a id="booklab.booklabd.routes.api_prvb"></a></p>
 <h4 id="api_prvb">api_prvb</h4>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/prvb/&quot;</span><span class="p">)</span>
@@ -1571,7 +1588,7 @@ package.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 22, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 23, 2026</span>
       
     
   </small>

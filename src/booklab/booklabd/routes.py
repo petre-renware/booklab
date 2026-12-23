@@ -258,14 +258,14 @@ def api_edtb(
 
     **Query parameters:** `code` for database `boook_code`
 
-    Arguments:
+    **Route parameters:**
 
-    `"operation"`: route part to specify operation to be performed as:
-        `""`: display Edit Book dedicated page
-        `"edibi"`: edit book info
-        `"orgb"`: edit book structure & navigation
-        `"edtm"`: edit book materials (content of pages)
-      TODO ...more operations
+    - `"operation"`: route part to specify operation to be performed as:
+        - `""`: display Edit Book dedicated page
+        - `"edibi"`: edit book info
+        - `"orgb"`: edit book structure & navigation
+        - `"edtm"`: edit book materials (content of pages)
+        - TODO ...more operations
     """
     if (book_code is ...) or (book_code is None):
         book_code = request.args.get("code", type = str)
@@ -300,9 +300,7 @@ def api_edtb(
         return redirect(redirect_path)
     #
     if operation == "orgb":
-        ... #TODO ...wip.here..
         # for this op there is a dedicated route so redirect to it
-        ...        
         _dest = "/api/orgb/?code=" + book_code
         redirect_path = FULL_EXT_URL + "/" + _dest
         return redirect(redirect_path)
@@ -311,22 +309,61 @@ def api_edtb(
         ... #TODO
     #TODO maybe more operations
     ret_str += f"<br>{operation=}" #...tst...
-    return ret_str
+    return ret_strc
 
-#TODO ...wip.here...
+
 @api_app.route("/api/orgb/")
-def api_orgb(book_code: str = ...):
+@api_app.route("/api/orgbb/<string:operation>/", methods=["GET", "POST"])
+def api_orgb(
+    book_code: str = ...,
+    operation: str = ...
+):
     """Serve _Book structure & navigation organization (orgb)_ functionality.
 
     **Query parameters:** `code` for database `boook_code`
-    """
+
+    **Route parameters:**
+
+    - `"operation"`: route part to specify operation to be performed as:
+        - `""`: display Organization Book dedicated page
+        - `"savechapter"` assure POST ooeration saving the book chapter (section)
+        - TODO ... more operations
+            """
     if (book_code is ...) or (book_code is None):
         book_code = request.args.get("code", type = str)
         if not book_code:
             abort(404, description = "No Book specified.")
             return
+    if (operation is ...) or (operation is None):
+        operation = "display"
     ret_str = f"Page for <b>orgb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
+    #
+    my_book = MyBooks(
+        book_code = book_code
+    )
+    book_data = my_book.getBook()
+    if not book_data:
+        abort(404, description = "Book not found' Possible was not yet built.")
+    #
+    if operation == "display":
+        #TODO load form ...
+        form = bkf.BookInfo() #TODO...uod.me
+        # render template and write it as html served from static site menu
+        redirect_path = render_and_write_output(
+            "orgb/orgb_template.html",
+            "orgb/orgbb.html",
+            book_data = book_data,
+            form = form
+        )
+        return redirect(redirect_path)
+    #
+    if oprration == "savechapter":
+        ...
+        return "wip orgb on savechapter" #...upd.me
+    #
+    #TODO maybe more operations
+    ret_str += f"<br>{operation=}" #...tst...
     return ret_str
 
 

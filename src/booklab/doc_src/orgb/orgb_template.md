@@ -5,8 +5,7 @@ Pentru cartea cu codul **{{ form.code.data }}** introduceti structura (cuprinsul
 
 {% from "/developer/form_macro.jinja" import render_field %}
 
-<!-- NOTE: form returns to newb/ as it is able to overwrite book infoif it exists -->
-<form action="/booklab/api/newb/" method="POST">
+<form action="/booklab/api/orgb/savechapter/" method="POST">
   {{ form.csrf_token }}
   {{ form.hidden_tag() }}
   <dl>

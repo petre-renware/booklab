@@ -40,7 +40,7 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
-    - ... [0.14.dev...]
+    - [0.14.dev2] upd route orgb/ add route parameter <`operaion/`> as string to differentiate required operation
     - [0.14.dev1] mk 1st draft of `orgb_template.md`
     - [0.14.dev0] init environnent, routes, documentation, static site, action plan
 
