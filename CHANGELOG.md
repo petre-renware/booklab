@@ -9,6 +9,8 @@
 ## tbd... [0.xx] - unreleased
 ### FEATURES
 * ...required...
+### RELEASE NOTES
+* ...optional... (should be a link to relnotes/<this.version>_relnotes.txt)
 ### FIXED BUGS
 * ...optional...
 ### DEPERECATED
@@ -24,11 +26,21 @@
 ## ... #TODO future things:
 * tbd... Jupiter Notebooks
 * tbd... ref command "Verificare" (code-name `bstatus`):
-* tbd... [0.12.dev...] upd book build/ to include also the full book archieve as subject to EXPORT to other system (the book complete directory as is now): <bk_code>.export.tar
+* tbd... upd book build/ to include also the full book archieve as subject to EXPORT to other system (the book complete directory as is now): <bk_code>.export.tar
 
 
 
 
+## [0.14] - not released
+### FEATURES
+* Implement Book Organization (`orgb`) functionality
+### CHANGELOG
+* [o.14b...] Book Organization (`orgb`) functionality
+    - ... [0.14.dev...]
+    - ... [0.14.dev...]
+    - ... [0.14.dev...]
+    - ... [0.14.dev...]
+    - [0.14.dev0] init environnent, routes, documentation, static site, action plan
 
 
 ## [0.13] - 22.dec.2026

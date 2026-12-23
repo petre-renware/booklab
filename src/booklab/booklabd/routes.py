@@ -300,9 +300,9 @@ def api_edtb(
         return redirect(redirect_path)
     #
     if operation == "orgb":
-        ... #TODO ...nxt @22.dec 15:40
-        ... #ck.nxt
+        ... #TODO ...wip.here..
         # for this op there is a dedicated route so redirect to it
+        ...        
         _dest = "/api/orgb/?code=" + book_code
         redirect_path = FULL_EXT_URL + "/" + _dest
         return redirect(redirect_path)
@@ -313,7 +313,7 @@ def api_edtb(
     ret_str += f"<br>{operation=}" #...tst...
     return ret_str
 
-
+#TODO ...wip.here...
 @api_app.route("/api/orgb/")
 def api_orgb(book_code: str = ...):
     """Serve _Book structure & navigation organization (orgb)_ functionality.
@@ -327,7 +327,6 @@ def api_orgb(book_code: str = ...):
             return
     ret_str = f"Page for <b>orgb</b><br>"
     ret_str += f"Request for book with code <b>{book_code}</b><br>"
-    #TODO here should integrate wip static page
     return ret_str
 
 
