@@ -108,7 +108,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#editare-informatii-carte" class="md-skip">
+        <a href="#informatii-generale-carte" class="md-skip">
           Skip to content
         </a>
       
@@ -901,10 +901,10 @@
                   
 
 
-<h1 id="editare-informatii-carte">Editare informatii carte</h1>
+<h1 id="informatii-generale-carte">Informatii generale carte</h1>
 <p>Pentru cartea cu codul <strong>{{ form.code.data }}</strong> introduceti mai jos noile informatii despre carte.</p>
 <p>{% from "/developer/form_macro.jinja" import render_field %}</p>
-<!-- NOTE: form returns to newb/ as it is able to overwrite book infoif it exists -->
+<!-- NOTE: form action route to newb/ as it is able to overwrite book infoif it exists -->
 <form action="/booklab/api/newb/" method="POST">
   {{ form.csrf_token }}
   {{ form.hidden_tag() }}

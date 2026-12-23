@@ -53,10 +53,10 @@
          "published_location": null,
          "nav_file_location": null,
          "short_desc": "Test orgb",
-         "description": "test orgb",
-         "copyright": "copyright",
+         "description": "pentru testare functionalitate orgb",
+         "copyright": "RENware Software",
          "site_author": "Petre Iordanescu",
-         "notes": "note/obs 1",
+         "notes": "---",
          "closed": false,
          "id": 124854420877044634
       }

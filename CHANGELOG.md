@@ -38,8 +38,11 @@
 * [o.14b...] Book Organization (`orgb`) functionality
     - ... [0.14.dev...]
     - ... [0.14.dev...]
+    - ... [0.14.dev...] upd MyBooks mk 
+            method `createBookItem()``
     - ... [0.14.dev...]
     - ... [0.14.dev...]
+    - [0.14.dev3] clean edtb_template
     - [0.14.dev2] upd route orgb/ add route parameter <`operaion/`> as string to differentiate required operation
     - [0.14.dev1] mk 1st draft of `orgb_template.md`
     - [0.14.dev0] init environnent, routes, documentation, static site, action plan

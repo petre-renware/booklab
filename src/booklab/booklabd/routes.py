@@ -264,7 +264,6 @@ def api_edtb(
         - `""`: display Edit Book dedicated page
         - `"edibi"`: edit book info
         - `"orgb"`: edit book structure & navigation
-        - `"edtm"`: edit book materials (content of pages)
         - TODO ...more operations
     """
     if (book_code is ...) or (book_code is None):
@@ -304,9 +303,6 @@ def api_edtb(
         _dest = "/api/orgb/?code=" + book_code
         redirect_path = FULL_EXT_URL + "/" + _dest
         return redirect(redirect_path)
-    #
-    if operation == "edtm":
-        ... #TODO
     #TODO maybe more operations
     ret_str += f"<br>{operation=}" #...tst...
     return ret_strc
@@ -328,7 +324,7 @@ def api_orgb(
         - `""`: display Organization Book dedicated page
         - `"savechapter"` assure POST ooeration saving the book chapter (section)
         - TODO ... more operations
-            """
+    """
     if (book_code is ...) or (book_code is None):
         book_code = request.args.get("code", type = str)
         if not book_code:

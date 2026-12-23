@@ -15,9 +15,9 @@ Butoane care trebuie: (...drop.this.at.final.release...)
 - Editare continut materiale
 - ...
 
-[Informatii generale carte](/booklab/api/edtb/edibi/?code={{ book_data.code }}){ .md-button .md-button--primary }
+[Informatii generale](/booklab/api/edtb/edibi/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
-[Sectiuni carte (organizare carte)](/booklab/api/edtb/orgb/?code={{ book_data.code }}){ .md-button .md-button--primary }
+[Structura (cuprins) carte](/booklab/api/edtb/orgb/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
 
 
