@@ -23,7 +23,7 @@ class BookInfo(FlaskForm):
     )
     short_desc = StringField(
         "Titlu",
-        [validators.length(min = 4, max = 20),
+        [validators.length(min = 4, max = 30),
          validators.InputRequired()
         ]
     )
@@ -33,18 +33,19 @@ class BookInfo(FlaskForm):
     )
     copyright = StringField(
         "Copyright",
-        [validators.length(min = 0, max = 20)]
+        [validators.length(min = 0, max = 30)]
     )
     site_author = StringField(
         "Autor",
-        [validators.length(min = 0, max = 20)]
+        [validators.length(min = 0, max = 30)]
     )
     notes = StringField(
         "Note",
         [validators.length(min = 0, max = 250)]
     )
     closed = BooleanField(
-        "Inchisa (non editabila)"
+        "Inchisa (non editabila)",
+        default = False
     )
     # NOTE: all other book_catalog fields are calculated by system
 

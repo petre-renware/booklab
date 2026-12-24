@@ -36,6 +36,7 @@ from booklab.booklabd import db_books
 from booklab.booklabd import db_system
 from booklab.booklabd import pjroot_location
 from booklab.booklabd import book_form as bkf
+from booklab.booklabd import book_orgb_form as bkorgbf
 
 from booklab.my_books.books_manager import MyBooks
 
@@ -343,8 +344,8 @@ def api_orgb(
         abort(404, description = "Book not found' Possible was not yet built.")
     #
     if operation == "display":
-        #TODO load form ...
-        form = bkf.BookInfo() #TODO...uod.me
+        # load form
+        form = bkorgbf.BookStructureItem()
         # render template and write it as html served from static site menu
         redirect_path = render_and_write_output(
             "orgb/orgb_template.html",
@@ -352,6 +353,8 @@ def api_orgb(
             book_data = book_data,
             form = form
         )
+        #TODO call my_book instance to save item
+        ... # my_book.createBookItem()
         return redirect(redirect_path)
     #
     if oprration == "savechapter":
@@ -366,7 +369,6 @@ def api_orgb(
 @api_app.route("/api/prvb/")
 def api_prvb(book_code: str = ...):
     """Serve _Book preview (prvb)_ functionality.
-
     **Query parameters:** `code` for database `boook_code`
     """
     if (book_code is ...) or (book_code is None):

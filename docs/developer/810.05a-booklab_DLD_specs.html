@@ -985,6 +985,7 @@
 <li><a href="#booklabscripts">booklab.scripts</a></li>
 <li><a href="#booklab__version__">booklab.__version__</a></li>
 <li><a href="#booklabbooklabdbook_form">booklab.booklabd.book_form</a></li>
+<li><a href="#booklabbooklabdbook_orgb_form">booklab.booklabd.book_orgb_form</a></li>
 <li><a href="#booklabbooklabdroutes">booklab.booklabd.routes</a><ul>
 <li><a href="#render_and_write_output">render_and_write_output</a></li>
 <li><a href="#api_delb">api_delb</a></li>
@@ -1371,6 +1372,10 @@ This method wiill return the absolute path of file.</p>
 <h1 id="booklabbooklabdbook_form">booklab.booklabd.book_form</h1>
 <p>Module for description of book meta-data / info as fields (name, type, valudation rules) to be used in HTML forms.</p>
 <p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
+<p><a id="booklab.booklabd.book_orgb_form"></a></p>
+<h1 id="booklabbooklabdbook_orgb_form">booklab.booklabd.book_orgb_form</h1>
+<p>Module for description of book meta-data / info as fields (name, type, valudation rules) to be used in HTML forms.</p>
+<p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
 <p><a id="booklab.booklabd.routes"></a></p>
 <h1 id="booklabbooklabdroutes">booklab.booklabd.routes</h1>
 <p>Module that serve <code>booklabd</code> interface api-functions as HTTP routes</p>
@@ -1461,8 +1466,8 @@ Typical usage is to prepare a HTML for another pure static web server.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/prvb/&quot;</span><span class="p">)</span>
 </span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="k">def</span> <span class="nf">api_prvb</span><span class="p">(</span><span class="n">book_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
 </span></code></pre></div>
-<p>Serve <em>Book preview (prvb)</em> functionality.</p>
-<p><strong>Query parameters:</strong> <code>code</code> for database <code>boook_code</code></p>
+<p>Serve <em>Book preview (prvb)</em> functionality.
+<strong>Query parameters:</strong> <code>code</code> for database <code>boook_code</code></p>
 <p><a id="booklab.booklabd.routes.api_bbld"></a></p>
 <h4 id="api_bbld">api_bbld</h4>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/bbld/&quot;</span><span class="p">)</span>

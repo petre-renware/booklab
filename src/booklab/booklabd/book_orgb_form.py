@@ -15,37 +15,28 @@ from wtforms import StringField, DateTimeField, TextAreaField, BooleanField, Sub
 
 
 class BookStructureItem(FlaskForm):
-#TODO update form to ORGB functionality
     code = StringField(
-        "Cod (directorul destinatie - daca exista va fi suprascris)",
-        [validators.length(min = 4, max = 20),
+        "Cod (directorul destinatie)",
+        [validators.length(min = 4, max = 30),
          validators.InputRequired()
         ]
     )
-    short_desc = StringField(
-        "Titlu",
-        [validators.length(min = 4, max = 20),
+    nav_name = StringField(
+        "Denumire intrare meniu navigare",
+        [validators.length(min = 4, max = 30),
          validators.InputRequired()
         ]
     )
-    description = StringField(
-        "Descriere",
-        [validators.length(min = 0, max = 250)]
+    title = StringField(
+        "Titlu in carte",
+        [validators.length(min = 0, max = 100)]
     )
-    copyright = StringField(
-        "Copyright",
-        [validators.length(min = 0, max = 20)]
+    exit_after_save = BooleanField(
+        "Iesire dupa adaugare",
+        default = False
     )
-    site_author = StringField(
-        "Autor",
-        [validators.length(min = 0, max = 20)]
-    )
-    notes = StringField(
-        "Note",
-        [validators.length(min = 0, max = 250)]
-    )
-    closed = BooleanField(
-        "Inchisa (non editabila)"
-    )
-    # NOTE: all other book_catalog fields are calculated by system
+    salvare = SubmitField("Adaugare")
+
+
+
 
