@@ -35,7 +35,7 @@ class BookStructureItem(FlaskForm):
         "Iesire dupa adaugare",
         default = False
     )
-    salvare = SubmitField("Adaugare")
+    save = SubmitField("Adaugare")
 
 
 

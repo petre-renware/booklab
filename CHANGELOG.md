@@ -27,7 +27,7 @@
 * tbd... Jupiter Notebooks
 * tbd... ref command "Verificare" (code-name `bstatus`):
 * tbd... upd book build/ to include also the full book archieve as subject to EXPORT to other system (the book complete directory as is now): <bk_code>.export.tar
-
+* tbd... on build upd mkdoks.yml of book
 
 
 
@@ -42,7 +42,7 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...] upd MyBooks mk 
             method `createBookItem()``
-    - ... [0.14.dev5] upd orgb_template.md with defined form fields in 0.14.dev4 issue
+    - [0.14.dev5] upd orgb_template.md with defined form fields in 0.14.dev4 issue
     - [0.14.dev4] mk `BookStructureItem` for ORGB functionality `.../booklabd/book_orgb_form.py`
     - [0.14.dev3] clean edtb_template
     - [0.14.dev2] upd route orgb/ add route parameter <`operaion/`> as string to differentiate required operation
