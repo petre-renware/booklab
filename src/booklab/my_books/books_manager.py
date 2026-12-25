@@ -231,7 +231,10 @@ class MyBooks:
     def getBookPath(self) -> str:
         """Get absolute path of current book root directory.
         """
-        my_book_path = os.path.abspath(os.path.join(self.MY_BOOKS_ROOT, self.book_code))
+        my_book_path = os.path.abspath(
+            str(self.MY_BOOKS_ROOT) + \
+            "/" + self.book_code
+        )
         if os.path.isdir(my_book_path):
             return my_book_path
         else:
@@ -535,6 +538,10 @@ class MyBooks:
             - "start" async physically delete book (directory where is located)
             - "finish" delete book from catalog
 
+        Returns:
+
+        - `False | None` if from any reason item was not created
+
         _Lateral effects:_
 
         - _on disk:_ update current books catalog file
@@ -568,6 +575,47 @@ class MyBooks:
             self.db_books_catalog.deleteById(bk_id)
             return True
         return None  # unexpected exit
+
+
+    def createBookItem(self,
+        item_code: str = ...,
+        item_title: str = ...,
+        item_nav_name: str = ...
+    ) -> bool:
+        """Create a book structure item in ORGB functionality.
+        For item will be created:
+
+            - its directory under book root
+            - an `index html` fike to continue editing its content
+            - a navigation menu entry
+
+        Returns:
+
+        - `False | None` if from any reason item was not created
+
+        _Lateral effects:_
+
+        - _on disk:_ update current book structure
+        """
+        bk_data = self.getBook()
+        if not bk_data:
+            return False
+        # chk if book is closed and if exit without dropping it
+        if bk_data.get("closed", True):  # any value different that False suppose ir is True
+            return False
+        bk_id = bk_data["id"]
+        bk_root = self.getBookPath()
+        #TODO wip.here...
+        # create book item diretory
+        ...
+        # create index.html as start prebuilt template
+        ...
+        # create nav entry
+        ...
+        # wr a dedicated JSON file in bk_root
+        ...
+        return True  # if got here everything is OK
+
 
 
 
