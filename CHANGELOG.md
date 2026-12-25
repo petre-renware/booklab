@@ -40,6 +40,8 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
+    - ... [0.14.dev..] upd `MyBooks.createBookItem()` set bk_content_root to `<bk_root>/doc_src/`
+    - [0.14.dev12] clean bstatus page
     - [0.14.dev11] mk 1st `MyBooks.createBookItem()`
     - [0.14.dev10] upd MyBooks test if book closed before delete and forbid if
     - [0.14.dev9] clean code from previous updates

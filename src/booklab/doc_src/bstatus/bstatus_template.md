@@ -48,14 +48,14 @@ Aici puteti consulta detaliile cartii **{{ book_data.short_desc }}** (cod `{{ bo
 [Creare carte noua](/booklab/api/newb/){ .md-button .md-button--primary }
 [Previzualizare](/booklab/api/prvb/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
-[Paginna Editare carte](/booklab/api/edtb/?code={{ book_data.code }}){ .md-button .md-button--primary }
+[Editare carte](/booklab/api/edtb/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
-[Pagina Generare si Descarcare site carte](/booklab/api/bbld/showbld/?code={{ book_data.code }}){ .md-button .md-button--primary }
+[Generare si Descarcare site carte](/booklab/api/bbld/showbld/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
 [Descarcare site carte](/booklab/api/dplb/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
-**Stergerea cartii se va efectua fizic numai daca nu este inchisa !!!**
-[Stergere carte](/booklab/api/delb/?code={{ book_data.code }}){ .md-button .md-button--danger }
+[Stergere carte](/booklab/api/delb/?code={{ book_data.code }}){ .md-button .md-button--danger } 
+(_Stergerea cartii se va efectua fizic numai daca nu este inchisa_)
 
 ## [Help](../help/880.30-BSTATUS_usage.md)
 
