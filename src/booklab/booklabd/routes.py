@@ -305,7 +305,7 @@ def api_edtb(
         redirect_path = FULL_EXT_URL + "/" + _dest
         return redirect(redirect_path)
     #TODO maybe more operations
-    ret_str += f"<br>{operation=}" #...tst...
+    ret_str += f"<br>{operation=}"
     return ret_strc
 
 
@@ -361,21 +361,19 @@ def api_orgb(
         if request.method == "POST" and form.validate():
             #TODO call my_book instance to save item
             ... # my_book.createBookItem()
-            #return f"{form.save_stay.data=}<br>{form.save_exit.data=}" #...tst...
-            #...up.line.tst...
             if form.save_stay.data:
                 # return to myself for display operation
                 _dest = "/api/orgb/?code=" + book_code
                 redirect_path = FULL_EXT_URL + "/" + _dest
-                return redirect_path
+                return redirect(redirect_path)
             if form.save_exit.data:
                 # return to edtb for display operation
                 _dest = "/api/edtb/?code=" + book_code
                 redirect_path = FULL_EXT_URL + "/" + _dest
-                return redirect_path
+                return redirect(redirect_path)
     #
     #TODO maybe more operations
-    ret_str += f"<br>{operation=}" #...tst...
+    ret_str += f"<br>{operation=}"
     return ret_str
 
 

@@ -17,7 +17,7 @@
     
     
       
-        <title>Edibi - BookLab</title>
+        <title>Edibi template - BookLab</title>
       
     
     
@@ -107,6 +107,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#informatii-generale-carte" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -137,7 +142,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Edibi
+              Edibi template
             
           </span>
         </div>
@@ -880,6 +885,8 @@
   
   
   
+    
+  
   
 </nav>
                   </div>
@@ -894,18 +901,66 @@
                   
 
 
-  <h1>Edibi</h1>
+<h1 id="informatii-generale-carte">Informatii generale carte</h1>
+<p>Pentru cartea cu codul <strong>mytstbk</strong> introduceti mai jos noile informatii despre carte.</p>
+<p></p>
+<!-- NOTE: form action route to newb/ as it is able to overwrite book infoif it exists -->
+<form action="/booklab/api/newb/" method="POST">
+  <input id="csrf_token" name="csrf_token" type="hidden" value="ImFmZDcyMTM4ZmUwYTE4OWVlZTcyOTg5YTRmZTI0NzBlN2NlYjhiZjMi.ay48UQ.kBIkNEEtuUPl3PIjgIoh4lIL9kE">
+  <input id="csrf_token" name="csrf_token" type="hidden" value="ImFmZDcyMTM4ZmUwYTE4OWVlZTcyOTg5YTRmZTI0NzBlN2NlYjhiZjMi.ay48UQ.kBIkNEEtuUPl3PIjgIoh4lIL9kE">
+  <dl>
+     
+  <dt><label for="code">Cod (directorul destinatie - daca exista va fi suprascris)</label></dt>
+  <dd><input id="code" maxlength="20" minlength="4" name="code" readonly="" required type="text" value="mytstbk">
+    
+  </dd>
 
-<p>*** DO NOT DROP ME !!!</p>
-<p>This file serve just as refrence.
-It will be dynamically replaced atrun time by rendering coresponding &lt;..._template.md&gt; combined with database data.</p>
+     
+  <dt><label for="short_desc">Titlu</label></dt>
+  <dd><input id="short_desc" maxlength="30" minlength="4" name="short_desc" required type="text" value="Test orgb">
+    
+  </dd>
+
+     
+  <dt><label for="description">Descriere</label></dt>
+  <dd><input id="description" maxlength="250" minlength="0" name="description" type="text" value="pentru testare functionalitatii ORGBte orgb">
+    
+  </dd>
+
+     
+  <dt><label for="copyright">Copyright</label></dt>
+  <dd><input id="copyright" maxlength="30" minlength="0" name="copyright" type="text" value="RENware Software Systems">
+    
+  </dd>
+
+     
+  <dt><label for="site_author">Autor</label></dt>
+  <dd><input id="site_author" maxlength="30" minlength="0" name="site_author" type="text" value="Petre Iordanescu">
+    
+  </dd>
+
+     
+  <dt><label for="notes">Note</label></dt>
+  <dd><input id="notes" maxlength="250" minlength="0" name="notes" type="text" value="---">
+    
+  </dd>
+
+     
+  <dt><label for="closed">Inchisa (non editabila)</label></dt>
+  <dd><input id="closed" name="closed" type="checkbox" value="y">
+    
+  </dd>
+
+  </dl>
+  <p><input type=submit value=Save>
+</form>
 
   <hr>
 <div class="md-source-file">
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 22, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 23, 2026</span>
       
     
   </small>
