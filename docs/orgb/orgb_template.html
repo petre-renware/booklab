@@ -924,7 +924,7 @@
 
 
 <h1 id="structura-cuprins-carte">Structura (cuprins) carte</h1>
-<p>Pentru cartea cu codul <strong>{{ form.code.data }}</strong> introduceti structura (cuprinsul) acesteia (consultati si sectiunea de indicatii de la sfirsitul acestei pagini).</p>
+<p>Pentru cartea cu codul <strong>{{ book_data.book_code }}</strong> introduceti structura (cuprinsul) acesteia (consultati si sectiunea de indicatii de la sfirsitul acestei pagini).</p>
 <p>{% from "/developer/form_macro.jinja" import render_field %}</p>
 <form action="/booklab/api/orgb/savechapter/" method="POST">
   {{ form.csrf_token }}
@@ -933,8 +933,7 @@
     {{ render_field(form.code) }}
     {{ render_field(form.nav_name) }}
     {{ render_field(form.title) }}
-    {{ render_field(form.exit_after_save) }}
-    {{ form.save }}
+    {{ form.save_stay }} {{ form.save_exit }}
   </dl>
 </form>
 
@@ -962,7 +961,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 24, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 25, 2026</span>
       
     
   </small>

@@ -31,12 +31,8 @@ class BookStructureItem(FlaskForm):
         "Titlu in carte",
         [validators.length(min = 0, max = 100)]
     )
-    exit_after_save = BooleanField(
-        "Iesire dupa adaugare",
-        default = False
-    )
-    save = SubmitField("Adaugare")
-
+    save_stay = SubmitField("Adaugare si RAMINERE")
+    save_exit = SubmitField("Adaugare si IESIRE")
 
 
 

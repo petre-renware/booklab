@@ -1,7 +1,7 @@
 {% raw %}
 # Structura (cuprins) carte 
 
-Pentru cartea cu codul **{{ form.code.data }}** introduceti structura (cuprinsul) acesteia (consultati si sectiunea de indicatii de la sfirsitul acestei pagini).
+Pentru cartea cu codul **{{ book_data.book_code }}** introduceti structura (cuprinsul) acesteia (consultati si sectiunea de indicatii de la sfirsitul acestei pagini).
 
 {% from "/developer/form_macro.jinja" import render_field %}
 
@@ -12,8 +12,7 @@ Pentru cartea cu codul **{{ form.code.data }}** introduceti structura (cuprinsul
     {{ render_field(form.code) }}
     {{ render_field(form.nav_name) }}
     {{ render_field(form.title) }}
-    {{ render_field(form.exit_after_save) }}
-    {{ form.save }}
+    {{ form.save_stay }} {{ form.save_exit }}
   </dl>
 </form>
 

@@ -346,6 +346,8 @@ def api_orgb(
     if operation == "display":
         # load form
         form = bkorgbf.BookStructureItem()
+        #TODO load page existing structure
+        ...
         # render template and write it as html served from static site menu
         redirect_path = render_and_write_output(
             "orgb/orgb_template.html",
@@ -353,13 +355,22 @@ def api_orgb(
             book_data = book_data,
             form = form
         )
-        #TODO call my_book instance to save item
-        ... # my_book.createBookItem()
         return redirect(redirect_path)
     #
     if oprration == "savechapter":
-        ...
-        return "wip orgb on savechapter" #...upd.me
+        if request.method == "POST" and form.validate():
+            #TODO call my_book instance to save item
+            ... # my_book.createBookItem()
+            if form.save_stay.data:
+                # return to myself for display operation
+                _dest = "/api/orgb/?code=" + book_code
+                redirect_path = FULL_EXT_URL + "/" + _dest
+                return redirect_path
+            if form.save_exit.data:
+                # return to edtb for display operation
+                _dest = "/api/edtb/?code=" + book_code
+                redirect_path = FULL_EXT_URL + "/" + _dest
+                return redirect_path
     #
     #TODO maybe more operations
     ret_str += f"<br>{operation=}" #...tst...
