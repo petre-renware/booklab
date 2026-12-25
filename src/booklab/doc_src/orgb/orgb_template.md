@@ -13,15 +13,24 @@ Pentru cartea cu codul **{{ form.code.data }}** introduceti structura (cuprinsul
     {{ render_field(form.nav_name) }}
     {{ render_field(form.title) }}
     {{ render_field(form.exit_after_save) }}
-    {{ render_field(form.save) }}
+    {{ form.save }}
   </dl>
 </form>
 
+
+---
+## Strucctura existenta carte
+
+```
+...TODO... aici va fi un listing (tip tree)
+al directorului cu materialele cartii
+```
 
 
 {% endraw %}
 
 
+---
 ## Indicatii si ajutor
 
 Aici gasiti o serie de indicatii utile in intelegerea structurii cartii prin prisma aplicatiei:
