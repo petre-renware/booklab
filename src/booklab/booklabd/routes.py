@@ -310,7 +310,7 @@ def api_edtb(
 
 
 @api_app.route("/api/orgb/")
-@api_app.route("/api/orgbb/<string:operation>/", methods=["GET", "POST"])
+@api_app.route("/api/orgb/<string:operation>/", methods=["GET", "POST"])
 def api_orgb(
     book_code: str = ...,
     operation: str = ...
@@ -361,6 +361,7 @@ def api_orgb(
         if request.method == "POST" and form.validate():
             #TODO call my_book instance to save item
             ... # my_book.createBookItem()
+            #...tst return f"{form.save_stay.data=}<br>{form.save_exit.data=}" #...tst...
             if form.save_stay.data:
                 # return to myself for display operation
                 _dest = "/api/orgb/?code=" + book_code
