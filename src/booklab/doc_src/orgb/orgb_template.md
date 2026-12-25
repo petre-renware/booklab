@@ -1,11 +1,11 @@
 {% raw %}
 # Structura (cuprins) carte 
 
-Pentru cartea cu codul **{{ book_data.book_code }}** introduceti structura (cuprinsul) acesteia (consultati si sectiunea de indicatii de la sfirsitul acestei pagini).
+Pentru cartea cu codul **{{ book_data.code }}** introduceti structura (cuprinsul) acesteia (consultati si sectiunea de indicatii de la sfirsitul acestei pagini).
 
 {% from "/developer/form_macro.jinja" import render_field %}
 
-<form action="/booklab/api/orgb/savechapter/" method="POST">
+<form action="/booklab/api/orgb/savechapter/?code={{ book_data.code }}" method="POST">
   {{ form.csrf_token }}
   {{ form.hidden_tag() }}
   <dl>

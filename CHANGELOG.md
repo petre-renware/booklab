@@ -41,8 +41,10 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...] upd MyBooks mk 
-            method `createBookItem()``
-    - [0.14.dev7] upd orgb_template.md chd exit option from checkbox to a dedicated button and up route orgb/ to reflect that
+            method `createBookItem()`
+    - ... [0.14.dev...] clean code from previous updates
+    - [0.14.dev8] upd orgb_template.md fix book_code sending
+    - [0.14.dev7] upd orgb_template.md chg exit option from checkbox to a dedicated button and up route orgb/ to reflect that
     - [0.14.dev6] fix orgb_template.md for "Adaugare" button presentation in UI
     - [0.14.dev5] upd orgb_template.md with defined form fields in 0.14.dev4 issue
     - [0.14.dev4] mk `BookStructureItem` for ORGB functionality `.../booklabd/book_orgb_form.py`

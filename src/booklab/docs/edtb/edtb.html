@@ -17,7 +17,7 @@
     
     
       
-        <title>Edtb - BookLab</title>
+        <title>Editare carte - BookLab</title>
       
     
     
@@ -107,6 +107,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#editare-carte" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -137,7 +142,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Edtb
+              Editare carte
             
           </span>
         </div>
@@ -880,6 +885,8 @@
   
   
   
+    
+  
   
 </nav>
                   </div>
@@ -894,18 +901,30 @@
                   
 
 
-  <h1>Edtb</h1>
-
-<p>*** DO NOT DROP ME !!!</p>
-<p>This file serve just as refrence.
-It will be dynamically replaced atrun time by rendering coresponding &lt;..._template.md&gt; combined with database data.</p>
+<h1 id="editare-carte">Editare carte</h1>
+<p>Aici puteti edita cartea <strong>Test orgb</strong> (cod <code>mytstbk</code>):</p>
+<ul>
+<li>sa editati informatiile generale ale cartii</li>
+<li>sa definiti (structurati) cuprinsul cartii si meniul de navigare</li>
+<li>sa incarcati continut / materiale ake cartii</li>
+</ul>
+<p>Butoane care trebuie: (...drop.this.at.final.release...)</p>
+<ul>
+<li>Navigare carte (cred ca la fel ca mai sus...)</li>
+<li>Incarcare continut materiale (in dir <code>pool/</code>)</li>
+<li>Transfer continut materiale din <code>pool/</code> catre sectiunea dorita</li>
+<li>Editare continut materiale</li>
+<li>...</li>
+</ul>
+<p><a class="md-button md-button--primary" href="/booklab/api/edtb/edibi/?code=mytstbk">Informatii generale</a></p>
+<p><a class="md-button md-button--primary" href="/booklab/api/edtb/orgb/?code=mytstbk">Structura (cuprins) carte</a></p>
 
   <hr>
 <div class="md-source-file">
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 22, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 23, 2026</span>
       
     
   </small>

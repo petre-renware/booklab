@@ -924,9 +924,9 @@
 
 
 <h1 id="structura-cuprins-carte">Structura (cuprins) carte</h1>
-<p>Pentru cartea cu codul <strong>{{ book_data.book_code }}</strong> introduceti structura (cuprinsul) acesteia (consultati si sectiunea de indicatii de la sfirsitul acestei pagini).</p>
+<p>Pentru cartea cu codul <strong>{{ book_data.code }}</strong> introduceti structura (cuprinsul) acesteia (consultati si sectiunea de indicatii de la sfirsitul acestei pagini).</p>
 <p>{% from "/developer/form_macro.jinja" import render_field %}</p>
-<form action="/booklab/api/orgb/savechapter/" method="POST">
+<form action="/booklab/api/orgb/savechapter/?code={{ book_data.code }}" method="POST">
   {{ form.csrf_token }}
   {{ form.hidden_tag() }}
   <dl>

@@ -342,10 +342,10 @@ def api_orgb(
     book_data = my_book.getBook()
     if not book_data:
         abort(404, description = "Book not found' Possible was not yet built.")
+    # load form
+    form = bkorgbf.BookStructureItem()
     #
     if operation == "display":
-        # load form
-        form = bkorgbf.BookStructureItem()
         #TODO load page existing structure
         ...
         # render template and write it as html served from static site menu
@@ -357,11 +357,12 @@ def api_orgb(
         )
         return redirect(redirect_path)
     #
-    if oprration == "savechapter":
+    if operation == "savechapter":
         if request.method == "POST" and form.validate():
             #TODO call my_book instance to save item
             ... # my_book.createBookItem()
-            #...tst return f"{form.save_stay.data=}<br>{form.save_exit.data=}" #...tst...
+            #return f"{form.save_stay.data=}<br>{form.save_exit.data=}" #...tst...
+            #...up.line.tst...
             if form.save_stay.data:
                 # return to myself for display operation
                 _dest = "/api/orgb/?code=" + book_code
