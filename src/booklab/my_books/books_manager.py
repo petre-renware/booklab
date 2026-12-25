@@ -527,6 +527,7 @@ class MyBooks:
         operation: str = "start"
     ) -> bool:
         """Delete a book from catalog and physical location.
+        _NOTE_: book is deleted only if flag closed IS NOT set.
 
         Arguments:
 
@@ -541,6 +542,9 @@ class MyBooks:
         """
         bk_data = self.getBook()
         if not bk_data:
+            return False
+        # chk if book is closed and if exit without dropping it
+        if bk_data.get("closed", True):  # any value different that False suppose ir is True
             return False
         bk_id = bk_data["id"]
         _cmd_path = str(MY_BOOKS_ROOT) + "/"

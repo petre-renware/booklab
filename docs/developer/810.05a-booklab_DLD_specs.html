@@ -943,6 +943,7 @@
 <li><a href="#booklabconfbooklab_ext_url">booklab.conf.booklab_ext_url</a></li>
 <li><a href="#booklabmy_booksbook_templatebook_template">booklab.my_books.book_template.book_template</a></li>
 <li><a href="#booklabmy_booksbook_template">booklab.my_books.book_template</a></li>
+<li><a href="#booklabmy_booksmytstbkbook_templatebook_template">booklab.my_books.mytstbk.book_template.book_template</a></li>
 <li><a href="#booklabmy_booksmytstbkbook_template">booklab.my_books.mytstbk.book_template</a></li>
 <li><a href="#booklabmy_booksmytstbk">booklab.my_books.mytstbk</a></li>
 <li><a href="#booklabmy_books">booklab.my_books</a></li>
@@ -1131,6 +1132,10 @@ By external access is understood all URL parts necessary to expose Booklab appli
 <p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
 <p><a id="booklab.my_books.book_template"></a></p>
 <h1 id="booklabmy_booksbook_template">booklab.my_books.book_template</h1>
+<p>Contains the book template used when create a new book (<code>newb</code> funxtion, <code>/api/newb/</code> booklabd route).</p>
+<p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
+<p><a id="booklab.my_books.mytstbk.book_template.book_template"></a></p>
+<h1 id="booklabmy_booksmytstbkbook_templatebook_template">booklab.my_books.mytstbk.book_template.book_template</h1>
 <p>Contains the book template used when create a new book (<code>newb</code> funxtion, <code>/api/newb/</code> booklabd route).</p>
 <p>Author: Petre Iordanescu (petre.iordanescu@gmail.com)</p>
 <p><a id="booklab.my_books.mytstbk.book_template"></a></p>
@@ -1335,7 +1340,8 @@ This method wiill return the absolute path of file.</p>
 <h4 id="deletebook">deleteBook</h4>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">def</span> <span class="nf">deleteBook</span><span class="p">(</span><span class="n">operation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;start&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
 </span></code></pre></div>
-<p>Delete a book from catalog and physical location.</p>
+<p>Delete a book from catalog and physical location.
+<em>NOTE</em>: book is deleted only if flag closed IS NOT set.</p>
 <p><strong>Arguments</strong>:</p>
 <ul>
 <li><code>operation</code> requested operation as:</li>

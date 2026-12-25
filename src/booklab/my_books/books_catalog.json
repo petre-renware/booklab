@@ -42,7 +42,7 @@
       },
       {
          "code": "mytstbk",
-         "created_date": "2026-12-24",
+         "created_date": "2026-12-25",
          "created_by": "same as Author",
          "last_update_date": null,
          "last_build_date": null,
@@ -57,7 +57,7 @@
          "copyright": "RENware Software Systems",
          "site_author": "Petre Iordanescu",
          "notes": "---",
-         "closed": false,
+         "closed": true,
          "id": 124854420877044634
       }
    ]

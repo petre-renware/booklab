@@ -42,8 +42,7 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...] upd MyBooks mk 
             method `createBookItem()`
-    - ... [0.14.dev...] upd MyBooks test 
-        if book closed before delete and forbid if
+    - [0.14.dev10] upd MyBooks test if book closed before delete and forbid if
     - [0.14.dev9] clean code from previous updates
     - [0.14.dev8] upd orgb_template.md fix book_code sending
     - [0.14.dev7] upd orgb_template.md chg exit option from checkbox to a dedicated button and up route orgb/ to reflect that

@@ -54,6 +54,7 @@ Aici puteti consulta detaliile cartii **{{ book_data.short_desc }}** (cod `{{ bo
 
 [Descarcare site carte](/booklab/api/dplb/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
+**Stergerea cartii se va efectua fizic numai daca nu este inchisa !!!**
 [Stergere carte](/booklab/api/delb/?code={{ book_data.code }}){ .md-button .md-button--danger }
 
 ## [Help](../help/880.30-BSTATUS_usage.md)
