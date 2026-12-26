@@ -602,13 +602,18 @@ class MyBooks:
             return False
         # chk if book is closed and if exit without dropping it
         if bk_data.get("closed", True):  # any value different that False suppose ir is True
+            print("**ATTN acces denied. Book is closed for updates.")
             return False
         bk_id = bk_data["id"]
         bk_root = self.getBookPath() + "/"
         bk_web_root = bk_root + "/doc_src/"
         if not os.path.isdir(bk_web_root):
-            ... #TODO mkdir bk_web_root
-            print("**ATTN dir web_root missing**") #...tst...
+            print("**ATTN dir web_root missing. It will be created now...")
+            subprocess.run(
+                "mkdir " + bk_web_root,
+                shell = "True",
+                cwd = bk_root
+            )
         #TODO wip.here...
         # create book item diretory
         ...
