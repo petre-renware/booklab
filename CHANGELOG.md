@@ -34,8 +34,16 @@
 ## [0.14] - not released
 ### FEATURES
 * Implement Book Organization (`orgb`) functionality
+* Enhance Book Build (`bbld`) functionalitiy with book configuration (mkdocs.yaml) render
+* Enhance Edit Book Info (`edibi`) functionalities with book configuration (mkdocs.yaml) render
 ### CHANGELOG
-* [o.14b...] Book Organization (`orgb`) functionality
+* [0.14b...] Enhance Edit Book Info (`edibi`) functionality with book configuration (mkdocs.yaml) render with book data
+    - ... [0.14.dev...]
+* [0.14b...] Enhance Edit Book Info (`edibi`) functionality with book configuration (mkdocs.yaml) render with book data
+    - ... [0.14.dev...]
+    - ... [0.14.dev...]
+    - ... [0.14.dev...]
+* [0.14b...] Book Organization (`orgb`) functionality
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
