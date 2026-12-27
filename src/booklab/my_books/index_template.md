@@ -1,15 +1,9 @@
 ---
-title: {{ xxx.title }}
-summary: {{ xxx.description }}
-authors:
-    - Waylan Limberg
-    - Tom Christie
-    - ...chg.to.Jinja.field
-date: 2018-07-10 ...chg.to.Jinja.field...
-ome_url: https://example.com
+title: {{ bk_orgb.nav_name }}
+summary: {{ bk_orgb.title }}
 ---
 
-<!-- DO NOT DROO UPPER SECTION UP TO endraw statement -->
+<!-- DO NOT DROP UPPER SECTION UP TO endraw statement -->
 <!-- de aici adaugati continutul dvs -->
 
 <!-- pastrati linia [TOC] nunai daca doriti un cupris simplu al acestei sectiuni -->

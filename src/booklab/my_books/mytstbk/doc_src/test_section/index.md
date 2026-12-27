@@ -1,12 +1,6 @@
 ---
-title: Titlu in heading...
-summary: Sumar in heading...
-authors:
-    - Waylan Limberg
-    - Tom Christie
-    - ...chg.to.Jinja.field
-date: 2000-01-1
-ome_url: https://example.com
+title: Titlu in nav...
+summary: Nume in nav...
 ---
 
 

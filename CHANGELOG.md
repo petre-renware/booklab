@@ -45,11 +45,12 @@
     - ... [0.14.dev...]
 * [0.14b...] Book Organization (`orgb`) functionality
     - ... [0.14.dev...]
+    - ... [0.14.dev...] del navigation JSON & YAML files as usless
+        upd MyBooks class
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
-    - ... [0.14.dev...]
-    - ... [0.14.dev...]
+    - [0.14.dev20] upd index_template.md to be Jinja geberated with info in ORGB functionality
     - [0.14.dev19] PASS: fix + retest and finalize `index_template.md`
     - [0.14.dev18] FAILED: test and finalize `index_template.md`
     - [0.14.dev17] fix 0.14.dev16 copying errors

@@ -8,15 +8,7 @@ copyright: Copyright - Informatia ref detinatorul drepturilor de autor
 
 
 
-# book navigation section
-# nav section AUTO GENERATED @2025-11-21 04:08:53. DO NOT MODIFY it.
-nav:
-- Acasa-Home: index.md
-- Ghid configurare: guides/how_organize_book.md
-- nav item 1 lvl 1: anchor
-- nav item 2 lvl 1 --> 2:
-  - nav item 1 lvl 2: anchor
-  - nav item 2 lvl 2: anchor
+
 
 
 
