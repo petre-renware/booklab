@@ -2,8 +2,11 @@ INFO    -  [macros] - Macros arguments: {'module_name': 'main', 'modules': [], '
 INFO    -  [macros] - Extra filters (module): ['pretty']
 INFO    -  Cleaning site directory
 INFO    -  Building documentation to directory: /projects/booklab/src/booklab/my_books/mytstbk/docs
+INFO    -  The following pages exist in the docs directory, but are not included in the "nav" configuration:
+  - test_section/index.md
 WARNING -  A relative path to 'guides/how_organize_book.md' is included in the 'nav' configuration, which is not found in the documentation files.
 WARNING -  A relative path to 'anchor' is included in the 'nav' configuration, which is not found in the documentation files.
 WARNING -  A relative path to 'anchor' is included in the 'nav' configuration, which is not found in the documentation files.
 WARNING -  A relative path to 'anchor' is included in the 'nav' configuration, which is not found in the documentation files.
-INFO    -  Documentation built in 0.33 seconds
+WARNING -  [git-revision-date-localized-plugin] '/projects/booklab/src/booklab/my_books/mytstbk/doc_src/test_section/index.md' has no git logs, using current timestamp
+INFO    -  Documentation built in 0.43 seconds
