@@ -1,5 +1,3 @@
-<!-- DO NOT DROO THIS SECTION UP TO endraw statement -->
-{% raw %}
 ---
 title: {{ xxx.title }}
 summary: {{ xxx.description }}
@@ -10,10 +8,8 @@ authors:
 date: 2018-07-10 ...chg.to.Jinja.field...
 ome_url: https://example.com
 ---
-{% endraw %}
 
-
-
+<!-- DO NOT DROO UPPER SECTION UP TO endraw statement -->
 <!-- de aici adaugati continutul dvs -->
 
 <!-- pastrati linia [TOC] nunai daca doriti un cupris simplu al acestei sectiuni -->

@@ -48,6 +48,9 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
+    - ... [0.14.dev...]
+    - ... [0.14.dev...]
+    - [0.14.dev18] FAILED test and finalize `index_template.md`
     - [0.14.dev17] fix 0.14.dev16 copying errors
     - [0.14.dev16] upd my_books content & renamed bk_section_head.txt to `index_template.md`
     - [0.14.dev15] add `.../my_books/bk_section_head.txt` as descriptorto stay in front of index.html chapter / section document as alternative to navigation from  mkdocs.yaml config file
