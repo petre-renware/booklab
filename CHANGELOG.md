@@ -47,9 +47,9 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
-    - ... [0.14.dev...]
-    - [0.14.dev15] add `.../my_books/bk_section_head.txt` as descriptorto stsyin front of index:html chapter / section docunent as alternative to navigation from  mkdocs.yaml config file
-    - [0.14.dev14] upd `MyBooks.createBookItem()` create dir  `doc_src/` id does not exists
+    - [0.14.dev16] upd my_books content & renamed bk_section_head.txt to `index_template.md`
+    - [0.14.dev15] add `.../my_books/bk_section_head.txt` as descriptorto stay in front of index.html chapter / section document as alternative to navigation from  mkdocs.yaml config file
+    - [0.14.dev14] upd `MyBooks.createBookItem()` create dir  `doc_src/` if does not exists
     - [0.14.dev13] upd `MyBooks.createBookItem()` set bk_web_root to `<bk_root>/doc_src/`
     - [0.14.dev12] clean bstatus page
     - [0.14.dev11] mk 1st `MyBooks.createBookItem()`
