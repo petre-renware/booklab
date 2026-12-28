@@ -615,8 +615,10 @@ class MyBooks:
                 cwd = bk_root
             )
         # mk source and target rendering process
-        src_render = str(MY_BOOKS_ROOT) + "/index_template.md"
-        trg_render = bk_root + "/doc_source/index.md"
+        src_render = "./index_template.md"
+        trg_render = "./" \
+            + bk_data["code"] \
+            + "/doc_source/index.md"
         #TODO wip.here...
         # create book item diretory
         ...
