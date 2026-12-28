@@ -14,6 +14,7 @@ Bine ati venit la *Catalogul cartilor dumneavoastra*. Aici puteti vizualiza cart
         <tr>
             <th>ID</th>
             <th>Cod</th>
+            <th>X</th>
             <th>Titlu scurt</th>
             <th>Titlu lung</th>
             <th>Copyright</th>
@@ -29,6 +30,11 @@ Bine ati venit la *Catalogul cartilor dumneavoastra*. Aici puteti vizualiza cart
             <td>{{ book.id }}</td>
             <td>
                 <a href="/booklab/api/bstatus/?code={{ book.code }}">{{ book.code }}</a>
+            </td>
+            <td>
+                {% if book.closed %} X
+                {% else %} -
+                {% endif %}
             </td>
             <td>{{ book.short_desc }}</td>
             <td>{{ book.description }}</td>
