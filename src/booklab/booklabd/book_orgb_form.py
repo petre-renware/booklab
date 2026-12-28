@@ -16,7 +16,7 @@ from wtforms import StringField, DateTimeField, TextAreaField, BooleanField, Sub
 
 class BookStructureItem(FlaskForm):
     code = StringField(
-        "Cod (directorul destinatie)",
+        "Cod (directorul destinatie si numele scurt al sectiunii)",
         [validators.length(min = 4, max = 30),
          validators.InputRequired()
         ]
@@ -27,8 +27,8 @@ class BookStructureItem(FlaskForm):
          validators.InputRequired()
         ]
     )
-    title = StringField(
-        "Titlu in carte",
+    summary = StringField(
+        "Sumar despre carte",
         [validators.length(min = 0, max = 100)]
     )
     save_stay = SubmitField("Adaugare si RAMINERE")

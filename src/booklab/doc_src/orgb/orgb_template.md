@@ -10,8 +10,9 @@ Pentru cartea cu codul **{{ book_data.code }}** introduceti structura (cuprinsul
   {{ form.hidden_tag() }}
   <dl>
     {{ render_field(form.code) }}
+    <small>(Codul va fi folosit ca referinta in bara de navigare)</small>
     {{ render_field(form.nav_name) }}
-    {{ render_field(form.title) }}
+    {{ render_field(form.summary) }}
     {{ form.save_stay }} {{ form.save_exit }}
   </dl>
 </form>

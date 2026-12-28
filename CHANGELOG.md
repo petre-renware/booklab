@@ -54,6 +54,10 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
+    - ... [0.14.dev...]
+    - ... [0.14.dev...]
+    - ... [0.14.dev...]
+    - [0.14.dev22] upd index_template and book_orgb_form.py with more clear variable names and places
     - [0.14.dev21] upd bcat page to show cl0sed flag value
     - [0.14.dev20] upd index_template.md to be Jinja geberated with info in ORGB functionality
     - [0.14.dev19] PASS: fix + retest and finalize `index_template.md`
