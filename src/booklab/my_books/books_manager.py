@@ -619,7 +619,7 @@ class MyBooks:
             + bk_data["code"] \
             + "/doc_source/" \
             + item_code \
-            + "/index.html"
+            + "/index.md"
         #TODO wip.here...
         print(f"{src_render=}") #...tst
         print(f"{trg_render=}") #...tst

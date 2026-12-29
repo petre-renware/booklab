@@ -55,6 +55,7 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
+    - [0.14.dev26] fix target file name for chapter in orgb funtionality
     - [0.14.dev25] cleanify orgb components
     - [0.14.dev24] fix MyBooks.createBookItem() src & trg variables to start from my_books/ dir as root directory od J9nja environnent set in books_manager.py
     - [0.14.dev23] upd MyBooks.createBookItem() set variables for source and target files for rendering
