@@ -1345,16 +1345,14 @@ This method wiill return the absolute path of file.</p>
 </ul>
 <p><a id="booklab.my_books.books_manager.MyBooks.createBookItem"></a></p>
 <h4 id="createbookitem">createBookItem</h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">def</span> <span class="nf">createBookItem</span><span class="p">(</span><span class="n">item_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>                   <span class="n">item_title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>                   <span class="n">item_nav_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">def</span> <span class="nf">createBookItem</span><span class="p">(</span><span class="n">item_code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item_title</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
 </span></code></pre></div>
 <p>Create a book structure item in ORGB functionality.
 For item will be created:</p>
 <ul>
 <li>its directory under book root</li>
 <li>an <code>index html</code> fike to continue editing its content</li>
-<li>a navigation menu entry</li>
+<li>a navigation menu entry (with name as <code>&lt;item_code&gt;</code>)</li>
 </ul>
 <p><strong>Returns</strong>:</p>
 <ul>
