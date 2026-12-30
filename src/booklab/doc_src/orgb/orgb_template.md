@@ -22,6 +22,8 @@ Pentru cartea cu codul **{{ book_data.code }}** introduceti o sectiube noua
 ---
 ## Structura existenta carte
 
+<small>NOTA: Aceasta lista prezinta infornatia reletiv la directorul **doc_src/** aferent cartii.</small>
+
 ```
 {{ bk_list }}
 ```

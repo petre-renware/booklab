@@ -53,10 +53,12 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
-    - [0.14.dev.30] upd getBookStruct() to traverse recursively whole structure
+    - ... [0.14.dev...]
+    - [0.14.dev31] clean orgb code an "reduce" list of structure items to relative paths to book doc_src/ to improve visibility
+    - [0.14.dev30] upd getBookStruct() to traverse recursively whole structure
     - [0.14.dev29] following items:
-        - a) upd MyBooks new meth getBookStruct() to return book structure /dirs and files)
-        - b) upd orgb/ route to list book existing structure dirs and files)
+        - upd MyBooks new meth getBookStruct() to return book structure /dirs and files)
+        - upd orgb/ route to list book existing structure dirs and files)
     - [0.14.dev28] clean orgb functionality code an dirs
     - [0.14.dev27] improve app scripst to manage booklabd server (.../scripts/server-run.sh)
     - [0.14.dev26] fix target file name for chapter in orgb funtionality

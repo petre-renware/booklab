@@ -248,11 +248,11 @@ class MyBooks:
         my_book_site_path = os.path.abspath(
             str(self.MY_BOOKS_ROOT) + \
             "/" + self.book_code + \
-            "/doc_src/**"
+            "/doc_src/"
         )
         bk_struct = []
         _tmp_bk_struct = glob.glob(
-            my_book_site_path,
+            my_book_site_path + "/**",
             recursive=True
         )
         # format list to mark directories
