@@ -1,7 +1,8 @@
 {% raw %}
-# Structura (cuprins) carte 
+# Adaugare sectiune carte 
 
-Pentru cartea cu codul **{{ book_data.code }}** introduceti structura (cuprinsul) acesteia (consultati si sectiunea de indicatii de la sfirsitul acestei pagini).
+Pentru cartea cu codul **{{ book_data.code }}** introduceti o sectiube noua 
+(pentru infornatii utile consultati si sectiunea de indicatii de la sfirsitul acestei pagini)
 
 {% from "/developer/form_macro.jinja" import render_field %}
 
@@ -19,7 +20,7 @@ Pentru cartea cu codul **{{ book_data.code }}** introduceti structura (cuprinsul
 
 
 ---
-## Strucctura existenta carte
+## Structura existenta carte
 
 ```
 ...TODO... aici va fi un listing (tip tree)

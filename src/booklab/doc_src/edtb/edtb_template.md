@@ -21,7 +21,9 @@ Aici puteti edita cartea **{{ book_data.short_desc }}** (cod `{{ book_data.code 
 
 [Informatii generale](/booklab/api/edtb/edibi/?code={{ book_data.code }}){ .md-button .md-button--primary }
 
-[Structura (cuprins) carte](/booklab/api/edtb/orgb/?code={{ book_data.code }}){ .md-button .md-button--primary }
+[Sectiune noua](/booklab/api/edtb/orgb/?code={{ book_data.code }}){ .md-button .md-button--primary }
+[...Editare sectiuni](/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }}){ .md-button .md-button--primary }
+<!-- #TODO corectezi ruta la butt de sus -->
 
 
 

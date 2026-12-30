@@ -346,12 +346,12 @@ def api_orgb(
     form = bkorgbf.BookStructureItem()
     #
     if operation == "display":
-        #TODO load page existing structure
+        #TODO load page existing book structure
         ...
         # render template and write it as html served from static site menu
         redirect_path = render_and_write_output(
             "orgb/orgb_template.html",
-            "orgb/orgbb.html",
+            "orgb/orgb.html",
             book_data = book_data,
             form = form
         )

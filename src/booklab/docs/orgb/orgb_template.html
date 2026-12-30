@@ -108,7 +108,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#structura-cuprins-carte" class="md-skip">
+        <a href="#adaugare-sectiune-carte" class="md-skip">
           Skip to content
         </a>
       
@@ -895,8 +895,8 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#strucctura-existenta-carte" class="md-nav__link">
-    Strucctura existenta carte
+  <a href="#structura-existenta-carte" class="md-nav__link">
+    Structura existenta carte
   </a>
   
 </li>
@@ -923,8 +923,9 @@
                   
 
 
-<h1 id="structura-cuprins-carte">Structura (cuprins) carte</h1>
-<p>Pentru cartea cu codul <strong>{{ book_data.code }}</strong> introduceti structura (cuprinsul) acesteia (consultati si sectiunea de indicatii de la sfirsitul acestei pagini).</p>
+<h1 id="adaugare-sectiune-carte">Adaugare sectiune carte</h1>
+<p>Pentru cartea cu codul <strong>{{ book_data.code }}</strong> introduceti o sectiube noua 
+(pentru infornatii utile consultati si sectiunea de indicatii de la sfirsitul acestei pagini)</p>
 <p>{% from "/developer/form_macro.jinja" import render_field %}</p>
 <form action="/booklab/api/orgb/savechapter/?code={{ book_data.code }}" method="POST">
   {{ form.csrf_token }}
@@ -939,7 +940,7 @@
 </form>
 
 <hr />
-<h2 id="strucctura-existenta-carte">Strucctura existenta carte</h2>
+<h2 id="structura-existenta-carte">Structura existenta carte</h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>...TODO... aici va fi un listing (tip tree)
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>al directorului cu materialele cartii
 </span></code></pre></div>

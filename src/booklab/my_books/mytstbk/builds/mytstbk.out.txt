@@ -2,4 +2,4 @@ INFO    -  [macros] - Macros arguments: {'module_name': 'main', 'modules': [], '
 INFO    -  [macros] - Extra filters (module): ['pretty']
 INFO    -  Cleaning site directory
 INFO    -  Building documentation to directory: /projects/booklab/src/booklab/my_books/mytstbk/docs
-INFO    -  Documentation built in 0.34 seconds
+INFO    -  Documentation built in 0.63 seconds
