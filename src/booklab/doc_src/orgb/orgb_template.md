@@ -22,11 +22,10 @@ Pentru cartea cu codul **{{ book_data.code }}** introduceti o sectiube noua
 ---
 ## Structura existenta carte
 
+```python
+#TODO... aici va fi un listing (tip tree)al directorului cu materialele cartii
+{{ bk_list.bk_list }}
 ```
-...TODO... aici va fi un listing (tip tree)
-al directorului cu materialele cartii
-```
-
 
 {% endraw %}
 

@@ -348,12 +348,17 @@ def api_orgb(
     if operation == "display":
         #TODO load page existing book structure
         ...
+        bk_list = []
+        bk_list = my_book.getBookStruct()
+        #...drop.me... bk_list = os:listdir(self.getBookPath())
+        ... #TODO format list...
         # render template and write it as html served from static site menu
         redirect_path = render_and_write_output(
             "orgb/orgb_template.html",
             "orgb/orgb.html",
             book_data = book_data,
-            form = form
+            form = form,
+            bk_list = bk_list
         )
         return redirect(redirect_path)
     #

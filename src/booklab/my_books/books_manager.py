@@ -241,6 +241,24 @@ class MyBooks:
             return None
 
 
+    def getBookStruct(self) -> list:
+        """Get vook structure: directories and files.
+        """
+        my_book_site_path = os.path.abspath(
+            str(self.MY_BOOKS_ROOT) + \
+            "/" + self.book_code + \
+            "/doc_src"
+        )
+        bk_struct = []
+        _tmp_bk_struct = os.listdir(my_book_site_path)
+        # format list to mark directories
+        for _item in _tmp_bk_struct:
+            if os.path.isdir(my_book_site_path + "/" + _item):
+                _item += "/"
+            bk_struct.append(_item)
+        return bk_struct
+
+
     def getBookURL(self) -> str:
         """Get preview URL (redirectable as is) for current book_code.
         """
