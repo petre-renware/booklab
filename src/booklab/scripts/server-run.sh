@@ -21,6 +21,7 @@ case $1 in
         ;;
     -k|--kill)
         echo Stop gunicorn...
+        ps -C gunicorn -o pid= >~/.gunicorn.PID
         kill `cat ~/.gunicorn.PID`
         ;;
     -s|--status)
@@ -29,6 +30,7 @@ case $1 in
         ;;
     -r|--restart)
         echo Stop gunicorn...
+        ps -C gunicorn -o pid= >~/.gunicorn.PID
         kill `cat ~/.gunicorn.PID`
         sleep 1
         echo Start gunicorn as daemon... Running PIDs are:
