@@ -54,9 +54,9 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
-    - ... [0.14.dev29]
+    - [0.14.dev29] following items:
         a) upd MyBooks new meth getBookStruct() to return book structure /dirs and files)
-        b) ... upd orgb route to list book existing structure dirs and files)
+        b) upd orgb/ route to list book existing structure dirs and files)
     - [0.14.dev28] clean orgb functionality code an dirs
     - [0.14.dev27] improve app scripst to manage booklabd server (.../scripts/server-run.sh)
     - [0.14.dev26] fix target file name for chapter in orgb funtionality

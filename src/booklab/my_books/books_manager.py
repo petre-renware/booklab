@@ -16,6 +16,7 @@ from typing import Type
 from flask import Flask
 from werkzeug.urls import quote as url_quote
 import subprocess
+import glob
 
 from booklab import MY_BOOKS_ROOT
 from booklab import EXT_PATH
@@ -247,10 +248,13 @@ class MyBooks:
         my_book_site_path = os.path.abspath(
             str(self.MY_BOOKS_ROOT) + \
             "/" + self.book_code + \
-            "/doc_src"
+            "/doc_src/*"
         )
         bk_struct = []
-        _tmp_bk_struct = os.listdir(my_book_site_path)
+        _tmp_bk_struct = glob.glob(
+            my_book_site_path,
+            recursive=True
+        )
         # format list to mark directories
         for _item in _tmp_bk_struct:
             if os.path.isdir(my_book_site_path + "/" + _item):
