@@ -52,7 +52,7 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
-    - ... [0.14.dev...]
+    - [0.14.dev33] upd draft edtb_template.md put a table with book structure
     - [0.14.dev32] enhance edtb UI presenting book structure in mainn page
     - [0.14.dev31] clean orgb code an "reduce" list of structure items to relative paths to book doc_src/ to improve visibility
     - [0.14.dev30] upd getBookStruct() to traverse recursively whole structure

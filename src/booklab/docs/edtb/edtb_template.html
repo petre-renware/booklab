@@ -902,6 +902,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#structura-carte" class="md-nav__link">
+    Structura carte
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#actiuni" class="md-nav__link">
     Actiuni
   </a>
@@ -937,6 +944,27 @@
 <li>Transfer continut materiale din <code>pool/</code> catre sectiunea dorita</li>
 <li>Editare continut materiale</li>
 </ul>
+<h2 id="structura-carte">Structura carte</h2>
+<p>...TODO... tabelul tb pe structura cartii. Acum este doar de model / schelet de lucru ...</p>
+<table>
+    <thead>
+        <tr>
+            <th>Cod</th>
+            <th>Titlu</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in book_data %}
+        <tr>
+            <td>
+                <a href="/booklab/api/xxx/?code={{ item }}">{{ item }}</a>
+            </td>
+            <td>???</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
 <h2 id="actiuni">Actiuni</h2>
 <p><a class="md-button md-button--primary" href="/booklab/api/edtb/edibi/?code={{ book_data.code }}">Informatii generale</a></p>
 <p><a class="md-button md-button--primary" href="/booklab/api/edtb/orgb/?code={{ book_data.code }}">Sectiune noua</a>
@@ -951,7 +979,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 30, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 31, 2026</span>
       
     
   </small>

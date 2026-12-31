@@ -16,6 +16,30 @@ Aici puteti edita cartea **{{ book_data.short_desc }}** (cod `{{ book_data.code 
 - Editare continut materiale
 
 
+## Structura carte
+
+...TODO... tabelul tb pe structura cartii. Acum este doar de model / schelet de lucru ...
+
+<table>
+    <thead>
+        <tr>
+            <th>Cod</th>
+            <th>Titlu</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in book_data %}
+        <tr>
+            <td>
+                <a href="/booklab/api/xxx/?code={{ item }}">{{ item }}</a>
+            </td>
+            <td>???</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
 ## Actiuni
 
 [Informatii generale](/booklab/api/edtb/edibi/?code={{ book_data.code }}){ .md-button .md-button--primary }
