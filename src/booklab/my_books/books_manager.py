@@ -242,8 +242,14 @@ class MyBooks:
             return None
 
 
-    def getBookStruct(self) -> list:
-        """Get vook structure: directories and files.
+    def getBookStruct(self,
+        as_relpath: bool = False
+    ) -> list:
+        """Get book structure: directories and files.
+
+        Arguments:
+
+        `as_relpath`: return items as relative paths to book `doc_src/` directory (meaning shorter names for better visibility)
         """
         my_book_site_path = os.path.abspath(
             str(self.MY_BOOKS_ROOT) + \
@@ -259,6 +265,11 @@ class MyBooks:
         for _item in _tmp_bk_struct:
             if os.path.isdir(my_book_site_path + "/" + _item):
                 _item += "/"
+            if as_relpath:
+                _item = os.path.relpath(
+                    _item,
+                    start = my_book_site_path
+                )
             bk_struct.append(_item)
         return bk_struct
 

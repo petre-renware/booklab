@@ -11,7 +11,6 @@ Aici puteti edita cartea **{{ book_data.short_desc }}** (cod `{{ book_data.code 
 ## tbd... butoane care mai trebuie
 
 - Configurare (mkdocs.yml) carte
-- Navigare carte (cred ca la fel ca mai sus...)
 - Incarcare continut materiale (in dir `pool/`)
 - Transfer continut materiale din `pool/` catre sectiunea dorita
 - Editare continut materiale
@@ -23,6 +22,9 @@ Aici puteti edita cartea **{{ book_data.short_desc }}** (cod `{{ book_data.code 
 
 [Sectiune noua](/booklab/api/edtb/orgb/?code={{ book_data.code }}){ .md-button .md-button--primary }
 [...Editare sectiuni](/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }}){ .md-button .md-button--primary }
+<!-- #TODO corectezi ruta la butt de sus -->
+
+[...Incarcare materiale sectiune](/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }}){ .md-button .md-button--primary }
 <!-- #TODO corectezi ruta la butt de sus -->
 
 

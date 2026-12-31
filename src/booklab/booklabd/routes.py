@@ -347,16 +347,11 @@ def api_orgb(
     #
     if operation == "display":
         bk_list = []
-        bk_list = my_book.getBookStruct()
+        bk_list = my_book.getBookStruct(
+            as_relpath = True
+        )
         # format list as separeditems on line
-        _bk_list_clean = []
-        for _i in bk_list:
-             _i = os.path.relpath(
-                 _i,
-                 start = my_book.getBookPath() + "/doc_src/"
-             )
-             _bk_list_clean.append(_i)
-        bk_list = "\n".join(_bk_list_clean)
+        bk_list = "\n".join(bk_list)
         # render template and write it as html served from static site menu
         redirect_path = render_and_write_output(
             "orgb/orgb_template.html",

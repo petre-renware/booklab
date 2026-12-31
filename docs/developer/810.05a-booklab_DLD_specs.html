@@ -1247,9 +1247,13 @@ and is identified by <code>self.db_book_nav</code> pysondb handler.</p>
 <p>Get absolute path of current book root directory.</p>
 <p><a id="booklab.my_books.books_manager.MyBooks.getBookStruct"></a></p>
 <h4 id="getbookstruct">getBookStruct</h4>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">def</span> <span class="nf">getBookStruct</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">def</span> <span class="nf">getBookStruct</span><span class="p">(</span><span class="n">as_relpath</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span>
 </span></code></pre></div>
-<p>Get vook structure: directories and files.</p>
+<p>Get book structure: directories and files.</p>
+<p><strong>Arguments</strong>:</p>
+<ul>
+<li><code>as_relpath</code> - return items as relative paths to book <code>doc_src/</code> directory (meaning shorter names for better visibility)</li>
+</ul>
 <p><a id="booklab.my_books.books_manager.MyBooks.getBookURL"></a></p>
 <h4 id="getbookurl">getBookURL</h4>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">def</span> <span class="nf">getBookURL</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span>
