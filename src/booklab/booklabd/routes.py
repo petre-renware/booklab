@@ -283,13 +283,17 @@ def api_edtb(
     book_data = my_book.getBook()
     if not book_data:
         abort(404, description = "Book not found' Possible was not yet built.")
+    orgb_data = my_book.getBookStruct(
+        as_relpath = True
+    )
     #
     if operation == "display":
         # render template and write it as html served from static site menu
         redirect_path = render_and_write_output(
             "edtb/edtb_template.html",
             "edtb/edtb.html",
-            book_data = book_data
+            book_data = book_data,
+            orgb_data = orgb_data
         )
         return redirect(redirect_path)
     #

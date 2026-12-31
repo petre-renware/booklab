@@ -18,22 +18,24 @@ Aici puteti edita cartea **{{ book_data.short_desc }}** (cod `{{ book_data.code 
 
 ## Structura carte
 
-...TODO... tabelul tb pe structura cartii. Acum este doar de model / schelet de lucru ...
-
 <table>
     <thead>
         <tr>
             <th>Cod</th>
-            <th>Titlu</th>
+            <th>Tip</th>
         </tr>
     </thead>
     <tbody>
-        {% for item in book_data %}
+        {% for item in orgb_data %}
         <tr>
             <td>
-                <a href="/booklab/api/xxx/?code={{ item }}">{{ item }}</a>
+<!- 
+TODO for link must make corespondong route
+attn 2nd param is PATH so protect it
+-->
+                <a href="/booklab/api/orgb/edisect/?code={{ book_data.code }},section={{ item }}">{{ item }}</a>
             </td>
-            <td>???</td>
+            <td>?...tbd link route</td>
         </tr>
         {% endfor %}
     </tbody>
