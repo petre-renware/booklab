@@ -1473,15 +1473,20 @@ Typical usage is to prepare a HTML for another pure static web server.</p>
 <h4 id="api_orgb">api_orgb</h4>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/orgb/&quot;</span><span class="p">)</span>
 </span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="nd">@api_app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api/orgb/&lt;string:operation&gt;/&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
-</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="k">def</span> <span class="nf">api_orgb</span><span class="p">(</span><span class="n">book_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">operation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="k">def</span> <span class="nf">api_orgb</span><span class="p">(</span><span class="n">book_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">section</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">operation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Serve <em>Book structure &amp; navigation organization (orgb)</em> functionality.</p>
-<p><strong>Query parameters:</strong> <code>code</code> for database <code>boook_code</code></p>
+<p><strong>Query parameters:</strong></p>
+<ul>
+<li><code>code</code> for database <code>boook_code</code></li>
+<li><code>section</code> for section code in editing it</li>
+</ul>
 <p><strong>Route parameters:</strong></p>
 <ul>
 <li><code>"operation"</code>: route part to specify operation to be performed as:<ul>
 <li><code>""</code>: display Organization Book dedicated page</li>
 <li><code>"savechapter"</code> assure POST ooeration saving the book chapter (section)</li>
+<li><code>"edisect"</code> for section / chapter editing (adding more items edit existing ones)</li>
 <li>TODO ... more operations</li>
 </ul>
 </li>

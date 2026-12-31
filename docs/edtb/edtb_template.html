@@ -902,15 +902,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#structura-carte" class="md-nav__link">
-    Structura carte
+  <a href="#actiuni" class="md-nav__link">
+    Actiuni
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#actiuni" class="md-nav__link">
-    Actiuni
+  <a href="#editare-sectiuni-carte" class="md-nav__link">
+    Editare sectiuni carte
   </a>
   
 </li>
@@ -944,7 +944,13 @@
 <li>Transfer continut materiale din <code>pool/</code> catre sectiunea dorita</li>
 <li>Editare continut materiale</li>
 </ul>
-<h2 id="structura-carte">Structura carte</h2>
+<h2 id="actiuni">Actiuni</h2>
+<p><a class="md-button md-button--primary" href="/booklab/api/edtb/edibi/?code={{ book_data.code }}">Informatii generale</a></p>
+<p><a class="md-button md-button--primary" href="/booklab/api/edtb/orgb/?code={{ book_data.code }}">Sectiune noua</a></p>
+<p><a class="md-button md-button--primary" href="/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }}">...Incarcare materiale sectiune</a></p>
+<!-- #TODO corectezi ruta la butt de sus -->
+
+<h2 id="editare-sectiuni-carte">Editare sectiuni carte</h2>
 <table>
     <thead>
         <tr>
@@ -956,26 +962,13 @@
         {% for item in orgb_data %}
         <tr>
             <td>
-<!--- 
-TODO for link must make corespondong route
-attn 2nd param is PATH so protect it
----->
-                <a href="/booklab/api/orgb/edisect/?code={{ book_data.code }},section={{ item }}">{{ item }}</a>
+                <a href="/booklab/api/orgb/edisect/?code={{ book_data.code }},section={{ item|e }}">{{ item }}</a>
             </td>
             <td>?...tbd link route</td>
         </tr>
         {% endfor %}
     </tbody>
 </table>
-
-<h2 id="actiuni">Actiuni</h2>
-<p><a class="md-button md-button--primary" href="/booklab/api/edtb/edibi/?code={{ book_data.code }}">Informatii generale</a></p>
-<p><a class="md-button md-button--primary" href="/booklab/api/edtb/orgb/?code={{ book_data.code }}">Sectiune noua</a>
-<a class="md-button md-button--primary" href="/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }}">...Editare sectiuni</a></p>
-<!-- #TODO corectezi ruta la butt de sus -->
-
-<p><a class="md-button md-button--primary" href="/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }}">...Incarcare materiale sectiune</a></p>
-<!-- #TODO corectezi ruta la butt de sus -->
 
   <hr>
 <div class="md-source-file">

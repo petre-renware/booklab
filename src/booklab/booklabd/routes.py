@@ -317,17 +317,22 @@ def api_edtb(
 @api_app.route("/api/orgb/<string:operation>/", methods=["GET", "POST"])
 def api_orgb(
     book_code: str = ...,
+    section: str = ...,
     operation: str = ...
 ):
     """Serve _Book structure & navigation organization (orgb)_ functionality.
 
-    **Query parameters:** `code` for database `boook_code`
+    **Query parameters:**
+
+    - `code` for database `boook_code`
+    - `section` for section code in editing it
 
     **Route parameters:**
 
     - `"operation"`: route part to specify operation to be performed as:
         - `""`: display Organization Book dedicated page
         - `"savechapter"` assure POST ooeration saving the book chapter (section)
+        - `"edisect"` for section / chapter editing (adding more items edit existing ones)
         - TODO ... more operations
     """
     if (book_code is ...) or (book_code is None):
@@ -381,6 +386,11 @@ def api_orgb(
                 redirect_path = FULL_EXT_URL + "/" + _dest
                 return redirect(redirect_path)
     #
+    if operation == "edisect":
+        if (section is ...) or (section is None) or (section == ""):
+            #TODO don't know what to so,so abort
+            ... # abort(...)
+        ... #TODO ..
     #TODO maybe more operations
     ret_str += f"<br>{operation=}"
     return ret_str

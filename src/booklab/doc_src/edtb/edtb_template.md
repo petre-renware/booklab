@@ -16,7 +16,17 @@ Aici puteti edita cartea **{{ book_data.short_desc }}** (cod `{{ book_data.code 
 - Editare continut materiale
 
 
-## Structura carte
+## Actiuni
+
+[Informatii generale](/booklab/api/edtb/edibi/?code={{ book_data.code }}){ .md-button .md-button--primary }
+
+[Sectiune noua](/booklab/api/edtb/orgb/?code={{ book_data.code }}){ .md-button .md-button--primary }
+
+[...Incarcare materiale sectiune](/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }}){ .md-button .md-button--primary }
+<!-- #TODO corectezi ruta la butt de sus -->
+
+
+## Editare sectiuni carte
 
 <table>
     <thead>
@@ -29,11 +39,7 @@ Aici puteti edita cartea **{{ book_data.short_desc }}** (cod `{{ book_data.code 
         {% for item in orgb_data %}
         <tr>
             <td>
-<!- 
-TODO for link must make corespondong route
-attn 2nd param is PATH so protect it
--->
-                <a href="/booklab/api/orgb/edisect/?code={{ book_data.code }},section={{ item }}">{{ item }}</a>
+                <a href="/booklab/api/orgb/edisect/?code={{ book_data.code }},section={{ item|e }}">{{ item }}</a>
             </td>
             <td>?...tbd link route</td>
         </tr>
@@ -41,17 +47,6 @@ attn 2nd param is PATH so protect it
     </tbody>
 </table>
 
-
-## Actiuni
-
-[Informatii generale](/booklab/api/edtb/edibi/?code={{ book_data.code }}){ .md-button .md-button--primary }
-
-[Sectiune noua](/booklab/api/edtb/orgb/?code={{ book_data.code }}){ .md-button .md-button--primary }
-[...Editare sectiuni](/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }}){ .md-button .md-button--primary }
-<!-- #TODO corectezi ruta la butt de sus -->
-
-[...Incarcare materiale sectiune](/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }}){ .md-button .md-button--primary }
-<!-- #TODO corectezi ruta la butt de sus -->
 
 
 
