@@ -50,6 +50,10 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
+    - ... [0.14.dev...]
+    - ... [0.14.dev...]
+    - ... [0.14.dev...]
+    - [0.14.dev36] upd edtb_template.md for more intuitive operations
     - [0.14.dev35] clean code up here
     - [0.14.dev34] upd edtb_template.md set Jinja to populate table with book structure (aoso upd routes and books manager)
     - [0.14.dev33] upd draft edtb_template.md put a table with book structure

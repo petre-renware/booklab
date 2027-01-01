@@ -947,27 +947,29 @@
 <h2 id="actiuni">Actiuni</h2>
 <p><a class="md-button md-button--primary" href="/booklab/api/edtb/edibi/?code={{ book_data.code }}">Informatii generale</a></p>
 <p><a class="md-button md-button--primary" href="/booklab/api/edtb/orgb/?code={{ book_data.code }}">Sectiune noua</a></p>
-<p><a class="md-button md-button--primary" href="/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }}">...Incarcare materiale sectiune</a></p>
-<!-- #TODO corectezi ruta la butt de sus -->
-
 <h2 id="editare-sectiuni-carte">Editare sectiuni carte</h2>
 <table>
-    <thead>
-        <tr>
-            <th>Cod</th>
-            <th>Tip</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for item in orgb_data %}
-        <tr>
-            <td>
-                <a href="/booklab/api/orgb/edisect/?code={{ book_data.code }},section={{ item|e }}">{{ item }}</a>
-            </td>
-            <td>?...tbd link route</td>
-        </tr>
-        {% endfor %}
-    </tbody>
+  <thead>
+    <tr>
+      <th>Cod</th>
+      <th>Actiuni</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in orgb_data %}
+      <tr>
+        <td>
+          <a href="/booklab/api/orgb/edisect/?code={{ book_data.code }},section={{ item|e }}">{{ item }}</a>
+        </td>
+        <td> 
+          <a href="/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }},section={{ item|e }}">Incarcare materiale</a>
+<!-- #TODO corectezi ruta la butt de sus -->
+          <a href="/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }},section={{ item|e }}">...Stergere sectiune</a>
+<!-- #TODO corectezi ruta la butt de sus -->
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
 </table>
 
   <hr>
