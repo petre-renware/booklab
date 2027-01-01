@@ -36,6 +36,8 @@
 * Implement Book Organization (`orgb`) functionality
 * Enhance Book Build (`bbld`) functionalitiy with book configuration (mkdocs.yaml) render
 * Enhance Edit Book Info (`edibi`) functionalities with book configuration (mkdocs.yaml) render
+### DEPRECATED
+* nav items as specialized section in mkdocs.yml
 ### CHANGELOG
 * [0.14b...] Enhance Edit Book Info (`edibi`) functionality with book configuration (mkdocs.yaml) render with book data
     - ... [0.14.dev...]
@@ -52,6 +54,8 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
+    - ... [0.14.dev...]
+    - [0.14.dev38] fix bug in edtb_template.md ref displaying orgb item in table
     - [0.14.dev37] clear and draft skeleton for orgb/... routte + close edtb_template.md
     - [0.14.dev36] upd edtb_template.md for more intuitive operations
     - [0.14.dev35] clean code up here

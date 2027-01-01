@@ -36,7 +36,7 @@ Aici puteti edita cartea **{{ book_data.short_desc }}** (cod `{{ book_data.code 
     {% for item in orgb_data %}
       <tr>
         <td>
-          {{ book_data.code }}
+          {{ item }}
         </td>
         <td>
 <!-- TODO wip... action links -->
