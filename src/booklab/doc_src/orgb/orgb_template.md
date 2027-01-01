@@ -6,7 +6,7 @@ Pentru cartea cu codul **{{ book_data.code }}** introduceti o sectiube noua
 
 {% from "/developer/form_macro.jinja" import render_field %}
 
-<form action="/booklab/api/orgb/savechapter/?code={{ book_data.code }}" method="POST">
+<form action="/booklab/api/orgb/savsect/?code={{ book_data.code }}" method="POST">
   {{ form.csrf_token }}
   {{ form.hidden_tag() }}
   <dl>

@@ -263,10 +263,6 @@ class MyBooks:
         )
         # format list to mark directories
         for _item in _tmp_bk_struct:
-            ''' #TODO doesn't work as exoected (to add / at end of dir items)
-            if os.path.isdir(my_book_site_path + "/" + _item):
-                _item[-1] = "/"
-            '''
             if as_relpath:
                 _item = os.path.relpath(
                     _item,

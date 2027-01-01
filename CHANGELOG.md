@@ -54,7 +54,7 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
-    - ... [0.14.dev...]
+    - [0.14.dev39] upd orgb/ route to get query arg <section> fo rrequired operations
     - [0.14.dev38] fix bug in edtb_template.md ref displaying orgb item in table
     - [0.14.dev37] clear and draft skeleton for orgb/... routte + close edtb_template.md
     - [0.14.dev36] upd edtb_template.md for more intuitive operations

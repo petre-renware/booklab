@@ -331,11 +331,10 @@ def api_orgb(
 
     - `"operation"`: route part to specify operation to be performed as:
         - `""`: display Organization Book dedicated page
-        - `savechapter` assure POST ooeration saving the book chapter (section)
-        - `edisect` edit an orgb item
-        - `delsect` delete an orgb item
-        - `uplditem` upload an orgb item
-        - TODO ... more operations
+        - `savsect` sav2 an orgb it3mc type  section (directory)
+        - `edisect` edit an orgb item of type section (directory)
+        - `delsect` delete an orgb item-f any type
+        - `uplditem` upload an orgb item (file)
     """
     if (book_code is ...) or (book_code is None):
         book_code = request.args.get("code", type = str)
@@ -373,7 +372,7 @@ def api_orgb(
         )
         return redirect(redirect_path)
     #
-    if operation == "savechapter":
+    if operation == "savsect":
         if request.method == "POST" and form.validate():
             #TODO call my_book instance to save item
             ... # my_book.createBookItem()
@@ -390,21 +389,22 @@ def api_orgb(
     #
     if operation == "edisect":
         if (section is ...) or (section is None) or (section == ""):
-            #TODO get section q-param
-            ...
-        ret_str += f"<br><br>operation <b>edisect</b> WIP..."
+            section = request.args.get("section", None, type = str)
+            #TODO operation code here ...
+        ret_str += f"<br>operation <b>{operation=}</b> and <b>{section=}</b> WIP..."
     #
     if operation == "delsect":
         if (section is ...) or (section is None) or (section == ""):
-            #TODOget section q-param
-            ...
-        ret_str += f"<br><br>operation  <b>delsect</b> WIP..."
+            section = request.args.get("section", None, type = str)
+            #TODO operation code here ...
+        ret_str += f"<br>operation <b>{operation=}</b> and <b>{section=}</b> WIP..."
     #
     if operation == "uplditem":
         if (section is ...) or (section is None) or (section == ""):
-            #TODO get section q-param
-            ...
-        ret_str += f"<br><br>operarion <b>uplditem</b> WIP..."
+            section = request.args.get("section", None, type = str)
+            #TODO operation code here ...
+        ret_str += f"<br>operation <b>{operation=}</b> and <b>{section=}</b> WIP..."
+    #
     ... #TODO maybe more operations
     return ret_str
 
