@@ -36,13 +36,13 @@ Aici puteti edita cartea **{{ book_data.short_desc }}** (cod `{{ book_data.code 
     {% for item in orgb_data %}
       <tr>
         <td>
-          <a href="/booklab/api/orgb/edisect/?code={{ book_data.code }},section={{ item|e }}">{{ item }}</a>
+          {{ book_data.code }}
         </td>
-        <td> 
-          <a href="/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }},section={{ item|e }}">Incarcare materiale</a>
-<!-- #TODO corectezi ruta la butt de sus -->
-          <a href="/booklab/api/edtb/orgb/xxx/?code={{ book_data.code }},section={{ item|e }}">...Stergere sectiune</a>
-<!-- #TODO corectezi ruta la butt de sus -->
+        <td>
+<!-- TODO wip... action links -->
+          <a href="/booklab/api/orgb/edisect/?code={{ book_data.code }}&section={{ item|e }}">...Editare</a>
+          <a href="/booklab/api/orgb/uplditem/?code={{ book_data.code }}&section={{ item|e }}">...Incarcare materiale</a>
+          <a href="/booklab/api/orgb/delsect/?code={{ book_data.code }}&section={{ item|e }}">...Stergere</a>
         </td>
       </tr>
     {% endfor %}
