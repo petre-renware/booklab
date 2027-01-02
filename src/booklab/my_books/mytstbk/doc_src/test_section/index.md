@@ -1,21 +1,32 @@
 ---
-title: Titlu in nav...
-summary: Nume in nav...
+title: {{ bk_orgb.nav_name }}
+summary: {{ bk_orgb.title }}
 ---
 
-<!-- pastrati linia [TOC] nunai daca doriti un cupris simplu al acestei sectiuni -->
+<!--
+    info de mai sus vor apare in 
+    bara de navigare
+-->
 
-[TOC]
+[T0C]
 
-# Titlu in nav...
+<!-
+    pastrati linia [TOC] numai daca doriti 
+    un cupris simplu al acestui capitol aici
+-->
 
-<!-- de aici adaugati continutul dvs -->
+# {{ bk_orgb.name }}
 
-...continutul heading 1...
+{{ bk_orgb.summary }}
 
-## Heading 2
+<!--
+    DO NOT DROP UPPER content
+    from here down imsert your content
+    DO NOT use other Heading1 in your content
+-->
 
-...continut heading 2
+...continutul dvs poate incepe de aici..
+
 
 
 

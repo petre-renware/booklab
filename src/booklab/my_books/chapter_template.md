@@ -3,18 +3,26 @@ title: {{ bk_orgb.nav_name }}
 summary: {{ bk_orgb.title }}
 ---
 
-
 <!--
-pastrati linia [TOC] numai daca doriti 
-un cupris simplu al acestui capitol la 
-inceputul paginii
+    info de mai sus vor apare in 
+    bara de navigare
 -->
-[TOC]
+
+[T0C]
+
+<!-
+    pastrati linia [TOC] numai daca doriti 
+    un cupris simplu al acestui capitol aici
+-->
 
 # {{ bk_orgb.name }}
 
-<!-- WARNING:
-    DO NOT DROP UPPER SECTION UP this line
+{{ bk_orgb.summary }}
+
+<!--
+    DO NOT DROP UPPER content
+    from here down imsert your content
+    DO NOT use other Heading1 in your content
 -->
 
 ...continutul dvs poate incepe de aici..

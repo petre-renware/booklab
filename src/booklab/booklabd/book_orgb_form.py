@@ -29,7 +29,7 @@ class BookStructureItem(FlaskForm):
     )
     summary = StringField(
         "Sumar despre carte",
-        [validators.length(min = 0, max = 100)]
+        [validators.length(min = 0, max = 255)]
     )
     save_stay = SubmitField("Adaugare si RAMINERE")
     save_exit = SubmitField("Adaugare si IESIRE")
