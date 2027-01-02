@@ -2,4 +2,24 @@ INFO    -  [macros] - Macros arguments: {'module_name': 'main', 'modules': [], '
 INFO    -  [macros] - Extra filters (module): ['pretty']
 INFO    -  Cleaning site directory
 INFO    -  Building documentation to directory: /projects/booklab/src/booklab/my_books/mytstbk/docs
-INFO    -  Documentation built in 0.63 seconds
+INFO    -  [macros] - ERROR # _Macro Rendering Error_
+
+_File_: `test_section/index.md`
+
+_UndefinedError_: 'bk_orgb' is undefined
+
+```
+Traceback (most recent call last):
+  File "/projects/booklab/.venv/lib/python3.10/site-packages/mkdocs_macros/plugin.py", line 527, in render
+    return md_template.render(**page_variables)
+  File "/projects/booklab/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/projects/booklab/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 2, in top-level template code
+  File "/projects/booklab/.venv/lib/python3.10/site-packages/jinja2/environment.py", line 485, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'bk_orgb' is undefined
+
+```
+INFO    -  Documentation built in 0.34 seconds

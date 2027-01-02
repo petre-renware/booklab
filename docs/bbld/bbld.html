@@ -17,7 +17,7 @@
     
     
       
-        <title>Bbld - BookLab</title>
+        <title>Generare carte - BookLab</title>
       
     
     
@@ -107,6 +107,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#generare-carte" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -137,7 +142,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Bbld
+              Generare carte
             
           </span>
         </div>
@@ -880,6 +885,30 @@
   
   
   
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#date-generale-despre-ultima-generare" class="md-nav__link">
+    Date generale despre ultima generare:
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consola-rezultata-in-urma-executiei" class="md-nav__link">
+    Consola rezultata in urma executiei:
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -894,18 +923,55 @@
                   
 
 
-  <h1>Bbld</h1>
+<h1 id="generare-carte">Generare carte</h1>
+<p>Aici puteti gestiona siteul cartii <strong>Test orgb</strong> (cod <code>mytstbk</code>):</p>
+<ul>
+<li>sa generati acest site (cartea in format electronic internet)</li>
+<li>sa vedeti rezultatule ultimei generari de carte facuta</li>
+</ul>
+<p><a class="md-button md-button--primary" href="/booklab/api/bbld/startbld/?code=mytstbk">Generare carte</a>
+<a class="md-button md-button--primary" href="/booklab/api/dplb/?code=mytstbk">Descarcare site carte</a></p>
+<h2 id="date-generale-despre-ultima-generare">Date generale despre ultima generare:</h2>
+<ul>
+<li>Ultima generare de carte facuta in data: <strong><code>2027-01-02 04:22:06</code></strong></li>
+<li>Proces terminat cu codul: <strong><code>0</code></strong></li>
+<li>Arhiva site static cu ultima generare carte: <strong><code>/projects/booklab/src/booklab/my_books/mytstbk/mytstbk.site.tar</code></strong> <a href="/booklab/api/dplb/?code=mytstbk">(<em>Descarcare site carte</em>)</a></li>
+</ul>
+<h2 id="consola-rezultata-in-urma-executiei">Consola rezultata in urma executiei:</h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>INFO    -  [macros] - Macros arguments: {&#39;module_name&#39;: &#39;main&#39;, &#39;modules&#39;: [], &#39;render_by_default&#39;: True, &#39;include_dir&#39;: &#39;&#39;, &#39;include_yaml&#39;: [], &#39;j2_block_start_string&#39;: &#39;&#39;, &#39;j2_block_end_string&#39;: &#39;&#39;, &#39;j2_variable_start_string&#39;: &#39;&#39;, &#39;j2_variable_end_string&#39;: &#39;&#39;, &#39;on_undefined&#39;: &#39;keep&#39;, &#39;on_error_fail&#39;: False, &#39;verbose&#39;: False}
+INFO    -  [macros] - Extra filters (module): [&#39;pretty&#39;]
+INFO    -  Cleaning site directory
+INFO    -  Building documentation to directory: /projects/booklab/src/booklab/my_books/mytstbk/docs
+INFO    -  [macros] - ERROR # _Macro Rendering Error_
 
-<p>*** DO NOT DROP ME !!!</p>
-<p>This file serve just as refrence.
-It will be dynamically replaced atrun time by rendering coresponding &lt;..._template.md&gt; combined with database data.</p>
+_File_: `test_section/index.md`
+
+_UndefinedError_: &#39;bk_orgb&#39; is undefined
+
+```
+Traceback (most recent call last):
+  File &#34;/projects/booklab/.venv/lib/python3.10/site-packages/mkdocs_macros/plugin.py&#34;, line 527, in render
+    return md_template.render(**page_variables)
+  File &#34;/projects/booklab/.venv/lib/python3.10/site-packages/jinja2/environment.py&#34;, line 1301, in render
+    self.environment.handle_exception()
+  File &#34;/projects/booklab/.venv/lib/python3.10/site-packages/jinja2/environment.py&#34;, line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File &#34;&lt;template&gt;&#34;, line 2, in top-level template code
+  File &#34;/projects/booklab/.venv/lib/python3.10/site-packages/jinja2/environment.py&#34;, line 485, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: &#39;bk_orgb&#39; is undefined
+
+```
+INFO    -  Documentation built in 0.34 seconds
+
+</span></code></pre></div>
 
   <hr>
 <div class="md-source-file">
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 22, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 16, 2026</span>
       
     
   </small>

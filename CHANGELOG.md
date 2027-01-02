@@ -52,7 +52,10 @@
     - ... [0.14.dev...]
     - ... [0.14.dev...]
     - ... [0.14.dev...]
-    - ... [0.14.dev...]
+    - ... [0.14.dev...] upd MyBooks.createBookSection() as:
+        - [ ] directory of section
+        - [ ] render index.md from chapter_template:l.md
+        - [?] force a Book Build
     - [0.14.dev40] upd chapter_template.md from my_books/ to add summary field, also enlarge summay field in book_orgb_form.py
     - [0.14.dev39] upd orgb/ route to get query arg <section> fo rrequired operations
     - [0.14.dev38] fix bug in edtb_template.md ref displaying orgb item in table
