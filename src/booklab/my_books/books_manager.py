@@ -654,17 +654,17 @@ class MyBooks:
         trg_render = trg_dir \
             + "/index.md"
         _cwd = str(MY_BOOKS_ROOT)
-        #TODO wip.here...
-        print(f"\n{src_render=}\n") #...tst
-        print(f"\n{trg_render=}\n") #...tst
         # create book item diretory
+        _cmd = "mkdir -p " + trg_dir
         subprocess.run(
-            "mkdir -p " + trg_dir,
+            _cmd,
             shell = "True",
             cwd = _cwd
         )
         # create index.html as start prebuilt template
         #TODO wip.here...
+        print(f"\n{src_render=}\n") #...tst
+        print(f"\n{trg_render=}\n") #...tst
         ...
         # create nav entry
         ...

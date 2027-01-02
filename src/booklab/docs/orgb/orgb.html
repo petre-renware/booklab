@@ -17,7 +17,7 @@
     
     
       
-        <title>Orgb - BookLab</title>
+        <title>Orgb template - BookLab</title>
       
     
     
@@ -107,6 +107,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#adaugare-sectiune-carte" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -137,7 +142,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Orgb
+              Orgb template
             
           </span>
         </div>
@@ -880,6 +885,30 @@
   
   
   
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#structura-existenta-carte" class="md-nav__link">
+    Structura existenta carte
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#indicatii-si-ajutor" class="md-nav__link">
+    Indicatii si ajutor
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -894,18 +923,69 @@
                   
 
 
-  <h1>Orgb</h1>
+<h1 id="adaugare-sectiune-carte">Adaugare sectiune carte</h1>
+<p>Pentru cartea cu codul <strong>mytstbk</strong> introduceti o sectiube noua 
+(pentru infornatii utile consultati si sectiunea de indicatii de la sfirsitul acestei pagini)</p>
+<p></p>
+<form action="/booklab/api/orgb/savsect/?code=mytstbk" method="POST">
+  <input id="csrf_token" name="csrf_token" type="hidden" value="ImQxNGZhODlhNjJhODMyYmViNTIzZTgwZmI5NDZmNTQ0ZDQzZTMxMzQi.azkgeA.SNuUKcwawzoEQNoVele5-OS2KH0">
+  <input id="csrf_token" name="csrf_token" type="hidden" value="ImQxNGZhODlhNjJhODMyYmViNTIzZTgwZmI5NDZmNTQ0ZDQzZTMxMzQi.azkgeA.SNuUKcwawzoEQNoVele5-OS2KH0">
+  <dl>
+     
+  <dt><label for="code">Cod (directorul destinatie si numele scurt al sectiunii)</label></dt>
+  <dd><input id="code" maxlength="30" minlength="4" name="code" required type="text" value="">
+    
+  </dd>
 
-<p>*** DO NOT DROP ME !!!</p>
-<p>This file serve just as refrence.
-It will be dynamically replaced atrun time by rendering coresponding &lt;..._template.md&gt; combined with database data.</p>
+    <small>(Codul va fi folosit ca referinta in bara de navigare)</small>
+     
+  <dt><label for="nav_name">Denumire intrare meniu navigare</label></dt>
+  <dd><input id="nav_name" maxlength="30" minlength="4" name="nav_name" required type="text" value="">
+    
+  </dd>
+
+     
+  <dt><label for="summary">Sumar despre carte</label></dt>
+  <dd><input id="summary" maxlength="255" minlength="0" name="summary" type="text" value="">
+    
+  </dd>
+
+    <input id="save_stay" name="save_stay" type="submit" value="Adaugare si RAMINERE"> <input id="save_exit" name="save_exit" type="submit" value="Adaugare si IESIRE">
+  </dl>
+</form>
+
+<hr />
+<h2 id="structura-existenta-carte">Structura existenta carte</h2>
+<p><small>NOTA: Aceasta lista prezinta infornatia reletiv la directorul <strong>doc_src/</strong> aferent cartii.</small></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.
+_zzzzz
+index.md
+pictures
+pictures/booklab_logo.png
+pictures/wip.png
+test_section
+test_section/index.md
+</span></code></pre></div>
+<hr />
+<h2 id="indicatii-si-ajutor">Indicatii si ajutor</h2>
+<p>Aici gasiti o serie de indicatii utile in intelegerea structurii cartii prin prisma aplicatiei:</p>
+<ul>
+<li>radacina cartii este directorul acesteia ce este identic cu cimpul <code>cod</code> din informatiile despre carte</li>
+<li>orice capitol / sectiune a cartii va fi plasata intr-un director propriu plasat sub radacina cartii</li>
+<li>numele scurt (codul) capitolului va fi si numele directorului aferent asa ca limitati lunginea acestuia la un numar rezonabil de caractere (de ex maxim 20) astfel incit sa puteti gestiona usor cartea si manual in timp ce pastrati un nivel acceptabil de recunoastere ukterioara (readibility)</li>
+<li>evitti spatiile si caracterele soeciale in nuneke scurt (codul) capitolului si folositi caracterele normale ale alfabetului</li>
+<li>pentru spatiu in numele (codul) sectiunii atunci folositi caracterul <code>_</code> (underscore)</li>
+<li>ca recomandare generala a unei carti pastrati un singur nivel pentru sectiuni (capitole) adica evitati "capitole in capitole"
+  pentru ca acestea vor constitui si meniul de navigare in partea din stinga (pe ecran) a acestei iar o structura stufoasa ierarhic
+  va crea confuzie cititorului</li>
+</ul>
 
   <hr>
 <div class="md-source-file">
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 23, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">January 1, 2027</span>
       
     
   </small>
