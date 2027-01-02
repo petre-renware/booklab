@@ -15,7 +15,7 @@ summary: {{ bk_orgb.title }}
     un cupris simplu al acestui capitol aici
 -->
 
-# {{ bk_orgb.name }}
+# {{ bk_orgb.nav_name }}
 
 {{ bk_orgb.summary }}
 

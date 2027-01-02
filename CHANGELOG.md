@@ -54,7 +54,8 @@
     - ... [0.14.dev...]
     - [0.14.dev41] upd MyBooks.createBookSection() as:
         - (a) directory of section
-        - (... b) render index.md from chapter_template:l.md
+        - (b) upd chapter_template.md for form field names
+        - (... c) render index.md from chapter_template:l.md
         - (?) force a Book Build
     - [0.14.dev40] upd chapter_template.md from my_books/ to add summary field, also enlarge summay field in book_orgb_form.py
     - [0.14.dev39] upd orgb/ route to get query arg <section> fo rrequired operations
