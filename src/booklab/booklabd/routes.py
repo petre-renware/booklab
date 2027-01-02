@@ -374,8 +374,11 @@ def api_orgb(
     #
     if operation == "savsect":
         if request.method == "POST" and form.validate():
-            #TODO call my_book instance to save item
-            ... # my_book.createBookItem()
+            my_book.createBookItem(
+                item_code = form.code.data,
+                item_title = form.nav_name.data,
+                item_summary = form.summary.data
+            )
             if form.save_stay.data:
                 # return to myself for display operation
                 _dest = "/api/orgb/?code=" + book_code
@@ -386,6 +389,7 @@ def api_orgb(
                 _dest = "/api/edtb/?code=" + book_code
                 redirect_path = FULL_EXT_URL + "/" + _dest
                 return redirect(redirect_path)
+    #TODO... test.point.here ...
     #
     if operation == "edisect":
         if (section is ...) or (section is None) or (section == ""):

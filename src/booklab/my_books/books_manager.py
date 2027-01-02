@@ -610,7 +610,8 @@ class MyBooks:
 
     def createBookItem(self,
         item_code: str,
-        item_title: str
+        item_title: str,
+        item_summary: str
     ) -> bool:
         """Create a book structure item in ORGB functionality.
         For item will be created:
@@ -646,17 +647,24 @@ class MyBooks:
             )
         # mk source and target rendering process
         src_render = "./chapter_template.md"
-        trg_render = "./" \
+        trg_dir = "./" \
             + bk_data["code"] \
-            + "/doc_source/" \
-            + item_code \
+            + "/doc_src/" \
+            + item_code
+        trg_render = trg_dir \
             + "/index.md"
+        _cwd = str(MY_BOOKS_ROOT)
         #TODO wip.here...
-        print(f"{src_render=}") #...tst
-        print(f"{trg_render=}") #...tst
+        print(f"\n{src_render=}\n") #...tst
+        print(f"\n{trg_render=}\n") #...tst
         # create book item diretory
-        ...
+        subprocess.run(
+            "mkdir -p " + trg_dir,
+            shell = "True",
+            cwd = _cwd
+        )
         # create index.html as start prebuilt template
+        #TODO wip.here...
         ...
         # create nav entry
         ...
